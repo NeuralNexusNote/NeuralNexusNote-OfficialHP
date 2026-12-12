@@ -51,24 +51,27 @@
       毎回、同じ前提を最初から説明し直す。これは、AIが<strong>セッション（会話）が終わると記憶をリセットする仕様</strong>だからです。
     </p>
     <p>
-      <strong>N3MC Free</strong>は、この「忘れる問題」を、無料で、あなたのPCの中だけで解決します。
+      <strong>N3MC Free</strong>は、この「忘れる問題」を、無料で、あなたのPCの中に記憶を置いて解決します。
     </p>
 
     <h2>N3MC Freeで何ができるの？</h2>
     <ul>
-      <li><strong>昨日の続きから話せる</strong> — 翌日Claude Codeを開いても、先週議論した内容を踏まえて答えてくれます。</li>
+      <li><strong>昨日の続きから話せる</strong> — セッションをまたいでも、プロジェクトのフォルダが違っても、記憶が残ります。</li>
       <li><strong>言葉が違っても思い出してくれる</strong> — 「あの時のログイン処理の話」と聞けば、「認証エラーの調査」と保存されていた話を引き出してくれます（意味で検索）。</li>
       <li><strong>同じ説明を繰り返さなくていい</strong> — プロジェクトの背景や、好みの書き方を一度伝えれば、毎回思い出してくれます。</li>
-      <li><strong>勝手に動いてくれる</strong> — あなたが何か操作する必要はありません。会話するだけで、裏で自動的に保存・検索が走ります。</li>
+      <li><strong>勝手に動いてくれる</strong> — 保存も検索も、Claude Codeのフックが毎ターン行います。「覚えて」と言う必要も、Claudeが検索のツールを呼ぶ必要もありません。</li>
     </ul>
 
     <h2>N3MC Freeの安心ポイント</h2>
     <ul>
-      <li><strong>完全無料・オープンソース</strong> — GitHubで公開されており、隠し課金や広告はありません。</li>
-      <li><strong>会話はあなたのPCの中だけに保存</strong> — クラウドに送信されません。情報漏えいの心配なし。</li>
-      <li><strong>日本語が得意</strong> — 日本語・英語・中国語など約100言語に対応した検索エンジンを最初から内蔵。</li>
-      <li><strong>軽い</strong> — あなたのClaude Codeの動作を遅くしません。</li>
+      <li><strong>完全無料・オープンソース</strong> — 指示書もコードもGitHubで公開しています（Apache License 2.0）。記憶に期限はありません。</li>
+      <li><strong>記憶はあなたのPCの中に保存</strong> — 記憶はPCの中の1つのファイル（SQLite）に置きます。N3MCのアカウントも、N3MCのクラウドサービスもありません。利用状況をどこかに送ることもありません。</li>
+      <li><strong>日本語が得意</strong> — 日本語・英語・中国語・韓国語など約100言語に対応した検索の仕組みを、最初から使います。検索はPCの中で動きます。</li>
+      <li><strong>トークンを節約</strong> — 検索にClaudeのトークンは使いません。差し込むのは、関係のある記録だけです。</li>
     </ul>
+    <p>
+      なお、そのターンに呼び出した記憶は、あなたの発言と一緒にClaude（Anthropic）に送られます。Claudeが答えるために使う部分は、会話の一部になります。
+    </p>
 
     <h2>導入は、Claude Codeに「お願い」するだけ</h2>
     <p>
@@ -76,22 +79,25 @@
       使い方は2通り。どちらも難しい作業はClaude Codeが代わりにやってくれます。
     </p>
 
-    <h3>方法A — Claude Codeに丸投げする（一番ラク）</h3>
+    <h3>方法A — Claude Codeに指示書を渡す（メイン・おすすめ）</h3>
     <ol>
-      <li>BOOTHまたはGitHubから「指示書（説明書ファイル）」を1つダウンロードします。</li>
-      <li>Claude Codeのチャット欄に、そのファイルをドラッグ＆ドロップします。</li>
-      <li>「指示書通りに実装してください」と日本語で頼みます。</li>
+      <li>エクスプローラーで、空のフォルダを1つ作ります。</li>
+      <li>BOOTHまたはGitHubから入手した指示書 <code>N3MemoryCore_v1.9.5_Free_JP.md</code> を、そのフォルダに入れます（指示書のほかに何も入れません）。</li>
+      <li>Claudeのデスクトップアプリで <strong>Code</strong> タブを開き、<strong>+ New</strong> で新しいセッションを始め、<strong>Local</strong> を選んでから <strong>Open folder…</strong> でそのフォルダを選びます（ターミナルでは、そのフォルダに移って <code>claude</code> を起動します）。</li>
+      <li>「この指示書 <code>N3MemoryCore_v1.9.5_Free_JP.md</code> に従って N3MemoryCore を実装してください」と送ります。</li>
+      <li>終わったら、Claude Codeを再起動します。再起動のあと、同じセッションで「再起動しました」と送ると、記憶が働いているかをClaude Codeが確かめます。</li>
     </ol>
     <p>
-      これだけ。あとはClaude Codeが、必要な準備を15〜30分ほどかけて勝手に進めてくれます。
-      終わったら、いつも通りClaude Codeを使い始めるだけで、自動的に記憶が貯まり始めます。
+      あとはClaude Codeが、コードの作成、フックの設定、初期設定まで進めます。所要時間は約30分〜1時間です。
+      作るのはテストを含めて約9,000行のコードなので、Claude Codeの使用量（トークン）を多く使います。始める前に、利用枠の残りを確かめてください。
+      作ったコードはそのフォルダに残ります。あとでフォルダを消したり動かしたりすると、記憶が止まります。
     </p>
 
-    <h3>方法B — もっと素早く始めたい方向け</h3>
+    <h3>方法B — パッケージから入れる（おまけ）</h3>
     <p>
-      「準備が完成しているもの」をそのままインストールする方法もあります。
-      Claude Codeに「<strong>n3memorycore-free をインストールして、<code>n3mc --init</code> を実行してください</strong>」と頼めば、これも自動で進みます。
-      所要時間は数分です。
+      完成したパッケージをそのまま入れる方法もあります。
+      Claude Codeに「<strong>n3memorycore-free をインストールして、<code>n3mc --init</code> を実行してください</strong>」と頼めば、Claude Codeへの登録まで進みます。
+      そのあと、方法Aと同じくClaude Codeを再起動します。
     </p>
 
     <h2>導入後はどう変わる？</h2>
@@ -104,19 +110,29 @@
 
     <h2>無料版の範囲について</h2>
     <p>
-      Free版は、「保存する・思い出す・自動で動く」という<strong>記憶の基本機能をすべて無料</strong>でお使いいただけます。
-      より高度な機能（古くなった記憶の自動整理、書き直したときの自動更新、データの引っ越し機能など）は、有料の<strong>N3MC Pro</strong>版でご提供しています。
+      Free版は、「保存する・思い出す・自動で動く」という<strong>記憶の基本機能をすべて無料</strong>でお使いいただけます。記憶に期限はありません。
     </p>
     <p>
+      次の場合は、有料の<strong>N3MC Pro</strong>が向いています。
+    </p>
+    <ul>
+      <li>今のプロジェクトの記憶を優先して呼び出したい</li>
+      <li>新しいセッションを、前のセッションの続きから始めたい</li>
+      <li>記録が増えても、速く探したい（Freeは記録が増えるほど遅くなります）</li>
+      <li>古い記憶を日数を決めて消したい、記録を1件ずつ消したい（Freeには削除の機能がありません）</li>
+      <li>自分の複数台のPCで、同じ記憶を使いたい</li>
+    </ul>
+    <p>
       まずはFree版で「AIが記憶を持つ」体験を味わってみて、必要を感じたらPro版へアップグレードしてください。
-      アップグレードはClaude Codeに頼めば、これも自動でやってくれます。
+      アップグレードは、Pro版のUpgrade版の指示書をClaude Codeに渡して行います。
     </p>
 
     <h2>動作環境</h2>
     <ul>
-      <li>Claude Code（必須）</li>
-      <li>Python 3.10以上（入っていない場合、Claude Codeが導入を案内してくれます）</li>
-      <li>Windows 11・Ubuntuで動作確認済み（Macでも動作する設計です）</li>
+      <li>Claude Code（必須）。Claude Codeの契約（Pro・Max・Ultra・Team・Enterpriseのどれか、またはConsoleの従量課金）が必要です。無料プランではClaude Codeを使えません</li>
+      <li>Python 3.10以上（入っていない場合、セットアップ時にClaude Codeが案内します）</li>
+      <li>Windows 11・Ubuntuで動作確認済み。macOSは対象外です</li>
+      <li>最初の1回だけ、検索用のモデル（約1.1 GB）をダウンロードします</li>
     </ul>
 
     <h2>ご利用にあたって</h2>
@@ -126,7 +142,7 @@
     </p>
 
     <p class="legal-note">
-      もっと技術的な詳細を知りたい方は、<a href="N3MC-Free-説明書.md">技術リファレンス（README）</a>もご用意しています。
+      もっと技術的な詳細を知りたい方は、<a href="https://github.com/NeuralNexusNote/n3mc-free/blob/main/README_JP.md" target="_blank" rel="noopener">技術リファレンス（README）</a>もご用意しています。
     </p>
 
     <div class="btn-row">
