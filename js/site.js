@@ -38,22 +38,36 @@
     var m = href.match(/email-protection#([0-9a-f]+)/i);
     return m ? decodeCfEmail(m[1]) : link.textContent.trim();
   }
+  // Older copy method: select the text in a hidden textarea and copy it.
+  // It must run inside the click handler, so it is tried before the
+  // Clipboard API's promise settles.
+  function copyWithSelection(text) {
+    var active = document.activeElement;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    if (active && typeof active.focus === 'function') active.focus();
+    return ok;
+  }
+  // Use the Clipboard API when the browser allows it. If the API is missing
+  // or the browser refuses the write, fall back to the older method.
   function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
+    var copiedBySelection = copyWithSelection(text);
+    if (!(navigator.clipboard && window.isSecureContext)) {
+      return copiedBySelection ? Promise.resolve() : Promise.reject(new Error('copy failed'));
     }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) { resolve(); } else { reject(new Error('copy failed')); }
+    return navigator.clipboard.writeText(text).catch(function (err) {
+      if (copiedBySelection) return;
+      throw err;
     });
   }
   var mailLinks = document.querySelectorAll('a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
