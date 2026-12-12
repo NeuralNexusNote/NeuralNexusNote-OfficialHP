@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>配布ファイルのハッシュ値 | NeuralNexusNote</title>
+  <meta name="description" content="NeuralNexusNoteが配布するZipファイルのSHA-256ハッシュ値の一覧です。">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へ移動</a>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img src="images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="index.html#how">仕組み</a>
+      <a href="index.html#products">製品</a>
+      <a href="index.html#compare">比較</a>
+      <a href="index.html#howto">入手方法</a>
+      <a href="index.html#about">組織について</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="index.html#products" class="nav-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>配布ファイルのハッシュ値</h1>
+      <p>File checksums (SHA-256)</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <p>NeuralNexusNote が販売・配布する Zip ファイルの SHA-256 ハッシュ値の一覧です。お手元の Zip の値がこの一覧の値と同じなら、そのファイルは当組織が配布したときから変わっていません。</p>
+    <p>同じ値は、各販売ページにも載せています。値が一致しないときは、その Zip を開かずに、<a href="contact.html">お問い合わせ</a>ください。</p>
+
+    <h2>確かめ方</h2>
+    <p>Windows では、Zip を置いたフォルダで PowerShell を開き、次のコマンドを実行します。表示された値を、下の一覧の同じファイル名の値と比べてください（大文字と小文字の違いは問いません）。</p>
+    <pre><code>Get-FileHash .\&lt;ファイル名&gt;.zip -Algorithm SHA256</code></pre>
+    <p>Linux では <code>sha256sum &lt;ファイル名&gt;.zip</code> で表示できます。一覧をまとめて照らすときは、<a href="checksums/SHA256SUMS">SHA256SUMS</a> を Zip と同じフォルダに置き、<code>sha256sum -c --ignore-missing SHA256SUMS</code> を実行します。</p>
+    <p class="legal-note">一度公開した Zip の中身は変えません。内容を直したときは版を上げ、新しいファイル名で公開します。一覧の行は消さずに足していきます。</p>
+
+    <h2>一覧</h2>
+    <!-- checksums:begin -->
+    <!-- checksums:end -->
+
+    <h2 lang="en">For customers outside Japan</h2>
+    <div lang="en">
+      <p>This page lists the SHA-256 checksums of the Zip files that NeuralNexusNote sells and distributes. If the checksum of your Zip matches the one listed here, the file has not changed since we published it. The same value is also shown on each store page. If the values do not match, do not open the Zip and <a href="contact.html">contact us</a>.</p>
+      <p>On Windows, open PowerShell in the folder that holds the Zip and run <code>Get-FileHash .\&lt;file name&gt;.zip -Algorithm SHA256</code>. On Linux, run <code>sha256sum &lt;file name&gt;.zip</code>. To check against the whole list, put <a href="checksums/SHA256SUMS">SHA256SUMS</a> next to the Zip and run <code>sha256sum -c --ignore-missing SHA256SUMS</code>.</p>
+      <p class="legal-note">We never change the contents of a published Zip. A corrected release gets a new version and a new file name. Rows are only added to this list, never removed.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>AIアシスタントに永続的な記憶を。<br>AIツールの開発・販売を行う組織です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品・サービス</h4>
+        <ul>
+          <li><a href="index.html#products">N3MC Free</a></li>
+          <li><a href="index.html#howto">N3MC Pro</a></li>
+          <li><a href="index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>法的情報・サポート</h4>
+        <ul>
+          <li><a href="tokutei.html">特定商取引法に基づく表記</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+          <li><a href="terms.html">利用規約</a></li>
+          <li><a href="checksums.html">配布ファイルのハッシュ値</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>情報発信</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="tokutei.html">特定商取引法</a>
+        <a href="privacy.html">プライバシー</a>
+        <a href="terms.html">利用規約</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
