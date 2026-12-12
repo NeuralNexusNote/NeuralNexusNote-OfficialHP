@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC Free for Codex｜はじめての方へ — NeuralNexusNote</title>
+  <meta name="description" content="N3MC Free for Codexは、Codexに「昨日の続きから話せる記憶」を無料で追加するツールです。コードを書かなくても導入できます。">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へ移動</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">仕組み</a>
+      <a href="../index.html#products">製品</a>
+      <a href="../index.html#compare">比較</a>
+      <a href="../index.html#howto">入手方法</a>
+      <a href="../index.html#about">組織について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../index.html#products" class="nav-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC Free for Codex｜はじめての方へ</h1>
+      <p>「Codexは使っているけど、コードは読まない」方へ。無料で始められる、Codexに記憶を持たせる仕組みのご紹介です。</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>こんな経験、ありませんか？</h2>
+    <p>
+      Codexに「先週のあの話、覚えてる？」と聞いても、覚えていない。
+      毎回、同じ前提を最初から説明し直す。これは、AIが<strong>セッション（会話）が終わると記憶をリセットする仕様</strong>だからです。
+    </p>
+    <p>
+      <strong>N3MC Free for Codex</strong>は、この「忘れる問題」を、無料で、あなたのPCの中に記憶を置いて解決します。
+    </p>
+
+    <h2>N3MC Free for Codexで何ができるの？</h2>
+    <ul>
+      <li><strong>昨日の続きから話せる</strong> — セッションをまたいでも、プロジェクトのフォルダが違っても、記憶が残ります。</li>
+      <li><strong>言葉が違っても思い出してくれる</strong> — 「あの時のログイン処理の話」と聞けば、「認証エラーの調査」と保存されていた話を引き出してくれます（意味で検索）。</li>
+      <li><strong>同じ説明を繰り返さなくていい</strong> — 発言と返答をすべて保存し、関係のあるものを毎ターン呼び出します。</li>
+      <li><strong>勝手に動いてくれる</strong> — 保存も検索も、Codexのフックが毎ターン行います。「覚えて」と言う必要も、Codexが検索のツールを呼ぶ必要もありません。</li>
+    </ul>
+
+    <h2>N3MC Free for Codexの安心ポイント</h2>
+    <ul>
+      <li><strong>完全無料・オープンソース</strong> — 指示書もコードもGitHubで公開しています（Apache License 2.0）。</li>
+      <li><strong>記憶はあなたのPCの中に保存</strong> — 記憶はPCの中の1つのファイル（SQLite）に置きます。N3MCのアカウントも、N3MCのクラウドサービスもありません。利用状況をどこかに送ることもありません。</li>
+      <li><strong>日本語が得意</strong> — 日本語・英語・中国語・韓国語など約100言語に対応した検索の仕組みを、最初から使います。検索はPCの中で動きます。</li>
+      <li><strong>トークンを節約</strong> — 検索にCodexのトークンは使いません。差し込むのは、関係のある記録だけです。</li>
+    </ul>
+    <p>
+      なお、そのターンに呼び出した記憶は、あなたの発言と一緒にCodex（OpenAI）に送られます。Codexが答えるために使う部分は、会話の一部になります。
+    </p>
+
+    <h2>導入は、Codexに「お願い」するだけ</h2>
+    <p>
+      N3MC Free for Codexは、<strong>あなたが手動でコードを書く必要はありません</strong>。
+      使い方は2通り。どちらも難しい作業はCodexが代わりにやってくれます。
+    </p>
+
+    <h3>方法A — Codexに指示書を渡す（メイン・おすすめ）</h3>
+    <ol>
+      <li>エクスプローラーで、空のフォルダを1つ作ります。</li>
+      <li>BOOTHまたはGitHubから入手した指示書 <code>N3MemoryCore_v1.10.1_Free_JP.md</code> を、そのフォルダに入れます（指示書のほかに何も入れません）。</li>
+      <li>そのフォルダをCodexで開き、「この指示書 <code>N3MemoryCore_v1.10.1_Free_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。</li>
+      <li>終わったら、Codexを再起動し、フックを信頼します（下の「フックの信頼」を見てください）。</li>
+    </ol>
+    <p>
+      あとはCodexが、コードの作成、フックの設定、初期設定まで進めます。所要時間は約30分〜1時間です。
+      作るのはテストを含めて約9,000行のコードなので、Codexの使用量（トークン）を多く使います。始める前に、Codexの利用枠の残りを確かめてください。
+      作ったコードはそのフォルダに残ります。あとでフォルダを消したり動かしたりすると、記憶が止まります。
+    </p>
+
+    <h3>方法B — パッケージから入れる（おまけ）</h3>
+    <p>
+      完成したパッケージをそのまま入れる方法もあります。
+      Codexに「<strong>n3memorycore-free-codex をインストールして、<code>n3mc-free-codex --init</code> を実行してください</strong>」と頼めば、Codexへの登録まで進みます。
+      そのあと、方法Aと同じくフックを信頼します。
+    </p>
+
+    <h3>フックの信頼</h3>
+    <p>
+      Codexの <strong>Settings → Hooks</strong>（CLIでは <code>/hooks</code>）で、<code>N3MC-Free-Codex memory</code> の2つのフック（<code>UserPromptSubmit</code> と <code>Stop</code>）を確認して信頼します。
+      一覧に出ないときは、Codexを完全に終了して開き直してください。
+    </p>
+
+    <h2>導入後はどう変わる？</h2>
+    <ul>
+      <li>Codexとの会話が、自動的に記録されていきます。</li>
+      <li>あなたが何か質問すると、関連する過去のやりとりがCodexに自動で渡されます。</li>
+      <li>Codexが「以前話した○○の件ですが…」と、文脈を踏まえて答えてくれるようになります。</li>
+      <li>あなたは、これまで通り普通に使うだけです。設定をいじったり、保存ボタンを押したりする必要はありません。</li>
+    </ul>
+
+    <h2>無料版の範囲について</h2>
+    <p>
+      Free版は、「保存する・思い出す・自動で動く」という<strong>記憶の基本機能をすべて無料</strong>でお使いいただけます。記憶に期限はありません。
+    </p>
+    <p>
+      次の場合は、有料の<strong>N3MC Pro for Codex</strong>が向いています。
+    </p>
+    <ul>
+      <li>今のプロジェクトの記憶を優先して呼び出したい</li>
+      <li>新しいセッションを、そのプロジェクトの続きから始めたい</li>
+      <li>記録が増えても、速く探したい（Freeは記録が増えるほど遅くなります）</li>
+      <li>古い記憶を日数を決めて消したい、記録を1件ずつ消したい（Freeには削除の機能がありません）</li>
+      <li>自分の複数台のPCで、同じ記憶を使いたい</li>
+    </ul>
+    <p>
+      プロジェクトが1つで、記憶が1年分に満たないうちは、Freeでほぼ同じように思い出せます。まずはFree版から始めて、必要を感じたらPro版へアップグレードしてください。
+      アップグレードは、Pro版のUpgrade版の指示書をCodexに渡して行います。
+    </p>
+
+    <h2>動作環境</h2>
+    <ul>
+      <li>Codex（必須）</li>
+      <li>Python 3.10以上（入っていない場合、セットアップ時にCodexが案内します）</li>
+      <li>Windows 11・Ubuntuで動作確認済み。macOSは対象外です</li>
+      <li>最初の1回だけ、検索用のモデル（約1.1 GB）をダウンロードします</li>
+    </ul>
+
+    <h2>ご利用にあたって</h2>
+    <p>
+      N3MCシリーズは個人開発のオープンソースプロジェクトです。サポート対応は保証していません。
+      AIが生成したコードで動作するため、大切なプロジェクトで使う前は、現在の環境のバックアップをおすすめします。
+    </p>
+
+    <p class="legal-note">
+      もっと技術的な詳細を知りたい方は、<a href="https://github.com/NeuralNexusNote/n3mc-free-codex/blob/main/README_JP.md" target="_blank" rel="noopener">技術リファレンス（README）</a>もご用意しています。
+    </p>
+
+    <div class="btn-row">
+      <a href="https://neuralnexusnote.booth.pm/items/9370892" target="_blank" rel="noopener" class="btn btn-primary">BOOTHで入手（無料・日本語版）</a>
+      <!-- POLAR: 英語版の入手ボタン(Polar の製品 URL が決まったら入れる) -->
+      <a href="https://github.com/NeuralNexusNote/n3mc-free-codex" target="_blank" rel="noopener" class="btn btn-ghost">GitHubを見る</a>
+      <a href="../index.html#products" class="btn btn-ghost">製品一覧に戻る</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>AIアシスタントに永続的な記憶を。<br>AIツールの開発・販売を行う組織です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品・サービス</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>法的情報・サポート</h4>
+        <ul>
+          <li><a href="../tokutei.html">特定商取引法に基づく表記</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>情報発信</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">特定商取引法</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../terms.html">利用規約</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
