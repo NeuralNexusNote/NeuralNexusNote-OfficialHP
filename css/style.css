@@ -143,6 +143,15 @@ nav .nav-cta:hover { color: #fff; background: var(--accent-hover); }
 .btn-card { width: 100%; }
 .btn-disabled { opacity: .5; pointer-events: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+/* Small "copy" button placed after each email address by js/site.js */
+.copy-btn {
+  display: inline-flex; align-items: center; vertical-align: middle;
+  margin-left: 8px; padding: 2px 10px; border-radius: var(--r-sm);
+  background: transparent; color: var(--dim); border: 1px solid var(--line-2);
+  font-family: inherit; font-size: .8rem; font-weight: 500; line-height: 1.6;
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.copy-btn:hover { border-color: var(--dim); color: var(--text); }
 
 .text-link {
   display: inline-flex; align-items: center; gap: 6px;
