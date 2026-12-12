@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>N3MCMCP Lite｜はじめての方へ — NeuralNexusNote</title>
-  <meta name="description" content="N3MCMCP Liteは、Claude Code以外のAIツール（Cursor / Windsurfなど）でも使える、無料のワーキングメモリサーバー。1週間分の作業記憶を共有できます。">
+  <meta name="description" content="N3MCMCP Liteは、Claude Codeと、Claudeのデスクトップアプリなど MCP 対応のアプリで使える、無料の作業メモリ。保存から7日で消える記憶を共有できます。">
   <meta name="theme-color" content="#0B0F14">
   <link rel="icon" type="image/jpeg" href="../favicon.jpg">
   <link rel="apple-touch-icon" href="../favicon.jpg">
@@ -39,7 +39,7 @@
   <div class="container narrow">
     <div class="page-header">
       <h1>N3MCMCP Lite｜はじめての方へ</h1>
-      <p>「Claude Code以外のAIツールでも、記憶を持たせたい」方へ。1週間の作業メモを共有できる無料サーバーです。</p>
+      <p>「Claude Code と Claude のデスクトップアプリで、同じ作業メモを使いたい」方へ。保存から7日で消える、無料の作業メモリです。</p>
     </div>
   </div>
 
@@ -47,114 +47,111 @@
 
     <h2>N3MC Free と何が違うの？</h2>
     <p>
-      N3MC Free は、<strong>Claude Code 専用</strong>です。
-      でも世の中には Claude Code 以外のAIエディタもあります。Cursor、Windsurf、Cline、Goose…。
-      これらすべてに記憶を持たせたい、もしくは複数を行き来して同じ記憶を使いたい — そんなときに使うのが <strong>N3MCMCP Lite</strong> です。
+      N3MC Free は、<strong>Claude Code 専用</strong>で、記憶に期限がありません。
+      <strong>N3MCMCP Lite</strong> は、Claude Code に加えて、<strong>Claude のデスクトップアプリなど MCP 対応のアプリ</strong>でも、同じ記憶を使えます。
     </p>
     <p>
-      「<strong>MCP</strong>」というのは、<strong>AIツール業界の共通の窓口規格</strong>のことです。
-      この規格に対応したAIツールなら、N3MCMCP Lite を「外付けの記憶」として接続できます。
-      <strong>Claude Code でも Cursor でも、同じ記憶にアクセス</strong>できる、ということです。
-    </p>
-
-    <h2>「Lite」とは — 1週間限定の作業メモ</h2>
-    <p>
-      Lite版の記憶は、<strong>保存から7日経つと自動的に消えます</strong>。
-      これは欠点ではなく、用途の違いです。
+      「<strong>MCP</strong>」は、AIのアプリが外部の道具とつながるための共通の規格です。
+      MCP に対応したアプリなら、N3MCMCP Lite を「外付けの記憶」としてつなげます。
     </p>
     <ul>
-      <li><strong>長く覚えていてほしいこと</strong>（プロジェクトの仕様、ユーザープロフィール）→ <strong>N3MC Free / Pro</strong>か<strong>N3MCMCP Pro</strong>へ</li>
-      <li><strong>今週の作業メモ</strong>（このバグの調査ログ、今やっているタスクの進捗）→ <strong>N3MCMCP Lite</strong>へ</li>
+      <li><strong>Claude Code</strong> — フックが、すべての発言と返答を自動で保存し、関係のあるものを毎ターン呼び出します。</li>
+      <li><strong>Claude のデスクトップアプリなど</strong> — MCP で同じ記憶を使います。こちらでは、保存するかどうかをAI（モデル）が決めます。</li>
     </ul>
+
+    <h2>「Lite」とは — 7日で消える作業メモ</h2>
     <p>
-      短期記憶として割り切ると、過去の不要なノイズが自然に消えていくので、検索結果がいつもクリーンです。
-      「今週のスクラッチパッド」のような感覚で使えます。
+      Lite版の記憶は、<strong>保存から7日で自動的に消えます</strong>。検索しても、期限は延びません。
+      これは欠点ではなく、設計です。失敗した試みや捨てた設計が、次の作業に混ざりません。
     </p>
+    <ul>
+      <li><strong>長く覚えていてほしいこと</strong>（プロジェクトの仕様、決めたこと）→ <strong>N3MC Free / Pro</strong>か<strong>N3MCMCP Pro</strong>へ</li>
+      <li><strong>今の作業のメモ</strong>（このバグの調査ログ、今やっているタスクの進み具合）→ <strong>N3MCMCP Lite</strong>へ</li>
+    </ul>
 
     <h2>こんなときに役立ちます</h2>
     <ul>
-      <li><strong>Claude Code と Cursor を両方使っている</strong> — どちらで作業しても同じメモが見える。</li>
-      <li><strong>複数のAIエージェントを動かしている</strong> — お互いの作業状況を共有できる。</li>
-      <li><strong>長期記憶は別管理にしたい</strong> — 今週の作業ノイズで長期記憶を汚したくない。</li>
-      <li><strong>無料で MCP の世界を試してみたい</strong> — オープンソースで気軽に始められる。</li>
+      <li><strong>Claude Code とデスクトップアプリを両方使っている</strong> — どちらで作業しても、同じメモが見えます。</li>
+      <li><strong>短いプロジェクトの間だけ覚えていてほしい</strong> — 終われば自然に消えます。</li>
+      <li><strong>長期記憶は別にしたい</strong> — 今の作業のメモで、長期の記憶を汚しません。</li>
+      <li><strong>無料で MCP を試してみたい</strong> — 指示書もコードも公開しています（Apache License 2.0）。</li>
     </ul>
 
-    <h2>導入は3ステップ（Claude Code に頼んでもOK）</h2>
+    <h2>記憶の置き場所</h2>
+    <ul>
+      <li>記憶は、あなたが Docker で動かす <strong>Redis Stack</strong>（既定は自分のPC）に置きます。N3MCのアカウントも、N3MCのクラウドサービスもありません。</li>
+      <li>フックが受け取った原文は、データフォルダの <code>audit.log</code> にも残ります。こちらは7日で消えません。</li>
+      <li>そのターンに呼び出した記憶は、あなたの発言と一緒にAIの会社（Claude なら Anthropic）に送られます。AIが答えるために使う部分は、会話の一部になります。</li>
+    </ul>
+
+    <h2>導入のしかた</h2>
     <p>
-      コードを書く必要はありません。Claude Code に「<strong>N3MCMCP Lite を導入してください</strong>」と日本語で頼めば、必要な作業を自動でやってくれます。
-      手順だけ確認したい方のために、流れを説明します。
+      <strong>あなたが手動でコードを書く必要はありません</strong>。
+      まず Redis Stack を起動し、そのあと方法AかBで入れます。
     </p>
 
-    <h3>ステップ1 — Redis Stack を起動</h3>
+    <h3>はじめに — Redis Stack を起動</h3>
     <p>
-      Lite版は、記憶を保存するために <strong>Redis Stack</strong> という小さなプログラムを使います。
-      無料で、ワンクリック相当のコマンド1つで動きます。
-      Claude Code に「Docker で Redis Stack を起動してください」と頼めば、それだけで完了します。
-      Docker が入っていない場合も、Claude Code が案内してくれます。
+      Lite版は、記憶を置くために <strong>Redis Stack</strong> を使います。Docker で、次のコマンド1つで起動できます。
+      Claude Code に「Docker で Redis Stack を起動してください」と頼んでもかまいません。
+    </p>
+    <pre><code>docker run -d --name redis-stack -p 127.0.0.1:6379:6379 redis/redis-stack-server:latest</code></pre>
+    <p>2回目からは <code>docker start redis-stack</code> で起動します。</p>
+
+    <h3>方法A — Claude Codeに指示書を渡す（メイン・おすすめ）</h3>
+    <ol>
+      <li>エクスプローラーで、空のフォルダを1つ作ります。</li>
+      <li>BOOTHまたはGitHubから入手した指示書 <code>N3MemoryCore_v2.3.0_MCP_Spec_JP.md</code> を、そのフォルダに入れます（指示書のほかに何も入れません）。</li>
+      <li>Claudeのデスクトップアプリで <strong>Code</strong> タブを開き、<strong>+ New</strong> で新しいセッションを始め、<strong>Local</strong> を選んでから <strong>Open folder…</strong> でそのフォルダを選びます（ターミナルでは、そのフォルダに移って <code>claude</code> を起動します）。</li>
+      <li>「この指示書 <code>N3MemoryCore_v2.3.0_MCP_Spec_JP.md</code> に従って n3mcmcp-lite を実装してください」と送ります。</li>
+      <li>終わったら、Claude Code（とデスクトップアプリ）を再起動します。再起動のあと、同じセッションで「再起動しました」と送ると、記憶が働いているかをClaude Codeが確かめます。</li>
+    </ol>
+    <p>
+      Claude Code が、コードの作成、Claude Code へのフックの登録、初期設定まで進めます。
+      Claude のデスクトップアプリが入っていれば、その設定にも MCP の入口を書き込みます。所要時間は約30分〜1時間です。
+      作るのはテストを含めて約11,000行のコードなので、Claude Codeの使用量（トークン）を多く使います。始める前に、利用枠の残りを確かめてください。
+      作ったコードはそのフォルダに残ります。あとでフォルダを消したり動かしたりすると、記憶が止まります。
     </p>
 
-    <h3>ステップ2 — N3MCMCP Lite をインストール</h3>
+    <h3>方法B — パッケージから入れる（おまけ）</h3>
     <p>
-      これも Claude Code に「n3memorycore-mcp-lite をインストールしてください」と頼むだけです。
-      自動でセットアップが進みます。所要時間は数分です。
-    </p>
-    <p>
-      <strong>もっと早く済ませたい方</strong>は、Claude Code 内で次の2行を実行してください。
-      MCP公式Registryに登録済みのため、マーケットプレイス経由で1コマンドで導入できます。
+      完成したパッケージを入れる方法もあります。Claude Code に「<strong>n3memorycore-mcp-lite をインストールして、<code>n3mc-lite --init</code> を実行してください</strong>」と頼めば、Claude Code へのフックの登録まで進みます。
+      Claude Code のプラグインとして入れることもできます（<code>uv</code> が要ります）。
     </p>
     <pre><code>/plugin marketplace add NeuralNexusNote/n3mcmcp-lite
 /plugin install n3mc-workingmemory@neuralnexusnote</code></pre>
-
-    <h3>ステップ3 — お使いのAIツールに接続</h3>
     <p>
-      最後に、お使いのAIツール（Claude Code / Claude Desktop / Cursor など）に
-      「N3MCMCP Lite を接続先として登録してください」と頼みます。
-      接続が完了すれば、AIツールを再起動するだけで、自動的に記憶が貯まり始めます。
+      方法Bでデスクトップアプリも使うときは、アプリの設定に MCP の入口を自分で足します。書き方は、技術リファレンス（README）にあります。
+      入れたあとは、Claude Code（とデスクトップアプリ）を再起動します。
     </p>
 
     <h2>導入後はどう変わる？</h2>
     <ul>
-      <li>普段通りAIツールで会話するだけです。</li>
-      <li>会話の内容が、自動で7日分の作業メモとして蓄積されていきます。</li>
+      <li>Claude Code では、普段通り会話するだけで、すべての発言と返答が7日分の作業メモとして残ります。</li>
       <li>関連する過去のメモが、AIに自動で渡されます。</li>
+      <li>デスクトップアプリなどでは、AIが保存すると決めたものが残ります。必ず残したいときは「これを N3MemoryCore に保存して」と頼んでください。</li>
       <li>7日経った古いメモは、自動で消えます。手動の整理は不要です。</li>
-    </ul>
-
-    <h2>「全自動で確実に保存したい」方へ</h2>
-    <p>
-      MCPの仕組み上、記憶を保存するかどうかは基本的にAI側の判断に任されています。
-      つまり「AIが保存し忘れる」ことが時々起こりえます。
-    </p>
-    <p>
-      Claude Code をお使いの場合、これを<strong>確実に毎回保存する仕組み</strong>もご用意しています。
-      Claude Code に「<strong>毎ターン終わったら、会話の全文を Lite に自動保存する設定にして</strong>」と頼んでください。
-      Claude Code が裏側で必要な設定を入れてくれます。これで保存し忘れがなくなります。
-    </p>
-
-    <h2>こんな方におすすめ</h2>
-    <ul>
-      <li>Claude Code 以外の AI エディタ（Cursor / Windsurf など）も使っている</li>
-      <li>複数の AI を行き来するので、共通の作業メモが欲しい</li>
-      <li>長期記憶ではなく、<strong>今週の作業のスクラッチパッド</strong>が欲しい</li>
-      <li>無料で MCP を体験してみたい</li>
     </ul>
 
     <h2>動作環境</h2>
     <ul>
-      <li>MCP対応のAIツール（Claude Code / Claude Desktop / Cursor / Windsurf など）</li>
+      <li>Claude Code（フック）と、Claude のデスクトップアプリまたはほかの MCP 対応アプリ（MCP）のどちらか、または両方</li>
+      <li>方法Aには Claude Code の契約（Pro・Max・Ultra・Team・Enterpriseのどれか、またはConsoleの従量課金）が必要です。無料プランではClaude Codeを使えません</li>
       <li>Python 3.10以上</li>
       <li>Docker（Redis Stack を動かすために使います）</li>
-      <li>Windows 11・Ubuntuで動作確認済み（Macでも動作する設計です）</li>
+      <li>Windows 11・Linuxで動作確認済み。macOSは対象外です</li>
+      <li>最初の1回だけ、検索用のモデル（約1.1 GB）をダウンロードします</li>
     </ul>
 
     <h2>ご利用にあたって</h2>
     <p>
       N3MCシリーズは個人開発のオープンソースプロジェクトです。サポート対応は保証していません。
-      Lite版の記憶は7日で自動的に消えます。長期保存が必要な情報は、N3MC Free / Pro または N3MCMCP Pro をご利用ください。
+      AIが生成したコードで動作するため、大切なプロジェクトで使う前は、現在の環境のバックアップをおすすめします。
+      Lite版の記憶は7日で自動的に消えます。長く残したい情報は、N3MC Free / Pro または N3MCMCP Pro をご利用ください。
     </p>
 
     <p class="legal-note">
-      もっと技術的な詳細を知りたい方は、<a href="N3MCMCP-Lite-説明書.md">技術リファレンス（README）</a>もご用意しています。
+      もっと技術的な詳細を知りたい方は、<a href="https://github.com/NeuralNexusNote/n3mcmcp-lite/blob/main/README_JP.md" target="_blank" rel="noopener">技術リファレンス（README）</a>もご用意しています。
     </p>
 
     <div class="btn-row">
