@@ -36,15 +36,11 @@
 </header>
 
 <main id="main">
-  <!-- sales-suspension notice -->
-  <div class="notice-bar">
-    N3MCMCP Pro は現在販売を一時停止しております。再開までしばらくお待ちください。
-  </div>
 
   <div class="container narrow">
     <div class="page-header">
       <h1>N3MCMCP Pro｜はじめての方へ</h1>
-      <p>「複数のAIツールで、忘れない長期記憶を共有したい」方へ。MCPシリーズの最上位版です。</p>
+      <p>「Claude Code と Claude のデスクトップアプリで、同じ記憶を使いたい」方へ。</p>
     </div>
   </div>
 
@@ -52,128 +48,79 @@
 
     <h2>N3MCMCP Pro はどんなツール？</h2>
     <p>
-      ひとことで言うと、<strong>「忘れないMCP記憶サーバー」</strong>です。
+      ひとことで言うと、<strong>「N3MC Pro に、Claude のデスクトップアプリから使う入口（MCP）を足したもの」</strong>です。
     </p>
     <ul>
-      <li>Claude Code 以外のAIツール（Cursor / Windsurf / Cline など）でも使える <strong>MCP対応</strong></li>
-      <li>記憶は<strong>永続</strong>。Lite版のように7日で消えたりしません</li>
-      <li>1つの記憶を、<strong>複数のAIエージェントで共有</strong>できる</li>
-      <li>記憶はあなたのPCの中だけに保存。クラウド送信なし</li>
+      <li>Claude Code では、N3MC Pro と同じく<strong>フックが毎ターン、発言と返答を保存し、関係のある記憶を呼び出します</strong>。</li>
+      <li>Claude のデスクトップアプリでは、Claude が <strong>MCP のツールで同じ記憶を検索し、メモを保存</strong>します。</li>
+      <li>記憶は消えません（既定）。古い記憶は、日数を決めて消すこともできます。</li>
+      <li>記憶はあなたの PC のファイル（SQLite）に置きます。N3MC のアカウントやクラウドサービスはありません。</li>
     </ul>
 
-    <h2>「Lite版でいいかな？」と迷っている方へ</h2>
-    <p>
-      Lite版（無料）と Pro版（有料）の使い分けは、<strong>「7日で消えていいか／消えてほしくないか」</strong>です。
-    </p>
-
+    <h2>N3MC Pro・Lite とどう違う？</h2>
     <table class="tokutei-table">
-      <tr><th></th><th>N3MCMCP Lite</th><th>N3MCMCP Pro</th></tr>
-      <tr><td>価格</td><td>無料</td><td>有料</td></tr>
-      <tr><td>記憶の保存期間</td><td>7日で自動消去</td><td><strong>消えない（永続）</strong></td></tr>
-      <tr><td>用途</td><td>今週の作業メモ</td><td><strong>長期プロジェクト・知識ベース</strong></td></tr>
-      <tr><td>裏側で動かすもの</td><td>Redis Stack（別途起動が必要）</td><td><strong>不要</strong>（ファイル1つで動く）</td></tr>
-      <tr><td>書き直したときの自動更新</td><td>—</td><td>○</td></tr>
-      <tr><td>古い記憶の自動整理</td><td>7日TTLで自然に消える</td><td>1年以上の古い記憶を自動整理</td></tr>
-      <tr><td>長文の完全復元</td><td>○</td><td>○（一字一句保証）</td></tr>
+      <tr><th></th><th>N3MCMCP Lite</th><th>N3MC Pro</th><th>N3MCMCP Pro</th></tr>
+      <tr><td>価格</td><td>無料</td><td>有料</td><td>有料</td></tr>
+      <tr><td>記憶の保存期間</td><td>7日で自動消去</td><td>消えない（既定）</td><td>消えない（既定）</td></tr>
+      <tr><td>記憶の置き場所</td><td>Redis Stack（Docker で起動）</td><td>PC のファイル（SQLite）</td><td>PC のファイル（SQLite）</td></tr>
+      <tr><td>Claude Code</td><td>○</td><td>○</td><td>○</td></tr>
+      <tr><td>Claude のデスクトップアプリ</td><td>○</td><td>—</td><td><strong>○</strong></td></tr>
     </table>
-
     <p>
-      迷ったら、まずは<a href="n3mcmcp-lite-guide.html">無料の Lite版</a>から試してみてください。
-      「やっぱり消えてほしくない」と感じたら Pro版へ移行できます。
+      Claude Code だけで使うなら、<a href="n3mc-pro-guide.html">N3MC Pro</a> で足ります。
+      MCP Pro を入れると N3MC Pro と入れ替わり、N3MC Pro の記憶はそのまま使われます。
     </p>
 
-    <h2>Pro版だけの便利機能</h2>
-
-    <h3>① 記憶が消えない（永続化）</h3>
-    <p>
-      何ヶ月前・何年前の会話も、ずっと残ります。
-      古くなり過ぎたもの（標準で1年以上前）だけ、起動時に自動でお掃除されます。
-      長く続くプロジェクトの<strong>知識ベース</strong>として安心して使えます。
-    </p>
-
-    <h3>② 書き直したときの自動更新（Refresh）</h3>
-    <p>
-      「ログイン処理は A パターン」と保存した後で「やっぱり B パターンに変更」と話すと、
-      Pro版は<strong>古い情報を新しい内容で自動的に上書き</strong>します。
-      古い指示と新しい指示が混在してAIが混乱する、という事故が起きません。
-    </p>
-
-    <h3>③ 長い文章の「一字一句」復元</h3>
-    <p>
-      仕様書・ログ・ソースコード・世界観設定など、長い文章を保存しても、
-      <strong>あとから取り出すときには一字一句そのまま</strong>戻ってきます。
-      「なんとなく要約された曖昧な記憶」ではなく、<strong>原文そのもの</strong>を保証します。
-    </p>
-
-    <h3>④ 複数AIで記憶を共有</h3>
-    <p>
-      「設計担当のAIエージェント」と「実装担当のAIエージェント」を別々に動かしながら、
-      <strong>同じプロジェクトの記憶</strong>を見せられます。
-      自分の記憶を優先しつつ、他のエージェントの知識も検索できる仕組みです。
-    </p>
-
-    <h3>⑤ Redis 不要（セットアップが軽い）</h3>
-    <p>
-      Lite版は Redis Stack を別途動かす必要がありますが、Pro版は<strong>ファイル1つで動きます</strong>。
-      Docker の知識も不要。インストールしてAIツールに登録するだけです。
-    </p>
-
-    <h2>こんな方におすすめ</h2>
+    <h2>Pro 版の機能（N3MC Pro と同じ）</h2>
     <ul>
-      <li>長期にわたる開発プロジェクト・研究プロジェクトをAIと進めている</li>
-      <li>仕様書・世界観設定・キャラクター設定など、<strong>時間をかけて作った成果物</strong>を確実に保存したい</li>
-      <li>Claude Code / Cursor / Windsurf など<strong>複数のAIツールを使い分けている</strong></li>
-      <li>複数のAIエージェントが協力するプロジェクトを動かしている</li>
-      <li>Redis Stack の設定が面倒に感じる</li>
+      <li>今のプロジェクトの記憶を優先して呼び出します。</li>
+      <li>新しいセッションは、そのプロジェクトの続きから始まります（Claude Code）。</li>
+      <li>記録が 2 万件を超えても、検索は速いままです。</li>
+      <li>自分の複数台の PC の記憶を、ファイルの書き出しと取り込みでそろえられます。</li>
     </ul>
+
+    <h2>デスクトップアプリで使うときの注意</h2>
+    <p>
+      デスクトップアプリにはフックがないため、<strong>会話の全文は残りません</strong>。
+      残るのは、Claude が保存すると決めたメモだけです。
+      会話をすべて残したい作業は、Claude Code で行ってください。
+    </p>
 
     <h2>導入のしかた（コードを書く必要なし）</h2>
     <p>
-      Pro版は<strong>「指示書」を Claude Code に渡してコードを生成してもらう</strong>方式で導入します。
-      具体的には次の流れです。
+      MCP Pro は<strong>「指示書」を Claude Code に渡してコードを生成してもらう</strong>方式で導入します。
     </p>
     <ol>
       <li>BOOTHで購入後、ダウンロードした zip を展開します。</li>
-      <li>中の「指示書ファイル」を Claude Code のチャット欄にドラッグ＆ドロップします。</li>
-      <li>「指示書通りに実装してください」と日本語で頼みます。</li>
-      <li>Claude Code がコードを生成・インストール・接続設定まですべて自動でやってくれます。</li>
-      <li>AIツールを再起動すれば、自動的に記憶が貯まり始めます。</li>
+      <li>中の指示書を Claude Code に渡し、「指示書通りに実装してください」と頼みます。</li>
+      <li>Claude Code がコードを生成し、フックとデスクトップアプリへの登録まで行います。</li>
+      <li>Claude Code とデスクトップアプリを再起動すると、記憶が働き始めます。</li>
     </ol>
     <p>
-      所要時間は15〜30分ほど。あなたが入力するのは数行のお願いだけです。
+      所要時間は約30分〜1時間です。
     </p>
 
-    <h2>導入後はどう変わる？</h2>
-    <ul>
-      <li>普段通りAIツールで会話するだけです。</li>
-      <li>会話が、永続的な記憶として自動的に貯まっていきます。</li>
-      <li>関連する過去のやりとりが、AIに自動で渡されます。</li>
-      <li>翌日も、来月も、来年も、続きから話を始められます。</li>
-      <li>仕様書や設定資料を保存すれば、必要なときに<strong>原文そのまま</strong>戻ってきます。</li>
-    </ul>
-
-    <h2>「全自動で確実に保存したい」方へ</h2>
-    <p>
-      MCPの仕組み上、記憶の保存タイミングはAIの判断に任されています。
-      Claude Code をお使いの場合、これを<strong>毎ターン確実に保存する設定</strong>もご用意しています。
-      Claude Code に「<strong>毎ターン終わったら、会話の全文を Pro に自動保存する設定にして</strong>」と頼んでください。
-      これで保存し忘れがゼロになります。
-    </p>
-
-    <!-- price section hidden: sales suspended -->
-    <div style="display:none">
     <h2>価格について</h2>
     <p>
       <strong>先着100個限定 ¥1,280 / $10</strong>（通常価格 ¥1,980 / $15）でご提供しています。
       売り切れ次第、通常価格へ切り替わりますのでお早めにご検討ください。
+      日本語版は BOOTH で販売しています。海外ストア（Polar）は準備中です。
     </p>
-    </div>
+
+    <h2>お届けするもの</h2>
+    <p>
+      日本語の指示書と付属文書です。<strong>コードは含みません。</strong>
+      コードは、指示書を Claude Code に渡して、あなたの PC で生成します。
+      生成には Claude Code の有料プランの契約が必要で、使用量（トークン）を多く使います。
+      1 つの購入で使えるのは、購入者本人 1 人です。
+    </p>
 
     <h2>動作環境</h2>
     <ul>
-      <li>MCP対応のAIツール（Claude Code / Claude Desktop / Cursor / Windsurf など）</li>
+      <li>Claude Code（必須）</li>
+      <li>Claude のデスクトップアプリ（任意）</li>
       <li>Python 3.10以上</li>
-      <li>Windows 11・Ubuntuで動作確認済み（Macでも動作する設計です）</li>
+      <li>Windows 11・Linux（macOS は対象外です）</li>
       <li>Redis 等の追加ソフトは不要</li>
     </ul>
 
@@ -188,10 +135,9 @@
       もっと技術的な詳細を知りたい方は、<a href="N3MCMCP-Pro-説明書.md">技術リファレンス（README）</a>もご用意しています。
     </p>
 
-    <!-- purchase buttons hidden: sales suspended -->
     <div class="btn-row">
-      <span style="display:none"><a href="https://neuralnexusnote.booth.pm/items/8356734" target="_blank" rel="noopener"
-        class="btn btn-primary">BOOTHで購入（日本語版）</a></span>
+      <a href="https://neuralnexusnote.booth.pm/items/8356734" target="_blank" rel="noopener"
+        class="btn btn-primary">BOOTHで購入（日本語版）</a>
       <!-- POLAR: 英語版の購入ボタン(Polar の製品 URL が決まったら入れる) -->
       <a href="../index.html#products" class="btn btn-ghost">製品一覧に戻る</a>
       <a href="n3mcmcp-lite-guide.html" class="btn btn-ghost">まずはLite版を見る</a>
