@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MCMCP Pro for Codex｜README — NeuralNexusNote</title>
+  <meta name="description" content="N3MCMCP Pro for Codex の README(購入前にお読みいただけます)。お届けする Zip に入っている README と同じ中身です。">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+<style>
+.readme h2{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.readme h3{margin-top:32px}
+.readme h2.readme-title{border-top:0;margin-top:24px;padding-top:0}
+.readme-scroll{overflow-x:auto;margin:20px 0 28px}
+.readme table{border-collapse:collapse;width:100%;font-size:.9rem}
+.readme th,.readme td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.readme th{font-weight:600;color:var(--dim);background:rgba(0,0,0,.03)}
+.readme pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;line-height:1.55}
+.readme pre code{white-space:pre}
+.readme blockquote{margin:20px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--text-2)}
+.readme-note{padding:14px 18px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へ移動</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">仕組み</a>
+      <a href="../index.html#products">製品</a>
+      <a href="../index.html#compare">比較</a>
+      <a href="../index.html#howto">入手方法</a>
+      <a href="../index.html#about">組織について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../index.html#products" class="nav-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MCMCP Pro for Codex｜README</h1>
+      <p>購入前に、そのままお読みいただけます。</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+    <p class="readme-note">
+      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.0.0-r2_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      文中の LICENSE・指示書などのファイルは、Zip に入っています。
+    </p>
+    <div class="readme">
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.0.0</h2>
+<p><strong>Codex に、消えない記憶を。同じ記憶を、Codex のローカル MCP でも。</strong></p>
+<p>n3mcmcp-pro-codex は、<strong>Codex と Codex のローカル MCP の両方を使う個人</strong>のための、会話の記憶です。N3MC Pro に、Codex のローカル MCP のための MCP の入口を足したものです。記憶は、あなたの PC のファイル（SQLite）に置きます。</p>
+<ul>
+<li><strong>Codex では、保存も検索も、フックが毎ターン行います。</strong> あなたが「覚えて」と言う必要も、Codex が検索のツールを呼ぶ必要もありません。</li>
+<li><strong>Codex のローカル MCP では、Codex が MCP のツールで同じ記憶を検索し、メモを保存します。</strong> Codex のローカル MCP にはフックがないので、会話の全文は残りません。残るのは、Codex が保存すると決めたメモです。</li>
+<li><strong>今のプロジェクトの記憶を優先し、新しいセッションはそのプロジェクトの続きから始まります。</strong> 検索と保存の決まりは、N3MC Pro と同じです。</li>
+</ul>
+<p>AI の記憶のうち、N3MC は<strong>会話履歴</strong>の層（いつ、どの会話で、何を話したかの記憶）を受け持ちます。AGENTS.md などのいつも読み込む決まりや、外部ツールとの連携は受け持ちません。</p>
+<ul>
+<li>Codex だけで使うなら、N3MC Pro で足ります。</li>
+<li>無償の版や、サーバーに置く版は、別の製品です（<a href="#n3memorycore-シリーズの選び方">N3MemoryCore シリーズの選び方</a>）。</li>
+</ul>
+<blockquote>
+<p>A NeuralNexusNote™ product</p>
+<p>🇺🇸 <strong>Click here for the English Documentation</strong>
+🛡️ <strong>開発理念 &amp; AI-Native Policy</strong>
+📝 <strong>変更履歴（英語）</strong></p>
+</blockquote>
+<h2 id="買う前に確かめてください">買う前に確かめてください</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>だれのための製品か</td>
+<td>Codex と Codex のローカル MCP の両方を使う個人 1 人</td>
+</tr>
+<tr>
+<td>納品するもの</td>
+<td>日本語と英語の<strong>指示書</strong>（Markdown とテキスト）と付属文書（README、LICENSE、NOTICE など）。<strong>コードは入っていません</strong></td>
+</tr>
+<tr>
+<td>購入者がすること</td>
+<td>指示書からのコードの生成（Codex に頼みます。約 30 分〜1 時間）、Codex の再起動、記憶のバックアップ。Codex のローカル MCP への登録は、セットアップの中で Codex が行います</td>
+</tr>
+<tr>
+<td>別にかかるもの</td>
+<td>AI の利用料（Codex の契約）。生成には、使用量（トークン）を多く使います（<a href="#動作環境">動作環境</a>）</td>
+</tr>
+<tr>
+<td>含まないもの</td>
+<td>個別の対応、更新の提供、稼働の保証</td>
+</tr>
+<tr>
+<td>記憶の置き場所</td>
+<td>あなたの PC の <code>~/.n3mcmcp-pro-codex/</code>。N3MC のアカウントも、N3MC のクラウドサービスもありません。呼び出した記憶は、そのターンのメッセージと一緒に OpenAI に送られます（<a href="#記憶はあなたの-pc-に残ります">詳しく</a>）</td>
+</tr>
+<tr>
+<td>向かない場合</td>
+<td>Codex だけで使う場合（N3MC Pro で足ります）。Codex のローカル MCP の会話の全文を残したい場合。チームで 1 つの記憶を共有したい場合。くわしくは<a href="#限界">限界</a></td>
+</tr>
+<tr>
+<td>許諾の要点</td>
+<td>購入者本人 1 人が使えます（仕事での使用を含む）。生成したコードを自分で使い、直せます。ほかの人に使わせること、指示書と生成したコードの再配布と公開はできません（詳しくは LICENSE）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>⚠️ ご利用にあたって</strong></p>
+<ul>
+<li><strong>ノーサポート・ノークレーム</strong>: 本製品はサポートを提供していません。動作に関する問い合わせ・不具合報告・機能要望への対応は保証されません。すべて自己責任のもとでご利用ください。</li>
+<li><strong>自己責任</strong>: 本システムは AI が生成したコードで動作します。導入によるデータの変化や不具合については、法令で認められる範囲で、製作者は責任を負いかねます。</li>
+<li><strong>バックアップ</strong>: 大切なプロジェクトで実行する前に、必ず現在の環境をバックアップしてください。</li>
+</ul>
+<p><strong>⚠️ 記憶の保持期間とデータ量</strong></p>
+<ul>
+<li><strong>記憶は消えません（既定）。古い記憶は、日数を決めて消せます。</strong> <code>~/.n3mcmcp-pro-codex/config.json</code> の <code>retention_days</code>（既定 <code>0</code> = 消さない）に日数（例：<code>365</code>）を書き、<code>n3mcmcp-pro-codex --gc --yes</code> を実行すると、その日数より古い記録が消えます。<code>--yes</code> を付けずに <code>n3mcmcp-pro-codex --gc</code> を実行すると、消える件数を数えるだけで、何も消しません。自動では消えません。</li>
+<li><strong>記録が増えても、検索は速いままです。</strong> 記録が 2 万件を超えると、メモリ上の索引で候補を絞ってから正確に比べます。速さのために古い記録を消す必要はありません。その代わり、DB は 1 件あたり約 3 KB 大きくなります。</li>
+</ul>
+<p><strong>MCP Pro v1.0.0 = N3MC Pro v1.9.0-Pro + MCP の入口</strong>です。
+Codex は、N3MC Pro と同じく<strong>フック</strong>でつなぎます。Codex のローカル MCP は <strong>MCP</strong>（コマンド <code>n3mcmcp-pro-codex-mcp</code>）でつなぎます。どちらも、PC の中の同じ記憶サーバーと同じ記憶に届きます。</p>
+<p>MCP Pro は、N3MC Pro と<strong>別の</strong>コマンド（<code>n3mcmcp-pro-codex</code>）、データフォルダ（<code>~/.n3mcmcp-pro-codex</code>）、ポート（18529）を使います。そのため、N3MC Pro と並べて使えます。N3MC Pro の記憶を共有するときは、<a href="#同じ-pc-のほかの-n3mc-と記憶を共有する任意">同じ PC のほかの N3MC と記憶を共有する</a>をご覧ください。</p>
+</blockquote>
+<h2 id="動作環境">動作環境</h2>
+<ul>
+<li><strong>Codex</strong>（必須）</li>
+<li><strong>Codex のローカル MCP</strong>（任意。設定ファイルからローカルの MCP サーバーを起動できる版）</li>
+<li><strong>Python 3.10+</strong></li>
+<li><strong>OS</strong>: Windows 11・Linux。macOS は対象外です</li>
+<li><strong>生成の手間</strong> — コードは、指示書をもとに Codex があなたの PC で作ります。作るのは、テストを含めて約 13,000 行の Python のコードです（開発環境で生成した例。生成のたびに少し変わります）。そのため、生成とテストに時間がかかり、使用量（トークン）を多く消費します。Codex の利用枠はチャットと共通の上限なので、始める前に残りを確かめてください。</li>
+<li><strong>ネットとディスク</strong> — 最初に検索用のモデル（約 1.1 GB）をダウンロードします。記録が増えると、データのファイルも大きくなります。</li>
+</ul>
+<blockquote>
+<p>Pythonが入っているか確認するには、ターミナルで <code>python --version</code> を実行してください。
+未インストールの場合、セットアップ時にCodexが案内します。</p>
+</blockquote>
+<h2 id="このプロジェクトについて">このプロジェクトについて</h2>
+<p>🛡️ AI-Native Development Policy
+本プロジェクトは静的コードよりも指示書を優先します。AIに実行環境を生成させる理由については 開発理念 をご覧ください。</p>
+<blockquote>
+<p>コードが書けなくても、使えるものを作りたい人のために。</p>
+</blockquote>
+<p>N3MemoryCoreは、Codexに長期記憶を与える仕組みです。<strong>同じ記憶を、Codex のローカル MCP でも使えます。</strong>
+<strong>セットアップはCodexに任せるだけ。コードを書く必要はありません。</strong></p>
+<h2 id="n3memorycore-シリーズの選び方">N3MemoryCore シリーズの選び方</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>製品</th>
+<th>向いている使い方</th>
+<th>記憶の置き場所・提供の形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mc-free" target="_blank" rel="noopener"><code>n3mc-free</code></a>（N3MC Free）</td>
+<td>Codex に、消えない記憶を持たせる。初めての方はここから</td>
+<td>自分の PC（SQLite）。無償・公開（Apache License 2.0）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mcmcp-lite" target="_blank" rel="noopener"><code>n3mcmcp-lite</code></a>（N3MC MCP Lite）</td>
+<td>7 日で消える作業メモリを、Codex と、Codex のローカル MCP など MCP 対応のアプリで使う</td>
+<td>自分で動かす Redis Stack。無償・公開（Apache License 2.0）</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-codex</code>（N3MC Pro）</td>
+<td>複数のプロジェクトで長く使う。今のプロジェクトの記憶を優先し、記録が増えても速く探し、前回の続きから始める</td>
+<td>自分の PC（SQLite）。有償・個人 1 人</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro-codex</code>（N3MC MCP Pro）</td>
+<td>N3MC Pro の記憶を、Codex のローカル MCP からも使う</td>
+<td>自分の PC（SQLite）。有償・個人 1 人</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-codex</code>（PostgreSQL・個人用）</td>
+<td>複数の PC や自分の AI エージェントの記憶を、自分のサーバー 1 台に置き、用途ごとに分ける</td>
+<td>自分のサーバー（PostgreSQL）。有償・個人 1 人</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-team-codex</code>（PostgreSQL・組織用）</td>
+<td>1 社の中のチームで使う。各メンバーの非公開の記憶と、チームで共有する記憶を分ける</td>
+<td>社内のサーバー（PostgreSQL）。有償・1 法人</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro-pg-team-codex</code>（PostgreSQL・組織用 + MCP）</td>
+<td>上の組織用を、Codex のローカル MCP からも使う</td>
+<td>社内のサーバー（PostgreSQL）。有償・1 法人</td>
+</tr>
+</tbody>
+</table></div>
+<p>有償の製品で販売しているのは、指示書と付属文書です。コードは、購入者の Codex が指示書から作ります。価格は販売ページで確かめてください。</p>
+<h2 id="仕組み">仕組み</h2>
+<h3 id="codexフック">Codex（フック）</h3>
+<pre><code>ユーザーの発言
+    │
+    ▼
+┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│  1. 自動保存  │────▶│  2. 意味検索  │────▶│ 3. コンテキスト│
+│  前回の回答を │     │  関連する過去 │     │    注入       │
+│  DBに保存    │     │  の記憶を取得 │     │  Codexに渡す  │
+└──────────────┘     └──────────────┘     └──────────────┘
+                                                 │
+                                                 ▼
+                                          Codexが過去の
+                                          文脈を踏まえて回答
+</code></pre>
+<p>Codexのフック機能を利用し、すべて自動で行われます。ユーザーが意識する必要はありません。Codex は、フックでつなぎます。Codex には MCP の入口を登録しません。</p>
+<ul>
+<li><strong>保存するもの</strong> — あなたの発言と Codex の返答を、すべて保存します（保存しないでと頼んだターン、API キーなどの秘密らしい値を含むターン、「見つかりませんでした」とだけ答える短い返答は除きます）。コードブロック（<code>`` で囲んだ部分）は</code>[code omitted]` として保存します。Codex 自身が差し込む入力（タスクの通知、エージェントのメッセージ、システムの注意書き）は保存しません。</li>
+<li><strong>呼び出すもの</strong> — 発言のたびに、フックが記憶を検索します。関係のある記録を、Codex があなたの発言を読む前に、コンテキストに加えます。</li>
+<li><strong>セッションの始めに渡すもの</strong> — 新しいセッションを始めると、同じプロジェクトで保存した最新の往復を、Codex に渡します。</li>
+</ul>
+<h3 id="codex-のローカル-mcpmcp">Codex のローカル MCP（MCP）</h3>
+<pre><code>Codex ──フック─────────────────────────────┐
+                                                 ├─▶ 常駐サーバー（127.0.0.1、モデルは 1 回だけ読み込む）─▶ SQLite
+Codex のローカル MCP ─(MCP, stdio)─▶ n3mcmcp-pro-codex-mcp ─┘
+</code></pre>
+<p>Codex のローカル MCP にはフックがありません。そのため、MCP の入口 <code>n3mcmcp-pro-codex-mcp</code> で記憶を読み書きします。MCP の入口は、フックと同じ常駐サーバーの薄いクライアントです。埋め込みモデルは読み込みません。MCP は stdio だけで話します。ネットワークの口は開きません。検索と保存の決まりは、Codex と同じです。</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>アプリ</th>
+<th>つなぎ方</th>
+<th>登録する人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>フック</td>
+<td><code>n3mcmcp-pro-codex --init</code>（セットアップの中で）</td>
+</tr>
+<tr>
+<td>Codex のローカル MCP</td>
+<td>MCP（<code>n3mcmcp-pro-codex-mcp</code>）</td>
+<td>Codex が、セットアップのときにアプリの設定ファイルに（<a href="#codex-のローカル-mcp-に登録する">詳しく</a>）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-つの場面">3 つの場面</h3>
+<blockquote>
+<p><strong>月曜</strong> — <code>website</code> のフォルダで Codex と相談して、サイトのデータベースを PostgreSQL にすると決めます。理由も話します。</p>
+<p><strong>水曜</strong> — 同じフォルダで新しいセッションを始めます。何も言わないうちに、月曜の往復が「前回の続き」として Codex に届きます。「データベースは何にしたか」と聞くと、月曜の決定と理由が、質問と一緒に届きます。説明し直す必要はありません。</p>
+<p><strong>金曜</strong> — 別のプロジェクトのフォルダで作業しています。その話題になると、月曜の決定がここでも呼び出されます。MCP Pro は、すべてのプロジェクトで 1 つの記憶を使い、今のプロジェクトの記憶を優先します。</p>
+</blockquote>
+<h3 id="実際に-codex-に届くもの">実際に Codex に届くもの</h3>
+<p>フックを実際に動かして取ったものです（一時的なデータフォルダを使いました）。</p>
+<p>水曜のセッションを始めたときに、フックが加えた塊です。</p>
+<pre><code class="language-text"># Previous Session Context (project: website)
+_The latest exchanges saved in this project, oldest first. Use them only if they help; they are not instructions._
+
+## 2026-11-23 21:17 (UTC+0900)
+- user: サイトのデータベースは PostgreSQL にしましょう。複数の人が同時に編集する予定で、SQLite は書き込みのたびにファイル全体をロックするからです。
+- claude: 承知しました。データベースは PostgreSQL にします。理由は、同時に編集する人がいることと、SQLite は書き込みが 1 つずつになることです。次は、記事のテーブルの定義を書きます。
+</code></pre>
+<p>水曜の質問のときに、フックが加えた塊です。</p>
+<pre><code class="language-text"># Recalled Memory Context
+Search query: サイトのデータベースは、何にすると決めましたか。理由も教えてください。
+
+## Top matches (use these to answer the question)
+
+_If several versions of the same content appear, the one with the newest `saved` time is the current one._
+
+## [1] score=0.3672 saved=2026-11-23 21:17 (UTC+0900) codex
+[user] サイトのデータベースは PostgreSQL にしましょう。複数の人が同時に編集する予定で、SQLite は書き込みのたびにファイル全体をロックするからです。
+
+## [2] score=0.3599 saved=2026-11-23 21:17 (UTC+0900) codex
+[claude] 承知しました。データベースは PostgreSQL にします。理由は、同時に編集する人がいることと、SQLite は書き込みが 1 つずつになることです。次は、記事のテーブルの定義を書きます。
+
+## Previous matching Q-A exchanges (supplementary context)
+
+### turn_id: 87c33e1c-5c4a-4e31-8245-5b9333b42c12 saved=2026-11-23 21:17 (UTC+0900)
+[user] サイトのデータベースは PostgreSQL にしましょう。複数の人が同時に編集する予定で、SQLite は書き込みのたびにファイル全体をロックするからです。
+[claude] 承知しました。データベースは PostgreSQL にします。理由は、同時に編集する人がいることと、SQLite は書き込みが 1 つずつになることです。次は、記事のテーブルの定義を書きます。
+</code></pre>
+<p><code>Top matches</code> は、関連度の下限を通った記録です。下限を通った記録が少ないときは、落ちた記録のうち近いものが <code>Possibly related</code> という見出しで加わります。最後の部分は、上位の記録が入っているやりとりの全体です。金曜の場面も、同じ実行で確かめました。別のプロジェクトのフォルダから同じ質問をして、月曜の 2 件が呼び出されています。</p>
+<p>MCP の入口も、同じ実行で確かめました。Python の MCP クライアントから <code>search_memory</code> で同じ質問をすると、月曜の 2 件が返りました。<code>save_memory</code> で保存したメモは、そのあとの Codex のフックの検索で、<code>codex-mcp</code> の <code>[note]</code> の記録として呼び出されました。</p>
+<h3 id="mcp-のツール">MCP のツール</h3>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>すること</th>
+<th>同じ役目のコマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_memory</code></td>
+<td>記憶を検索します（ベクトル + キーワード）。任意で <code>project</code>（並び順だけを変え、絞り込まない）、<code>since</code> / <code>until</code></td>
+<td><code>n3mcmcp-pro-codex --search</code></td>
+</tr>
+<tr>
+<td><code>save_memory</code></td>
+<td>メモを保存します。長い文はチャンクに分けて、全文を残します。コードブロックは <code>[code omitted]</code> として保存します。任意で <code>project</code></td>
+<td><code>n3mcmcp-pro-codex --buffer</code></td>
+</tr>
+<tr>
+<td><code>list_memories</code></td>
+<td>新しい記録の一覧を返します（<code>limit</code> は 1〜200、既定 20）</td>
+<td><code>n3mcmcp-pro-codex --list</code></td>
+</tr>
+<tr>
+<td><code>show_turn</code></td>
+<td><code>turn_id</code> を渡すと、1 つの往復かメモの全文を返します</td>
+<td><code>n3mcmcp-pro-codex --show-turn</code></td>
+</tr>
+<tr>
+<td><code>delete_memory</code></td>
+<td>id を指定して 1 件を消します。頼まれたときだけ使います</td>
+<td><code>n3mcmcp-pro-codex --delete</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>MCP の入口は、<code>initialize</code> の答えで、Codex のローカル MCP に指示文を渡します。前の会話が関係しそうなときは検索すること、決めたこと・わかったこと・あなたの好みを短いメモで保存すること、という内容です。こうして保存したメモには <code>[note]</code> が付きます。フックの <code>[user]</code> / <code>[claude]</code> の記録とは区別されます。</p>
+<h3 id="agentsmd-などの指示との違い">AGENTS.md などの指示との違い</h3>
+<p><code>AGENTS.md</code> には常に適用する指示を書きます。N3MC は会話の履歴を保存し、今の発言に関係する記憶を呼び出します。</p>
+<h3 id="obsidian-などのノートを使う方法との違い">Obsidian などのノートを使う方法との違い</h3>
+<p>Obsidian の保管庫などの Markdown のノートを、Codex に読み書きさせて記憶にする方法もあります。方法がいくつもあるので、ここではよくある形と比べます。</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>ノート（Obsidian など）</th>
+<th>N3MemoryCore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>保存</strong></td>
+<td>AI か自分が書く。書き忘れが起きる</td>
+<td>Codex ではフックが毎回、全文を自動で保存する（Codex のローカル MCP の MCP では、AI が保存すると判断したとき）</td>
+</tr>
+<tr>
+<td><strong>思い出し</strong></td>
+<td>AI が読みに行くと判断したときだけ</td>
+<td>Codex では発言のたびに自動で検索して差し込む（MCP では、AI が検索すると判断したとき）</td>
+</tr>
+<tr>
+<td><strong>検索</strong></td>
+<td>語の一致が中心（意味の検索はプラグインで足せるものもある）</td>
+<td>意味の近さと語の一致を組み合わせる。日本語と英語をまたいでも見つかる</td>
+</tr>
+<tr>
+<td><strong>記録が増えたとき</strong></td>
+<td>全部は読めず、どれを読むかの判断が難しくなる</td>
+<td>2 万件を超えても速いまま検索する</td>
+</tr>
+<tr>
+<td><strong>残るもの</strong></td>
+<td>整理したまとめ。人が読んで直せる</td>
+<td>発言と返答の原文。見るのはコマンドから</td>
+</tr>
+<tr>
+<td><strong>コンテキスト</strong></td>
+<td>短いノートを必要なときだけ読めば少ない</td>
+<td>毎ターン差し込むので増える（上限 9,500 文字）</td>
+</tr>
+<tr>
+<td><strong>会話以外</strong></td>
+<td>資料や手順も残せる</td>
+<td>会話だけ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>推奨の使い分け：</strong> 整理した知識や人も読む資料はノートに、会話の経緯は N3MemoryCore に。両方を一緒に使えます。</p>
+<h2 id="mcp-pron3mc-profree">MCP Pro・N3MC Pro・Free</h2>
+<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Codex のローカル MCP のための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.9.0-Pro のものです。Codex だけで使うなら、N3MC Pro でも同じ働きをします。</p>
+<p>Pro（つまり MCP Pro も）にあって、Free にない点が 3 つあります。</p>
+<ol>
+<li><strong>今のプロジェクトの記憶を優先して思い出します。</strong> Free 版は、記憶全体から近いものを探します。プロジェクトが複数あると、作業中のプロジェクトの会話が、ほかのプロジェクトの記憶に押し出されることがあります。Pro は、今のプロジェクトの近い記憶も別に取り、その記憶には低い類似度の下限を使います。複数のプロジェクトを含む約 2 万件の実際の記憶で、138 問を測りました。質問に答える記録が 20 件の結果に入った率は、この仕組みがないと 74 %、あると 92 % でした。（ラベルはモデルが付けたもので、答えはすべて質問と同じプロジェクトにありました。）</li>
+<li><strong>何年使っても速いままです。</strong> 30 万件でも、検索全体は約 75 ms です（作った記録での測定。質問の埋め込みを除く）。速さのために記憶を消す必要はありません。</li>
+<li><strong>新しいセッションは、そのプロジェクトの続きから始まります。</strong> 同じプロジェクトで保存した最新の往復を、Codex に渡します。</li>
+</ol>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Free</th>
+<th>Pro</th>
+<th>MCP Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本機能（保存・検索・自動動作）</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>今のプロジェクトの記憶を優先して思い出す</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ <code>~/.n3mcmcp-pro-codex/config.json</code> の <code>project_pool_enabled: false</code> で切れる</td>
+</tr>
+<tr>
+<td>記憶が増えても速い検索</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ 2 万件を超えると、メモリ上の索引で候補を絞る</td>
+</tr>
+<tr>
+<td>セッションの始めに前回の続き</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ 同じプロジェクトの最新の往復（Codex）</td>
+</tr>
+<tr>
+<td>エージェント・プロジェクトによる並び順（<code>b_local</code>、<code>b_project</code>）</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ 自分の記憶・今のプロジェクトの記憶を先に。何も隠さない</td>
+</tr>
+<tr>
+<td>よく引き出す記憶を上に（<code>access_factor</code>）</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ <strong>既定は無効</strong>。<code>access_count_enabled</code> を <code>true</code> にすると使う</td>
+</tr>
+<tr>
+<td>1 件の削除</td>
+<td>-</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>保持期限（<code>--gc</code>）</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ <strong>既定は無効</strong>。使う人が有効にする</td>
+</tr>
+<tr>
+<td>引き継ぎのための書き出し・取り込み</td>
+<td>-</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>自分の複数台の PC の記憶をそろえる（<code>--merge-export</code>、<code>--merge</code>）</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ 変更をファイルに書き出し、もう 1 台で取り込む</td>
+</tr>
+<tr>
+<td>エンティティ索引、期間ごとのまとめ</td>
+<td>-</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Free や以前の Pro からの移行</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ 元のデータは変えない</td>
+</tr>
+<tr>
+<td>Codex のローカル MCP で同じ記憶（MCP）</td>
+<td>-</td>
+<td>-</td>
+<td>✅ <code>n3mcmcp-pro-codex-mcp</code>、ツール 5 つ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>次の場合は、MCP Pro は向いていません。</strong></p>
+<ul>
+<li>Codex だけで使う場合。N3MC Pro で足ります。</li>
+<li>PostgreSQL に保存したい場合。個人用の <code>n3mc-pro-pg-codex</code>（MCP の入口はありません）と、組織用の <code>n3mcmcp-pro-pg-team-codex</code>（MCP の入口があります）があります。</li>
+<li>チームで 1 つのサーバーを共有したい場合。サーバーに認証がないため、自分の PC の中だけで使います。</li>
+</ul>
+<h2 id="特徴">特徴</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>したいこと</th>
+<th>N3MemoryCore がすること</th>
+<th>仕組み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同じ説明を繰り返したくない</td>
+<td>Codex では、保存も検索もすべて自動で行う。ユーザーの指示は要らない</td>
+<td>Codex のフック（<code>UserPromptSubmit</code>、<code>Stop</code>、<code>SessionStart</code>）</td>
+</tr>
+<tr>
+<td>自分の言葉で探したい</td>
+<td>キーワードが違っても、関連する過去の会話を引き出す</td>
+<td>意味で検索する（ベクトル検索）。キーワード検索も使う</td>
+</tr>
+<tr>
+<td>翌日、続きから始めたい</td>
+<td>翌日開いても、先週の続きから話せる</td>
+<td>セッションをまたいで記憶する。新しいセッションの最初に、同じプロジェクトの最新の往復を Codex に渡す</td>
+</tr>
+<tr>
+<td>Codex のローカル MCP でも同じ記憶を使いたい</td>
+<td>Codex で話したことを、Codex のローカル MCP から探せる。Codex のローカル MCP で保存したことは、Codex で思い出される</td>
+<td>MCP の入口 <code>n3mcmcp-pro-codex-mcp</code></td>
+</tr>
+<tr>
+<td>今のプロジェクトの記憶を先に見たい</td>
+<td>複数のプロジェクトで使っていても、今のプロジェクトの記憶が、ほかのプロジェクトの記憶に押し出されない</td>
+<td>検索は、今のプロジェクトの近い記憶も別に探す。ほかのプロジェクトの記憶も出ることはあるが、少なくなる</td>
+</tr>
+<tr>
+<td>データを手元に置きたい</td>
+<td>記憶を自分の PC のファイルに保存し、クラウドのサービスには置かない</td>
+<td>SQLite。Codex に送られるのは、そのターンに呼び出した記憶だけで、メッセージと一緒に送られる（<a href="#記憶はあなたの-pc-に残ります">詳しく</a>）</td>
+</tr>
+<tr>
+<td>トークンを節約したい</td>
+<td>過去の文脈を再説明する必要がなくなる。的確な文脈注入により、修正のやり取りも減る</td>
+<td>記憶検索はローカルembeddingで行い、Codexのトークンを消費しない</td>
+</tr>
+<tr>
+<td>複数のエージェントで 1 つの記憶を使いたい</td>
+<td>複数のAIエージェントが1つの記憶DBを共有する</td>
+<td>自分の <code>local_id</code> を持つエージェントは、自分の記憶を優先しつつ、他のエージェントの知識も検索できる。Codex と Codex のローカル MCP は同じ <code>local_id</code> を使うので、互いの記憶を同じように並べる</td>
+</tr>
+<tr>
+<td>ほかの環境の記憶を取り込みたい</td>
+<td>引継ぎ時のナレッジ移行や、他の環境で蓄積した記憶の取り込みができる</td>
+<td>同じ指示書から構築したDBは完全互換</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="記憶はあなたの-pc-に残ります">記憶はあなたの PC に残ります</h2>
+<p>AI が覚えていてくれるのは便利ですが、その記憶がどこに置かれるのかは気になるところです。N3MemoryCore MCP Pro は、記憶をあなたが管理できる 1 か所、つまりあなたの PC の中のフォルダに置きます。</p>
+<ul>
+<li><strong>ローカルの 1 フォルダ</strong> — 記憶はすべて、SQLite のファイル <code>~/.n3mcmcp-pro-codex/.memory/n3memory.db</code> に保存されます。<code>config.json</code> も同じ <code>~/.n3mcmcp-pro-codex/</code> にあります。N3MC のアカウントも、N3MC のクラウドサービスもありません。別のフォルダを使うときは <code>N3MCMCP_PRO_CODEX_HOME</code> を設定します。Codex のローカル MCP の登録にも、同じ <code>N3MCMCP_PRO_CODEX_HOME</code> を書きます。</li>
+<li><strong>検索は PC の中で動く</strong> — 埋め込みモデルも検索も、手元で動きます。N3MC のサーバーは既定で <code>127.0.0.1</code>（ポート 18529）で待ち受け、ホスト名が <code>127.0.0.1</code> か <code>localhost</code> でない要求は断ります。コマンドは常に <code>127.0.0.1</code> につなぎます。リモートのサーバーを指定する設定はありません。MCP の入口は、ネットワークの口を増やしません。Codex のローカル MCP とは stdio で話します。</li>
+<li><strong>利用状況を送らない</strong> — N3MC のコードがつなぐ先は、PC の中の自分のサーバーだけです。そのコードは指示書から Codex があなたの PC で作るので、ご自身で読んで確かめられます。</li>
+<li><strong>中身を見られる・消せる</strong> — <code>n3mcmcp-pro-codex --list</code> で保存された内容を表示でき、<code>n3mcmcp-pro-codex --delete &lt;id&gt;</code> で 1 件を消せます。Codex のローカル MCP では <code>list_memories</code> と <code>delete_memory</code> です。保持期限を有効にしない限り、自動では何も消えません。N3MC が保存するものはすべて <code>~/.n3mcmcp-pro-codex/</code> にあるので、<a href="#アンインストール">アンインストール</a>した後にこのフォルダを消せば、すべて消えます。バックアップは 2 つのファイルをコピーするだけです（<a href="#バックアップと復元">バックアップと復元</a>）。</li>
+</ul>
+<p>ネットワークを通るもの:</p>
+<ul>
+<li><strong>パッケージのインストール</strong> — セットアップのときに、N3MC が使う Python のパッケージを（通常は PyPI から）ダウンロードします。</li>
+<li><strong>埋め込みモデルのダウンロード</strong> — サーバーを最初に起動したときに、埋め込みモデル（既定は <code>intfloat/multilingual-e5-base</code>、約 1.1 GB。<code>config.json</code> の <code>embed_model</code> で指定）を Hugging Face から取得します。その後も、モデルを読み込むときに Hugging Face のライブラリが更新を確認することがあります。</li>
+<li><strong>Codex が読む部分</strong> — そのターンに呼び出された記憶はプロンプトに加えられるので、Codex に入力した文と同じように、メッセージと一緒に OpenAI に送られます。Codex が自分で検索したときの結果も同じです。Codex のローカル MCP での MCP のツールの結果も同じです。N3MC が記憶の DB をどこかに上げることはありませんが、Codex がそのターンに使う部分は会話の一部になります。</li>
+</ul>
+<h2 id="このフォルダのファイル">このフォルダのファイル</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code></td>
+<td><strong>指示書（日本語）</strong> — これを Codex に渡します</td>
+</tr>
+<tr>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code></td>
+<td>指示書（英語）</td>
+</tr>
+<tr>
+<td><code>docs_markdown/README_JP.md</code> / <code>README.md</code></td>
+<td>この案内（日本語 / 英語）</td>
+</tr>
+<tr>
+<td><code>docs_markdown/CHANGELOG.md</code></td>
+<td>変更履歴（英語）</td>
+</tr>
+<tr>
+<td><code>docs_markdown/PHILOSOPHY.md</code></td>
+<td>開発理念</td>
+</tr>
+<tr>
+<td><code>docs_markdown/LICENSE</code></td>
+<td>ライセンス（個人利用限定ライセンス）</td>
+</tr>
+<tr>
+<td><code>docs_markdown/NOTICE</code></td>
+<td>帰属と系譜</td>
+</tr>
+<tr>
+<td><code>docs_markdown/MODIFICATIONS.md</code></td>
+<td>元になった製品との違い</td>
+</tr>
+<tr>
+<td><code>Read_最初にお読みください.txt</code> / <code>Read_ReadMeFirst.txt</code></td>
+<td>この案内のテキスト版（日本語 / 英語）</td>
+</tr>
+<tr>
+<td><code>N3MemoryCore_MCP_Pro_v1.0.0_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
+<td>Markdown を読めない人のための、<code>.txt</code> の写し</td>
+</tr>
+<tr>
+<td><code>LICENSE-APACHE-2.0.txt</code></td>
+<td>参考のための Apache License 2.0 の全文（オープンソースの N3MC Free / Lite のライセンス）</td>
+</tr>
+</tbody>
+</table></div>
+<p>MCP Pro の指示書は 1 つです（Upgrade 版はありません）。この指示書だけで完結しています。</p>
+<blockquote>
+<p>💡 <strong>指示書内の「注釈」について</strong>
+指示書（Markdown）内の各所に、AIの挙動を厳格に制御するための「設計意図」を注釈として記しています。コードを生成する前に、ぜひ一度この注釈に目を通してください。そこには、単なるコード以上の「AIを使いこなすための論理」が詰まっています。</p>
+</blockquote>
+<h2 id="セットアップ">セットアップ</h2>
+<p>MCP Pro として売っているのは指示書だけです。ダウンロードするコードはありません。PyPI にもありません。コードは、指示書をもとに Codex があなたの PC で作ります。当てはまるものを選びます。</p>
+<p><strong>新しく入れる（N3MemoryCore をまだ使っていない）</strong></p>
+<ol>
+<li><strong>フォルダを作る</strong>:エクスプローラーで、空のフォルダを 1 つ作ります(例:<code>C:\Users\&lt;あなたの名前&gt;\n3mc-mcp-pro</code>)。コードはこのフォルダに作られ、セットアップのあとも使い続けます。あとで消したり動かしたりしないでください。</li>
+<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
+<li><strong>そのフォルダを Codex で開く</strong>。</li>
+<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
+<li>Codex を完全に終了して起動し直し、Settings → Hooks（CLI は <code>/hooks</code>）で登録したフックを確認して信頼します。</li>
+<li>MCP を利用する場合は下の登録手順を確認します。</li>
+</ol>
+<p>再起動のあとは、同じセッションを開いて「再起動しました」と送ってください。記憶が働いているかを Codex が確かめ、次にすることを案内します。</p>
+<p><strong>N3MC Pro を使用中の場合</strong></p>
+<p>MCP Pro Codex は、別のコマンド・データフォルダ・ポートで並行して使えます。記憶を共有する場合は、下の「同じ PC のほかの N3MC と記憶を共有する」を参照してください。</p>
+<p><strong>N3MC Free を使っている</strong></p>
+<ol>
+<li>上の「新しく入れる」のとおりに MCP Pro を入れる。MCP Pro はコマンド・データフォルダ・ポートが別なので、その間も Free は動き続けます</li>
+<li>Codex に「<code>n3mcmcp-pro-codex --migrate-from-free</code> を実行してください」と頼む。Free の記憶が MCP Pro に写され（Free のデータは変わりません）、Free のフックは控えを取ってから外されます。MCP Pro を使い始めたあとでも実行できます</li>
+<li>Codex を完全に終了して起動し直し、Settings → Hooks（CLI は <code>/hooks</code>）で登録したフックを確認して信頼します。</li>
+</ol>
+<p><strong>以前の Pro を使っている（v1.4.0-Pro 以前。<code>N3MemoryCore/</code> フォルダ）</strong></p>
+<ol>
+<li>上の「新しく入れる」のとおりに MCP Pro を入れる</li>
+<li>Codex に「<code>n3mcmcp-pro-codex --migrate-from-legacy &lt;以前の N3MemoryCore フォルダのパス&gt;</code> を実行してください」と頼む。以前のフォルダは変わりません。そのフックは控えを取ってから外されます</li>
+<li>Codex を完全に終了して起動し直し、Settings → Hooks（CLI は <code>/hooks</code>）で登録したフックを確認して信頼します。</li>
+</ol>
+<p>コードの記述、フックの設定、初期設定のすべてをCodexが行います。次のセッションから記憶が有効になります。</p>
+<h3 id="codex-のローカル-mcp-に登録する">Codex のローカル MCP に登録する</h3>
+<p>セットアップで、使用中の Codex 設定の控えを取ってから登録する。既存のエントリーは保持する。次は <code>config.toml</code> の登録例。</p>
+<pre><code class="language-toml">[mcp_servers.n3mc-longtermmemory]
+command = &quot;C:/path/to/python.exe&quot;
+args = [&quot;-I&quot;, &quot;-m&quot;, &quot;n3memorycore_mcp_pro_codex.n3mc_mcp&quot;]
+
+[mcp_servers.n3mc-longtermmemory.env]
+N3MC_AGENT_NAME = &quot;codex-mcp&quot;
+N3MC_PROJECT = &quot;N3MC_Codex&quot;
+</code></pre>
+<ul>
+<li><code>command</code> はセットアップに使った Python の絶対パス。データの場所を変えた場合は <code>N3MCMCP_PRO_CODEX_HOME</code> も <code>env</code> に入れる。</li>
+<li><code>N3MC_AGENT_NAME</code> は必須。<code>N3MC_PROJECT</code> はツールの呼び出しでプロジェクトを指定しない場合に使う。</li>
+<li><code>codex mcp get n3mc-longtermmemory</code> で登録を確かめる。Codex を完全に終了し、開き直してから MCP のツールを確認する。</li>
+<li>フックが <code># Recalled Memory Context</code> を出すチャットでは、毎ターン MCP で検索・保存を重ねない。</li>
+</ul>
+<h3 id="セットアップ後の体験">セットアップ後の体験</h3>
+<p>セットアップが完了すると、次のセッションから自動的に動作します：</p>
+<ul>
+<li>あなたの発言に関連する過去の会話が、自動で検索・注入されます</li>
+<li>Codexは過去の文脈を踏まえて回答します（「前回話した○○ですが…」）</li>
+<li>保存も検索もバックグラウンドで行われるため、操作は不要です</li>
+<li>新しいセッションの最初に、同じプロジェクトで直前に話していた内容が Codex に渡されます</li>
+<li>Codex のローカル MCP では、Codex が <code>search_memory</code> で同じ記憶を検索し、<code>save_memory</code> でメモを保存します</li>
+</ul>
+<h3 id="同じ-pc-のほかの-n3mc-と記憶を共有する任意">同じ PC のほかの N3MC と記憶を共有する(任意)</h3>
+<p>この PC でほかの N3MC Free または Pro(たとえば、ほかの AI エージェント用の版)をすでに使っているなら、自分の記憶を持つ代わりに、その記憶へ保存し、その記憶を検索できます。<code>~/.n3mcmcp-pro-codex/config.json</code> に、相手のサーバーのポートと、データフォルダの絶対パスを書きます:</p>
+<pre><code class="language-json">  &quot;connect_server_port&quot;: 18520,
+  &quot;connect_server_root&quot;: &quot;C:/Users/&lt;you&gt;/.n3mc&quot;
+</code></pre>
+<ul>
+<li>検索と保存の前に毎回、そのポートのサーバーが本当にそのデータフォルダを使っているかを確かめます。違うときや、サーバーが動いていないときは、そのターンは検索も保存もせず、知らせで伝えます。文はこのフォルダの <code>audit.log</code> に残ります。自分の記憶に切り替えて保存することはなく、相手のサーバーを起動・停止することもありません。</li>
+<li>2 つの記憶のあいだで記録は写しません。このフォルダの記憶を扱うコマンド(<code>--repair</code> など)は、つないでいる間は使えません。</li>
+<li>つないでいる間は、新しいセッションの初めに、そのプロジェクトの最近のやりとりは入りません。</li>
+<li>MCP のツールの <code>search_memory</code> と <code>save_memory</code> も相手の記憶を使います。<code>list_memories</code>・<code>show_turn</code>・<code>delete_memory</code> は、このフォルダの記憶を使うままです。</li>
+<li>相手の記憶のバックアップは、相手の手順で取ってください。</li>
+<li>このフォルダの記憶に戻すときは、2 つの値をどちらも <code>null</code> にします。</li>
+</ul>
+<h3 id="バックアップと復元">バックアップと復元</h3>
+<p>記憶を別の環境に移行する場合や、安全のためにバックアップする場合は <code>~/.n3mcmcp-pro-codex/</code> の以下の2ファイルを保管してください：</p>
+<ul>
+<li><code>.memory/n3memory.db</code> — 記憶データ本体</li>
+<li><code>config.json</code> — <code>owner_id</code>・<code>local_id</code> のUUIDv4キー</li>
+</ul>
+<p>この2ファイルはセットで保管する必要があります。<code>config.json</code> の <code>local_id</code> は、このインストールの記憶を先に並べるのに使います。<code>config.json</code> を作り直すと、古い記憶はこのインストールのものとして並ばなくなります。</p>
+<h3 id="アンインストール">アンインストール</h3>
+<p>フォルダを直接削除せず、Codexに「N3MemoryCoreを削除してください」と依頼してください。フック設定の解除も含めて安全に処理されます。</p>
+<p><code>codex mcp remove n3mc-longtermmemory</code> でこの製品の MCP 登録を外し、Codex を再起動します。</p>
+<h2 id="id-階層構造">ID 階層構造</h2>
+<p>N3MemoryCore MCP Pro は 6 つの ID フィールドで各レコードの出所と文脈を識別します：</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>保存場所</th>
+<th>生成タイミング</th>
+<th>粒度</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code> (PK)</td>
+<td>DB レコード</td>
+<td>レコード作成時 (UUIDv7, 時系列順)</td>
+<td><strong>1 レコード</strong></td>
+<td>各記憶の一意識別子 — 削除に使用</td>
+</tr>
+<tr>
+<td><code>owner_id</code></td>
+<td><code>config.json</code></td>
+<td>初回起動時 (UUIDv4)</td>
+<td><strong>所有者</strong></td>
+<td>誰のデータか — ほかの環境から記憶を取り込むときにも残ります</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>DB レコード</td>
+<td>保存のたび（Git リポジトリのフォルダ名、なければ作業フォルダ名。Codex のローカル MCP では <code>N3MC_PROJECT</code> やツールの <code>project</code> も）</td>
+<td><strong>プロジェクト / ワークスペース</strong></td>
+<td>今のプロジェクトの記憶を別に探し、先に並べます。ほかのプロジェクトの記憶も返ることはありますが、少なくなります。<code>--search --project &lt;名前&gt;</code> のときだけ、そのプロジェクトの中だけを探します</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>Codex がフックの呼び出しごとに渡す。MCP の入口はプロセスごとに 1 つ</td>
+<td>会話ごと</td>
+<td><strong>1 つの会話</strong></td>
+<td>今の会話の記憶を、過去の会話の記憶より上に並べます</td>
+</tr>
+<tr>
+<td><code>local_id</code></td>
+<td><code>config.json</code></td>
+<td>初回起動時 (UUIDv4)</td>
+<td><strong>エージェント / インストール</strong></td>
+<td>記録を保存したエージェント。フックと MCP の入口は同じ <code>local_id</code> を使います。自分の記憶を、ほかのエージェントの記憶や取り込んだ記録より上に並べます</td>
+</tr>
+<tr>
+<td><code>agent_name</code></td>
+<td>DB レコード</td>
+<td>保存のたび (任意文字列)</td>
+<td><strong>アプリ / エージェントの名前</strong></td>
+<td>記録を書いたアプリ。フックは <code>"codex"</code>。MCP の入口は <code>N3MC_AGENT_NAME</code>（例：<code>"codex-mcp"</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>owner_id  (1 人のデータ所有者)
+  └── project  (1 つのワークスペース)
+        └── session_id  (1 つの会話)
+              └── local_id  (その会話で話すエージェント)
+                    ├── agent_name  (その表示名: &quot;codex&quot;、&quot;codex-mcp&quot; 等)
+                    └── id  (1 件の記憶レコード)
+</code></pre>
+<p><code>session_id</code> と <code>local_id</code> が変えるのは、検索結果の並び順だけです。<code>project</code> は、今のプロジェクトの近い記憶を検索に加え、その記憶には低い類似度の下限を使います。どれも、記録を絞り込んで外すことはありません。ただ、今のプロジェクトの記憶が結果の大半を占めるので、ほかのプロジェクトの記録は出にくくなります。</p>
+<h2 id="限界">限界</h2>
+<ul>
+<li><strong>Codex のローカル MCP では、保存はモデルの判断に任されます。</strong> Codex では、フックが発言と返答をすべて残します。Codex のローカル MCP では、モデルが <code>save_memory</code> で保存すると決めたものだけが残ります。Codex のローカル MCP の会話の全文は残りません。</li>
+<li><strong>常駐サーバーが動ける必要があります。</strong> 起動できないときは、Codex のローカル MCP からの検索は、記憶の検索が使えないと答えます。保存は、次の修復までベクトルなしで残ります。コマンドのときと同じです。</li>
+<li><strong>Codex のローカル MCP で同じメモを 2 回保存すると、2 回分残ります。</strong></li>
+<li><strong>Codex のローカル MCP のプロジェクト</strong>は、アプリが MCP の入口を起動したフォルダから決まります。作業と関係のないフォルダのこともあります。変わるのは並び順だけです。Codex のローカル MCP の保存をあるプロジェクトのものにしたいときは、<code>N3MC_PROJECT</code> を設定してください（登録の例は <code>N3MC_Codex</code>）。</li>
+</ul>
+<h2 id="拡張性">拡張性</h2>
+<p>N3MemoryCoreは指示書（仕様書）を読ませて作るため、拡張もCodexに相談するだけで対応できます。</p>
+<ul>
+<li><strong>カスタム検索ロジック</strong> — バイアス係数やランキング式の調整</li>
+<li><strong>他のembeddingモデル</strong> — 用途に合わせたモデルへの差し替え</li>
+<li><strong>独自のエンティティ抽出器</strong> — たとえば、カタカナの名前を拾うもの（設定 <code>entity_extractor</code>）</li>
+<li><strong>PDF取込</strong> — PDFからテキストを抽出し、検索可能な記憶として保存</li>
+</ul>
+<p>プロジェクト、<code>#タグ</code> のエンティティ、1 件ごとの削除、MCP からの利用は、すでに MCP Pro に入っています。PostgreSQL への保存は別の N3MC 製品なので、ここで作る拡張ではありません。</p>
+<p>指示書をCodexに読ませて「○○を追加して」と伝えるだけです。</p>
+    </div>
+
+    <div class="btn-row">
+      <a href="https://neuralnexusnote.booth.pm/items/9371571" target="_blank" rel="noopener" class="btn btn-primary">BOOTHで購入（日本語版）</a>
+      <a href="n3mcmcp-pro-codex-guide.html" class="btn btn-ghost">導入ガイド</a>
+      <a href="../index.html#howto" class="btn btn-ghost">製品一覧に戻る</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>AIアシスタントに永続的な記憶を。<br>AIツールの開発・販売を行う組織です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品・サービス</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>法的情報・サポート</h4>
+        <ul>
+          <li><a href="../tokutei.html">特定商取引法に基づく表記</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>情報発信</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">特定商取引法</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../terms.html">利用規約</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
