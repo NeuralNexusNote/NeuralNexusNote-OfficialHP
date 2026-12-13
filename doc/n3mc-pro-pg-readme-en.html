@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC Pro on PostgreSQL | README — NeuralNexusNote</title>
+  <meta name="description" content="The README of N3MC Pro on PostgreSQL, readable before you buy. It is the same as the README in the Zip you receive.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+<style>
+.readme h2{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.readme h3{margin-top:32px}
+.readme h2.readme-title{border-top:0;margin-top:24px;padding-top:0}
+.readme-scroll{overflow-x:auto;margin:20px 0 28px}
+.readme table{border-collapse:collapse;width:100%;font-size:.9rem}
+.readme th,.readme td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.readme th{font-weight:600;color:var(--dim);background:rgba(0,0,0,.03)}
+.readme pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;line-height:1.55}
+.readme pre code{white-space:pre}
+.readme blockquote{margin:20px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--text-2)}
+.readme-note{padding:14px 18px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../index.html#howto">How to get it</a>
+      <a href="../index.html#about">About</a>
+      <a href="../contact-en.html">Contact</a>
+      <a href="../index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC Pro on PostgreSQL | README</h1>
+      <p>You can read it before you buy.</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+    <p class="readme-note">
+      This is the same README as the one in <code>n3mc-pro-pg_v1.0.0_EN.zip</code>.
+      The files it mentions, such as LICENSE and the specification, are in the Zip.
+    </p>
+    <div class="readme">
+<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-v100" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg) v1.0.0</h2>
+<p><strong>The memory of your own PCs and AI agents, on one server of your own. Divided into an area for each use, never mixed.</strong></p>
+<p>n3mc-pro-pg is a conversation memory for <strong>one person who uses Claude Code</strong>. The memory is kept in PostgreSQL on one server you manage, such as a VPS. Your own PCs (a desktop, a laptop) and your own AI agents running on that server (an AI secretary, an AI organization and so on) connect to it.</p>
+<ul>
+<li><strong>The memory is divided into an area for each use.</strong> With separate areas for, say, "the AI secretary", "the AI organization" and "the relay between PCs", the memory of one area never mixes into another. The database (PostgreSQL's Row Level Security) keeps them apart.</li>
+<li><strong>Each PC or agent that connects gets its own key.</strong> Stopping one, or giving it a new key, touches nothing else.</li>
+<li><strong>Hooks save every message and reply each turn, search for related memories, and hand them to Claude.</strong></li>
+</ul>
+<p>Of the AI's memory, N3MC covers the <strong>conversation history</strong> layer (what was said, when, and in which conversation). It does not cover the rules that are always loaded (such as CLAUDE.md) or connections to external tools.</p>
+<ul>
+<li>For one PC only, N3MC Pro (SQLite, no server) is the better fit.</li>
+<li>For several people, use n3mc-pro-pg-team, the product for organizations. This product is for the purchaser alone.</li>
+</ul>
+<blockquote>
+<p>A NeuralNexusNote™ product</p>
+<p>🇯🇵 <strong>日本語のドキュメントはこちら</strong>
+🛡️ <strong>Philosophy &amp; AI-Native Policy</strong></p>
+</blockquote>
+<h2 id="check-before-you-buy">Check before you buy</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who it is for</td>
+<td>One person who uses Claude Code. <strong>You must be able to run PostgreSQL and Docker on a server (a VPS, for example) yourself</strong></td>
+</tr>
+<tr>
+<td>What you receive</td>
+<td>The <strong>specification</strong> in Japanese and English (Markdown and text) and its documents (README, LICENSE, NOTICE, …). <strong>No code is included</strong></td>
+</tr>
+<tr>
+<td>What the purchaser does</td>
+<td>Generate the code from the specification (ask Claude Code; about 30 minutes to 1 hour), build the server, add and stop areas and connections (PCs and agents), check backups and restores</td>
+</tr>
+<tr>
+<td>Costs not included</td>
+<td>The AI service (your Claude Code plan), the VPS or other server</td>
+</tr>
+<tr>
+<td>Not included</td>
+<td>Individual support, updates, any guarantee of operation. <strong>No program that synchronizes the memory of your PCs through the server is included</strong> (this product provides the server and the areas for it)</td>
+</tr>
+<tr>
+<td>License in short</td>
+<td>For the purchaser in person (one person), including use for work. You may run it on a server you manage (a rented VPS included) and connect to it over the internet from your own devices and agents, with no limit on their number. Letting anyone else use it (including giving them a key), providing it as a service to others and publishing it are not allowed (see LICENSE)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>⚠️ Before you use it</strong></p>
+<ul>
+<li><strong>No support, no claims</strong>: this product comes without support. Questions, bug reports and feature requests are not guaranteed an answer. Use it at your own risk.</li>
+<li><strong>Your own risk</strong>: the system runs on code generated by AI. To the extent permitted by law, the author is not liable for data changes or faults caused by installing it.</li>
+<li><strong>Backups</strong>: backing up the server and testing the restore are your own tasks.</li>
+</ul>
+</blockquote>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Server</strong>: Docker Engine with the Compose plugin (Linux; a VPS is assumed) or Docker Desktop (Windows 11). Building the image needs internet once (the CPU build of PyTorch and the embedding model, about 1.1 GB). The embedding model also uses about 1.1 GB of memory</li>
+<li><strong>PCs and agent environments</strong>: Windows 11 or Linux, Python 3.10 or later, Claude Code, and port 443 of the server reachable</li>
+<li><strong>OS</strong>: Windows 11 and Linux (macOS is not a target)</li>
+<li><strong>A Claude Code plan</strong> — Pro, Max, Ultra, Team or Enterprise, or a Console (pay-as-you-go API) account. The free plan does not include Claude Code.</li>
+<li><strong>Generation effort</strong>: Claude Code writes the code on your PC from the specification: about 13,000 lines of Python, tests included (an example generated in our development environment; the count varies a little from run to run). Generating and testing that much code takes time and consumes a lot of usage (tokens). Your Claude Code usage limit is shared with the chat, so check how much is left before you start. Sonnet is recommended. On the Pro plan (the lowest paid plan), generation alone can reach the limit. If it stops at the limit, send "Please continue" in the same session after the limit resets; it carries on from where it stopped. A measured example: on a Hyper-V virtual machine (Windows 11, 4 CPU cores, 8 GB of memory) with Sonnet, generating the code, deploying the server and running the acceptance checks took about one hour up to the restart request, including building the server image (downloading PyTorch and the search model of about 1.1 GB). It varies with your network speed and your PC</li>
+<li>You can also try it on one PC (the server in Docker Desktop, the same PC set up as a connection)</li>
+<li>It cannot be installed on one PC side by side with n3mc-pro-pg-team or n3mcmcp-pro-pg-team, the products for organizations (they use the same package and commands)</li>
+</ul>
+<h2 id="choosing-among-the-n3memorycore-products">Choosing among the N3MemoryCore products</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Best for</th>
+<th>Where the memory lives, and how it is provided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mc-free" target="_blank" rel="noopener"><code>n3mc-free</code></a> (N3MC Free)</td>
+<td>Giving Claude Code a memory that does not fade. Start here if you are new</td>
+<td>Your own PC (SQLite). Free and public (Apache License 2.0)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mcmcp-lite" target="_blank" rel="noopener"><code>n3mcmcp-lite</code></a> (N3MC MCP Lite)</td>
+<td>A working memory that clears itself after 7 days, shared by Claude Code and MCP applications such as the Claude desktop app</td>
+<td>A Redis Stack that you run. Free and public (Apache License 2.0)</td>
+</tr>
+<tr>
+<td><code>n3mc-pro</code> (N3MC Pro)</td>
+<td>Long use across many projects: recalls the current project first, stays fast as records grow, and starts from where you stopped</td>
+<td>Your own PC (SQLite). Paid, one person</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro</code> (N3MC MCP Pro)</td>
+<td>Using the N3MC Pro memory from the Claude desktop app as well</td>
+<td>Your own PC (SQLite). Paid, one person</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg</code> (PostgreSQL, personal)</td>
+<td>Keeping the memory of several PCs and your own AI agents on one server of your own, separated by use</td>
+<td>Your own server (PostgreSQL). Paid, one person</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-team</code> (PostgreSQL, organization)</td>
+<td>A team inside one company: each member's private memory is kept apart from what the team shares</td>
+<td>A server in the company (PostgreSQL). Paid, one legal entity</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro-pg-team</code> (PostgreSQL, organization + MCP)</td>
+<td>The organization edition above, also used from the Claude desktop app</td>
+<td>A server in the company (PostgreSQL). Paid, one legal entity</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the paid products sell is the specification and its documents. The purchaser's Claude Code writes the code from the specification. See the sales page for prices.</p>
+<h2 id="how-it-works">How it works</h2>
+<pre><code>Your PCs and AI agents (Python standard library only)        One server of your own (a VPS, Docker Compose)
+Claude Code ── hooks, n3mc-pg ──HTTPS (key per connection)──▶ Caddy :443 ──▶ N3MC server ──▶ PostgreSQL
+                                                                            (embedding model)  (areas and connections kept apart)
+</code></pre>
+<ul>
+<li><strong>One server.</strong> PostgreSQL, the N3MC server (search and saving, the embedding model) and Caddy (HTTPS) run with Docker Compose. Only port 443 is published. The HTTPS certificate comes from your own certificate authority, which Caddy creates.</li>
+<li><strong>PCs and agent environments run a client only.</strong> The hooks and the CLI send everything over HTTPS with the connection's own key. No database connection string and no embedding model are kept on a PC.</li>
+<li><strong>When the server cannot be reached, messages wait on the PC and are sent later.</strong> Claude Code is never blocked.</li>
+</ul>
+<p>There are three hooks (<code>UserPromptSubmit</code>, <code>Stop</code>, <code>SessionStart</code>). Each turn they search the memory and give the results to Claude as <code># Recalled Memory Context</code>; at the start of a new session they give the latest exchanges you saved in the same project. Code blocks are stored as <code>[code omitted]</code>.</p>
+<h2 id="an-area-for-each-use">An area for each use</h2>
+<p>The specification calls an area a "team" and a connection a "member" (it uses the same mechanism as the product for organizations). For example:</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What connects</th>
+<th>Visible inside the area (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI secretary</td>
+<td>The AI secretary agent</td>
+<td>The AI secretary's own records</td>
+</tr>
+<tr>
+<td>AI organization</td>
+<td>One connection for each agent</td>
+<td>Each agent's own records, and the records the agents shared</td>
+</tr>
+<tr>
+<td>Relay between PCs</td>
+<td>The desktop, the laptop</td>
+<td>Each PC's own records, and the shared records</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Areas never mix, whatever the setting.</strong> A connection of one area can neither read nor write the records of another.</li>
+<li><strong>Whether the connections of one area see each other's records</strong> is chosen when the server is built (one setting for the whole server; <strong>the default is "no"</strong>). With "no", each connection reads its own records and the shared ones; with "yes", every connection of an area reads every record of that area.</li>
+<li>Programs other than Claude Code (such as a synchronization program you build separately) can read and write under the same rules, by sending requests to the server's HTTP endpoints with a connection's key.</li>
+</ul>
+<h2 id="what-is-kept-apart-and-what-is-not-guaranteed">What is kept apart, and what is not guaranteed</h2>
+<ul>
+<li><strong>Kept apart</strong>: every request is authenticated with the connection's own key. The database (PostgreSQL's Row Level Security) decides which rows each connection can read. <strong>Conversations saved by the hooks are always that connection's private records.</strong> Records are shared only when you ask (<code>--buffer-team</code>, <code>--share</code>). An area's admin (<code>admin</code>) cannot see the other connections' private records either (with the default setting). Another area's records are never read.</li>
+<li><strong>Not guaranteed</strong>: the database administrator's (operator's) connection, <code>pg_dump</code> files and backups <strong>contain the records of every area</strong>. A compromised server process can reach the records of every area.</li>
+<li><strong>On a VPS, the server is reachable from the internet.</strong> Publish nothing but port 443 (and the SSH that manages the host). A key is 43 random characters, and an address with repeated failures is blocked. <strong>The VPS provider can reach the host's disk and memory.</strong> Which provider keeps your memory is your decision.</li>
+<li><strong>Secret replacement covers common forms only.</strong> Common forms of API keys, tokens and passwords are replaced with <code>[secret omitted]</code> before saving. It does not recognize every secret. Misses and false positives have not been measured on real conversations.</li>
+<li><strong>Recalled excerpts go to the AI service.</strong> Records found by the search are sent by Claude Code with the request to the model. Keeping the database on your own server does not keep the recalled excerpts there.</li>
+<li><strong>The PC keeps the conversation too.</strong> Each PC keeps the raw text of what it saved (before replacement) in <code>~/.n3mc-pg/.memory/audit.log</code> and, until delivered, in <code>outbox/</code>.</li>
+</ul>
+<p>Where the data is, what deletion reaches, and what you decide (areas and connections, keys and the network, where the server runs, what may be recorded, retention, protection and destruction of backups, the AI service) are summarized in §3.15 of the specification.</p>
+<h2 id="other-features">Other features</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop recording for a while</td>
+<td><code>n3mc-pg --pause</code> / <code>--resume</code>. While paused, nothing is kept on the PC or on the server</td>
+</tr>
+<tr>
+<td>Never record some projects</td>
+<td><code>excluded_projects</code> in the connection's <code>config.json</code></td>
+</tr>
+<tr>
+<td>Bring your Free or Pro memories</td>
+<td><code>n3mc-pg --migrate-from-free</code> / <code>--migrate-from-pro</code>. They become that connection's private records</td>
+</tr>
+<tr>
+<td>Delete old records</td>
+<td>Nothing is deleted automatically by default. You can set a retention period</td>
+</tr>
+<tr>
+<td>Search a large memory fast</td>
+<td>Above 20,000 records, pgvector's HNSW index is used</td>
+</tr>
+<tr>
+<td>See who did what</td>
+<td>The server's audit table (no content, no search text)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="compared-with-note-based-memory-obsidian-and-similar">Compared with note-based memory (Obsidian and similar)</h2>
+<p>Another way to give Claude Code a memory is to let it read and write Markdown notes, such as an Obsidian vault. There are many variants; this compares the common form.</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Notes (Obsidian and similar)</th>
+<th>N3MemoryCore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Saving</strong></td>
+<td>The AI or you write the notes; things get left out</td>
+<td>Hooks save every message in full, automatically</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>Only when the AI decides to read the notes</td>
+<td>Searched and injected automatically on every message</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>Mostly word matching (some plugins add semantic search)</td>
+<td>Semantic similarity plus word matching; finds matches across Japanese and English</td>
+</tr>
+<tr>
+<td><strong>As records grow</strong></td>
+<td>Too many to read; choosing which to read gets harder</td>
+<td>Stays fast beyond 20,000 records</td>
+</tr>
+<tr>
+<td><strong>What is kept</strong></td>
+<td>Curated summaries that people can read and edit</td>
+<td>The original messages and replies, viewed through commands</td>
+</tr>
+<tr>
+<td><strong>Context use</strong></td>
+<td>Low, if short notes are read only when needed</td>
+<td>Higher, as matches are injected every turn (capped at 9,500 characters)</td>
+</tr>
+<tr>
+<td><strong>Beyond conversations</strong></td>
+<td>Documents and procedures can be kept too</td>
+<td>Conversations only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recommended usage:</strong> curated knowledge and documents people read → notes; the history of your conversations → N3MemoryCore. The two work together.</p>
+<h2 id="what-was-checked-and-what-was-not">What was checked, and what was not</h2>
+<p>The specification contains an acceptance test you can run yourself (with fictional connections: privacy, sharing, rights, stopping a connection, restore from a backup, recall by a connection that replaced another, the recording pause, secret replacement, isolation off, another area kept apart). Run it after building the server, before you start using it.</p>
+<p><strong>About search (RAG)</strong>: the acceptance test searches records with the default settings and checks that the results and where they came from reach Claude Code. Search quality depends on the language and on what is recorded: after you start, check it with your own data and adjust the settings if needed.</p>
+<p>Not checked:</p>
+<ul>
+<li>Operation on a VPS with connections over the internet</li>
+<li>Which VPS size is enough (memory, CPU, the number of connections and the load)</li>
+<li>Misses and false positives of the secret patterns on real conversations</li>
+<li>Search quality in this setup</li>
+</ul>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n3mc-pro-pg-v1.0.0_EN.md</code></td>
+<td>The specification (English) — give this file to Claude Code</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-v1.0.0_JP.md</code></td>
+<td>The specification (Japanese)</td>
+</tr>
+<tr>
+<td><code>README.md</code> / <code>README_JP.md</code></td>
+<td>This document (English / Japanese)</td>
+</tr>
+<tr>
+<td><code>N3MC-PG_OperationGuide_v1.0.0_EN.md</code> / <code>_JP.md</code></td>
+<td>Operation guide (adding areas and devices, daily operation, replacing a PC, backup; English / Japanese)</td>
+</tr>
+<tr>
+<td><code>CHANGELOG.md</code></td>
+<td>Changes per version</td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>Personal Use License</td>
+</tr>
+<tr>
+<td><code>NOTICE</code>, <code>MODIFICATIONS.md</code>, <code>LICENSE-APACHE-2.0.txt</code></td>
+<td>Copyright notices and the differences from N3MC Free and Pro</td>
+</tr>
+<tr>
+<td><code>PHILOSOPHY.md</code></td>
+<td>Philosophy</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Markdown files are in <code>docs_markdown/</code>. A <code>.txt</code> copy of each, for readers without a Markdown viewer, is next to this file. <code>Read_ReadMeFirst.txt</code> and <code>Read_最初にお読みください.txt</code> are the same text as <code>README.md</code> and <code>README_JP.md</code>.</p>
+<h2 id="getting-started">Getting started</h2>
+<ol>
+<li><strong>Server</strong>: put the specification in an empty folder, open Claude Code there and ask "Please implement N3MemoryCore according to the specification <code>n3mc-pro-pg-v1.0.0_EN.md</code>." When the code is generated, build the server with §3.10 of the specification (on a VPS, also read "On a VPS") and create the areas and connections with §3.11.</li>
+<li><strong>Acceptance</strong>: run the Evidence Report and the "Team acceptance test" of §6.</li>
+<li><strong>PCs and agent environments</strong>: build a ZIP with the member part only (<code>n3mc-member.zip</code>) in the generated folder, copy it to the device, and ask Claude Code to set it up as §3.14 describes. Type the key into <code>n3mc-pg --connect</code> in your own terminal, never into the Claude Code conversation. Then restart Claude Code.</li>
+</ol>
+<p>The full steps are in "Setup" of the specification. Also read "Appendix: Recommended Development Workflow" at its end. The operations after the build (adding areas and devices, connecting AI agents, replacing a PC, backup) are collected in the operation guide <code>N3MC-PG_OperationGuide_v1.0.0_EN.md</code>.</p>
+<h2 id="appendix-connecting-codex-to-n3mc">Appendix: Connecting Codex to N3MC</h2>
+<p>You can also connect Codex (OpenAI's coding agent) to the N3MemoryCore you use in Claude Code. With Codex's hooks, Codex conversations are saved to the same memory, and a new chat starts with the recent history of the same project.</p>
+<ul>
+<li>This connection is outside the scope of the specification. Codex builds the integration scripts by reading the N3MemoryCore code, so it has not been verified as part of the product.</li>
+<li>Do it after N3MemoryCore is installed in Claude Code and working.</li>
+<li>In Codex desktop, send the following text, replacing each <code>&lt;…&gt;</code> with your own values.</li>
+</ul>
+<pre><code>Connect Codex on this PC to the N3MemoryCore I use in Claude Code. Carry out everything from registering the hooks for all projects to a connection test in Codex desktop.
+
+N3MemoryCore is in `&lt;N3MemoryCore folder&gt;`. Read `&lt;specification file name&gt;` in the same folder as a reference for checking the implementation; follow this request for the scope of the work. The storage is the server the running N3MemoryCore actually sends to. Check this PC's connection settings (`~/.n3mc-pg`), and have the Codex hooks save to the same server over the same connection as the Claude Code hooks. Do not display the key value or copy it anywhere else.
+
+1. Examine the N3MemoryCore implementation, Codex's user-level hook settings and the existing connection. If a usable integration script already exists, reuse it, and back up any settings before changing them. If there are old hooks for another N3MC edition, switch only those registrations, so that nothing is saved twice.
+2. Save the question at `UserPromptSubmit` and the final answer at `Stop`. Link both to the same session, turn and project, and make sure running them again creates no duplicates. Do not save turns whose saving was refused, or credentials that were detected. Also confirm that an error or a timeout inside a hook does not stop the Codex conversation (a suitable timeout setting, and an exit status that does not stop Codex on failure).
+3. At `SessionStart`, pass the recent history of the same project to the model before the first answer of a new chat. Reuse the project detection, the number of records and the character limit that N3MemoryCore uses in Claude Code, so that the history from both Claude Code and Codex is included. While doing so, look at the project name (a folder name) of one record that Claude Code saved on the server, and check that the project name the Codex hook determines in the same folder is the same project under N3MemoryCore's comparison rule (ASCII upper and lower case are not distinguished). Also check that the Git root is determined the same way.
+4. For each hook registered in Codex, check &quot;approved&quot; and &quot;enabled&quot; separately. If a new hook needs approval, tell me the item names to check with `/hooks` in the Codex CLI, and resume the test after I approve them.
+5. The live save test is done by opening a new chat in the same project in Codex desktop and sending a short question with an identifier from the normal input box. If you cannot operate the desktop window yourself, do not try to; show me the test question with its identifier and the project to use, and wait. After I tell you it was sent, check the records on the server read-only with `n3mc-pg --search` and `n3mc-pg --show-turn` and confirm that the question and the final answer were saved as the same exchange, and that the project name is the same project as the records from Claude Code. Do not count results from the CLI or a chat-creation tool as the desktop check.
+6. In the same project, make sure exchanges with answers from both Claude Code and Codex are eligible for injection, then open another new chat in Codex desktop for the injection test. If there are not enough exchanges to check, run a short test conversation in each app and let the normal hooks save them (here too, if you cannot operate the window yourself, show me the test question to send and wait). Do not paste history into the test question. Verify in this order of preference:
+   - First choice: compare the new chat's input record (the session log or similar) with the records on the server, and confirm directly that the questions and answers from both Claude Code and Codex reached the model before the first answer.
+   - Alternative (only when the desktop app does not let you read the injected text from the input record): check the hook's own record (the number of exchanges injected, their identifiers and the character count), and also ask a test question that makes the model answer with only the identifier of the preceding test. Always record which of the two ways was used.
+
+Finally, report the following. If anything is unverified, state how far it was verified.
+- The storage server (without the key value)
+- For each registered hook: &quot;approved&quot;, &quot;enabled&quot;, and its behaviour on failure (timeout and exit status)
+- The result of the project-name check (the actual value on the Claude Code side and the value on the Codex side)
+- The result of the automatic save test in the desktop app
+- The result of the history injection test in the desktop app (and whether the first choice or the alternative was used)
+</code></pre>
+<hr />
+<p>Personal Use License — Copyright (C) 2026 NeuralNexusNote™ / ArnolfJp019
+See LICENSE for details.</p>
+    </div>
+
+    <div class="btn-row">
+      <a href="https://buy.polar.sh/polar_cl_VwJcUHbN3W78iqV8WgPU9wcQnPVAB2t9CpJRK3qPUlC" target="_blank" rel="noopener" class="btn btn-primary">Buy on Polar (English)</a>
+      <a href="n3mc-pro-pg-guide-en.html" class="btn btn-ghost">Setup guide</a>
+      <a href="../index.html#howto" class="btn btn-ghost">Back to the editions</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal and support</h4>
+        <ul>
+          <li><a href="../tokutei.html">Specified Commercial Transactions Act (JA)</a></li>
+          <li><a href="../privacy-en.html">Privacy policy</a></li>
+          <li><a href="../terms-en.html">Terms of use</a></li>
+          <li><a href="../contact-en.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">Commercial disclosure (JA)</a>
+        <a href="../privacy-en.html">Privacy</a>
+        <a href="../terms-en.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
