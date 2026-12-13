@@ -126,6 +126,15 @@
       "sha256": "75ededed68991c37ed38307c1c4f3c15cb5299a928875a4a206ecc35ef409a0d",
       "size": 406219,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-pro",
+      "version": "1.9.0",
+      "lang": "EN",
+      "file": "n3mc-pro_v1.9.0_EN.zip",
+      "sha256": "8999ad270333df9782bb8c0f9edf1548100a3144d8e3ba6171df2275256e8fdf",
+      "size": 406059,
+      "published": "2026-12-13"
     }
   ]
 }
