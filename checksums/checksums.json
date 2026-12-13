@@ -162,6 +162,15 @@
       "sha256": "9f6e1367d13e478e0978aa21a7d2f3f8f7526f1ac2c374ed8c08c891157799c3",
       "size": 354991,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-pro-pg",
+      "version": "1.0.0",
+      "lang": "JP",
+      "file": "n3mc-pro-pg_v1.0.0_JP.zip",
+      "sha256": "ed75eb8a48db746bbe0d90d18cd7c39ad82a6fbdbd327dfb1d6e67cb3d3057ab",
+      "size": 495439,
+      "published": "2026-12-13"
     }
   ]
 }
