@@ -117,6 +117,15 @@
       "sha256": "61d11a57e3947f30061bb3b8f405758c75378be4e288318a26fc66a85d96c6d4",
       "size": 206518,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mcmcp-lite",
+      "version": "2.3.0",
+      "lang": "EN",
+      "file": "n3mcmcp-lite_v2.3.0_EN.zip",
+      "sha256": "75ededed68991c37ed38307c1c4f3c15cb5299a928875a4a206ecc35ef409a0d",
+      "size": 406219,
+      "published": "2026-12-13"
     }
   ]
 }
