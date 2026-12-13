@@ -58,13 +58,13 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.0.0-r2_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.0.0-r3_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
 <h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.0.0</h2>
 <p><strong>Codex に、消えない記憶を。同じ記憶を、Codex のローカル MCP でも。</strong></p>
-<p>n3mcmcp-pro-codex は、<strong>Codex と Codex のローカル MCP の両方を使う個人</strong>のための、会話の記憶です。N3MC Pro に、Codex のローカル MCP のための MCP の入口を足したものです。記憶は、あなたの PC のファイル（SQLite）に置きます。</p>
+<p>n3mcmcp-pro-codex は、<strong>Codex と Codex のローカル MCP の両方を使う個人</strong>のための、会話の記憶です。N3MC Pro に、Codex のローカル MCP のための MCP の入口を足したものです。「Codex のローカル MCP」は、Codex デスクトップの ChatGPT の画面のことです。この画面ではフックが動かないので、MCP の入口でつなぎます。記憶は、あなたの PC のファイル（SQLite）に置きます。</p>
 <ul>
 <li><strong>Codex では、保存も検索も、フックが毎ターン行います。</strong> あなたが「覚えて」と言う必要も、Codex が検索のツールを呼ぶ必要もありません。</li>
 <li><strong>Codex のローカル MCP では、Codex が MCP のツールで同じ記憶を検索し、メモを保存します。</strong> Codex のローカル MCP にはフックがないので、会話の全文は残りません。残るのは、Codex が保存すると決めたメモです。</li>
@@ -763,6 +763,7 @@ N3MC_PROJECT = &quot;N3MC_Codex&quot;
 <h2 id="限界">限界</h2>
 <ul>
 <li><strong>Codex のローカル MCP では、保存はモデルの判断に任されます。</strong> Codex では、フックが発言と返答をすべて残します。Codex のローカル MCP では、モデルが <code>save_memory</code> で保存すると決めたものだけが残ります。Codex のローカル MCP の会話の全文は残りません。</li>
+<li><strong>Codex デスクトップの ChatGPT の画面から MCP の入口につながるかは、確かめていません。</strong></li>
 <li><strong>常駐サーバーが動ける必要があります。</strong> 起動できないときは、Codex のローカル MCP からの検索は、記憶の検索が使えないと答えます。保存は、次の修復までベクトルなしで残ります。コマンドのときと同じです。</li>
 <li><strong>Codex のローカル MCP で同じメモを 2 回保存すると、2 回分残ります。</strong></li>
 <li><strong>Codex のローカル MCP のプロジェクト</strong>は、アプリが MCP の入口を起動したフォルダから決まります。作業と関係のないフォルダのこともあります。変わるのは並び順だけです。Codex のローカル MCP の保存をあるプロジェクトのものにしたいときは、<code>N3MC_PROJECT</code> を設定してください（登録の例は <code>N3MC_Codex</code>）。</li>
