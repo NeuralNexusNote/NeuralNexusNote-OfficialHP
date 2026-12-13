@@ -198,6 +198,15 @@
       "sha256": "713b0f7d0f74e34e35559d136f948b4072b59894ed538a40192eda51709ae195",
       "size": 452203,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-pro-pg-team-codex",
+      "version": "1.0.2",
+      "lang": "JP",
+      "file": "n3mc-pro-pg-team-codex_v1.0.2_JP.zip",
+      "sha256": "0e826a49533fbdc6cc8a1e56e8644d7fc1d169744602f3d700338293e5b4c2c6",
+      "size": 453389,
+      "published": "2026-12-13"
     }
   ]
 }
