@@ -207,6 +207,15 @@
       "sha256": "0e826a49533fbdc6cc8a1e56e8644d7fc1d169744602f3d700338293e5b4c2c6",
       "size": 453389,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mcmcp-pro-pg-team-codex",
+      "version": "1.0.3",
+      "lang": "JP",
+      "file": "n3mcmcp-pro-pg-team-codex_v1.0.3_JP.zip",
+      "sha256": "44045c5734b76ce000c82522947e1e1ed8c75e6587e8d0ef70768eb90a08788e",
+      "size": 491325,
+      "published": "2026-12-13"
     }
   ]
 }
