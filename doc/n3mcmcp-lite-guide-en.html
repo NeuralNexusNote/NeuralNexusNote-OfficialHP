@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MCMCP Lite | Getting started — NeuralNexusNote</title>
+  <meta name="description" content="N3MCMCP Lite is a free working memory for Claude Code and the Claude desktop app. Entries are deleted 7 days after they were saved.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../index.html#howto">How to get it</a>
+      <a href="../index.html#about">About</a>
+      <a href="../contact.html">Contact (JA)</a>
+      <a href="../index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MCMCP Lite | Getting started</h1>
+      <p>For people who want the same working notes in Claude Code and the Claude desktop app. A free working memory that clears itself 7 days after saving.</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>How is it different from N3MC Free?</h2>
+    <p>
+      N3MC Free is <strong>for Claude Code only</strong>, and its memories have no time limit.
+      <strong>N3MCMCP Lite</strong> lets you use the same memory in Claude Code and also in <strong>MCP applications such as the Claude desktop app</strong>.
+    </p>
+    <p>
+      "<strong>MCP</strong>" is a common standard that lets AI applications connect to outside tools.
+      Any application that supports MCP can connect to N3MCMCP Lite as an "external memory".
+    </p>
+    <ul>
+      <li><strong>Claude Code</strong> — Hooks save every message and reply automatically, and bring the related ones back on every turn.</li>
+      <li><strong>The Claude desktop app and others</strong> — They use the same memory through MCP. There, the AI (the model) decides whether to save.</li>
+    </ul>
+
+    <h2>What "Lite" means — a working memory that clears after 7 days</h2>
+    <p>
+      Memories in Lite are <strong>deleted automatically 7 days after they were saved</strong>. Searching does not extend that.
+      This is not a flaw but the design: failed attempts and abandoned designs do not leak into the next piece of work.
+    </p>
+    <ul>
+      <li><strong>Things to remember for a long time</strong> (project specifications, decisions) → <strong>N3MC Free</strong>, or the paid Pro editions (coming soon in English)</li>
+      <li><strong>Notes on the current work</strong> (the log of this bug investigation, the progress of the current task) → <strong>N3MCMCP Lite</strong></li>
+    </ul>
+
+    <h2>When it helps</h2>
+    <ul>
+      <li><strong>You use both Claude Code and the desktop app</strong> — You see the same notes wherever you work.</li>
+      <li><strong>You want it remembered only during a short project</strong> — It clears itself when the project is over.</li>
+      <li><strong>You want to keep long-term memory separate</strong> — Notes on the current work do not clutter your long-term memory.</li>
+      <li><strong>You want to try MCP for free</strong> — The specification and the code are public (Apache License 2.0).</li>
+    </ul>
+
+    <h2>Where the memory lives</h2>
+    <ul>
+      <li>The memory is kept in a <strong>Redis Stack</strong> that you run in Docker (by default on your own PC). There is no N3MC account and no N3MC cloud service.</li>
+      <li>The raw text the hooks receive is also kept in <code>audit.log</code> in the data folder. That file is not cleared after 7 days.</li>
+      <li>The memories recalled for a turn are sent to the AI company (Anthropic, for Claude) together with your message. The parts the AI uses to answer become part of the conversation.</li>
+    </ul>
+
+    <h2>How to install</h2>
+    <p>
+      <strong>You do not write any code yourself</strong>.
+      First start Redis Stack, then install with Method A or B.
+    </p>
+
+    <h3>First — Start Redis Stack</h3>
+    <p>
+      Lite uses <strong>Redis Stack</strong> to keep the memory. In Docker, one command starts it.
+      You can also ask Claude Code: "Please start Redis Stack in Docker."
+    </p>
+    <pre><code>docker run -d --name redis-stack -p 127.0.0.1:6379:6379 redis/redis-stack-server:latest</code></pre>
+    <p>From the second time on, start it with <code>docker start redis-stack</code>.</p>
+
+    <h3>Method A — Give the specification to Claude Code (primary, recommended)</h3>
+    <ol>
+      <li>In File Explorer, create an empty folder.</li>
+      <li>Put the specification <code>N3MemoryCore_v2.3.0_MCP_Spec_EN.md</code>, from Polar or GitHub, into that folder (put nothing else in it).</li>
+      <li>In the Claude desktop app, open the <strong>Code</strong> tab, start a new session with <strong>+ New</strong>, choose <strong>Local</strong>, then <strong>Open folder…</strong> and pick that folder (in a terminal, change to that folder and run <code>claude</code>).</li>
+      <li>Send: "Please implement n3mcmcp-lite according to the specification <code>N3MemoryCore_v2.3.0_MCP_Spec_EN.md</code>."</li>
+      <li>When it is done, restart Claude Code (and the desktop app). After the restart, send "I restarted" in the same session, and Claude Code checks that the memory works.</li>
+    </ol>
+    <p>
+      Claude Code then writes the code, registers the hooks with Claude Code and finishes the initial setup.
+      If the Claude desktop app is installed, it also writes the MCP entry into the app's settings. It takes about 30 minutes to 1 hour.
+      It writes about 11,000 lines of code, tests included, so it consumes a lot of your Claude Code usage (tokens). Check how much of your limit is left before you start.
+      The generated code stays in that folder. If you later delete or move the folder, the memory stops.
+    </p>
+
+    <h3>Method B — Install the package (bonus)</h3>
+    <p>
+      You can also install the finished package. Ask Claude Code "<strong>Please install n3memorycore-mcp-lite and run <code>n3mc-lite --init</code></strong>", and it goes as far as registering the hooks with Claude Code.
+      You can also install it as a Claude Code plugin (this needs <code>uv</code>):
+    </p>
+    <pre><code>/plugin marketplace add NeuralNexusNote/n3mcmcp-lite
+/plugin install n3mc-workingmemory@neuralnexusnote</code></pre>
+    <p>
+      If you also use the desktop app with Method B, add the MCP entry to the app's settings yourself. How to write it is in the technical reference (README).
+      After installing, restart Claude Code (and the desktop app).
+    </p>
+
+    <h2>What changes after installing</h2>
+    <ul>
+      <li>In Claude Code, you just talk as usual, and every message and reply is kept as working notes for 7 days.</li>
+      <li>The related past notes are passed to the AI automatically.</li>
+      <li>In the desktop app and others, what the AI decides to save is kept. When you want something kept for sure, ask "Save this to N3MemoryCore".</li>
+      <li>Notes older than 7 days are deleted automatically. You do not need to clean up by hand.</li>
+    </ul>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Claude Code (hooks), the Claude desktop app or another MCP application (MCP), or both</li>
+      <li>Method A needs a Claude Code plan (Pro, Max, Ultra, Team or Enterprise, or a Console pay-as-you-go account). The free plan does not include Claude Code</li>
+      <li>Python 3.10 or later</li>
+      <li>Docker (used to run Redis Stack)</li>
+      <li>Tested on Windows 11 and Linux. macOS is not supported</li>
+      <li>The search model (about 1.1 GB) is downloaded once, the first time</li>
+    </ul>
+
+    <h2>Before you use it</h2>
+    <p>
+      The N3MC series is an open source project developed by an individual. Support is given in the Discord community for buyers, mainly by users helping each other (the invite link is sent to those who purchased). Individual support is not guaranteed.
+      Because it runs on code generated by AI, back up your current environment before using it with an important project.
+      Memories in Lite are deleted automatically after 7 days. For information you want to keep, use N3MC Free.
+    </p>
+
+    <p class="legal-note">
+      For more technical details, see the <a href="https://github.com/NeuralNexusNote/n3mcmcp-lite/blob/main/README.md" target="_blank" rel="noopener">technical reference (README)</a>.
+    </p>
+
+    <div class="btn-row">
+      <a href="https://buy.polar.sh/polar_cl_siVQq2IgNZC6nGnxWZhQhjqvgPXt70zhPtmFJ0VCrRM" target="_blank" rel="noopener" class="btn btn-primary">Get it on Polar (free, English)</a>
+      <a href="https://github.com/NeuralNexusNote/n3mcmcp-lite" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub</a>
+      <a href="../index.html#products" class="btn btn-ghost">Back to products</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal and support (JA)</h4>
+        <ul>
+          <li><a href="../tokutei.html">Specified Commercial Transactions Act</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a href="../terms.html">Terms of use</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">Commercial disclosure</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
