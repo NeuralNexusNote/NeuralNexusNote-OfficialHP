@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC Free | Getting started — NeuralNexusNote</title>
+  <meta name="description" content="N3MC Free gives Claude Code a memory that carries over from yesterday, for free. You can set it up without writing code.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../index.html#howto">How to get it</a>
+      <a href="../index.html#about">About</a>
+      <a href="../contact.html">Contact (JA)</a>
+      <a href="../index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC Free | Getting started</h1>
+      <p>For people who use Claude Code but do not read the code. A free way to give the AI a memory.</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>Does this sound familiar?</h2>
+    <p>
+      You ask Claude Code "Do you remember what we discussed last week?" and it has no idea.
+      Every time, you explain the same background from the start. This is because the AI <strong>resets its memory when a session (conversation) ends</strong>.
+    </p>
+    <p>
+      <strong>N3MC Free</strong> solves this "forgetting problem" for free, by keeping the memory on your own PC.
+    </p>
+
+    <h2>What N3MC Free does</h2>
+    <ul>
+      <li><strong>Pick up where you left off</strong> — The memory carries over across sessions, and across project folders.</li>
+      <li><strong>Recalls it even in other words</strong> — Ask about "that login issue" and it brings back what was saved as "investigating the authentication error" (search by meaning).</li>
+      <li><strong>No need to repeat yourself</strong> — Tell it the project background or your preferred style once, and it is recalled each time.</li>
+      <li><strong>Works on its own</strong> — Claude Code's hooks save and search on every turn. You do not have to say "remember this", and Claude does not have to call a search tool.</li>
+    </ul>
+
+    <h2>Why you can rely on it</h2>
+    <ul>
+      <li><strong>Free and open source</strong> — The specification and the code are public on GitHub (Apache License 2.0). Memories have no time limit.</li>
+      <li><strong>The memory stays on your PC</strong> — It is kept in one file (SQLite) on your PC. There is no N3MC account and no N3MC cloud service. Usage data is not sent anywhere.</li>
+      <li><strong>Multilingual</strong> — The search uses a model that handles about 100 languages, including English, Japanese, Chinese and Korean. The search runs on your PC.</li>
+      <li><strong>Saves tokens</strong> — The search uses no Claude tokens. Only the related records are added.</li>
+    </ul>
+    <p>
+      Note that the memories recalled for a turn are sent to Claude (Anthropic) together with your message. The parts Claude uses to answer become part of the conversation.
+    </p>
+
+    <h2>To install it, just ask Claude Code</h2>
+    <p>
+      With N3MC Free, <strong>you do not write any code yourself</strong>.
+      There are two ways, and in both Claude Code does the hard work for you.
+    </p>
+
+    <h3>Method A — Give the specification to Claude Code (primary, recommended)</h3>
+    <ol>
+      <li>In File Explorer, create an empty folder.</li>
+      <li>Put the specification <code>N3MemoryCore_v1.9.5_Free_EN.md</code>, from Polar or GitHub, into that folder (put nothing else in it).</li>
+      <li>In the Claude desktop app, open the <strong>Code</strong> tab, start a new session with <strong>+ New</strong>, choose <strong>Local</strong>, then <strong>Open folder…</strong> and pick that folder (in a terminal, change to that folder and run <code>claude</code>).</li>
+      <li>Send: "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_v1.9.5_Free_EN.md</code>."</li>
+      <li>When it is done, restart Claude Code. After the restart, send "I restarted" in the same session, and Claude Code checks that the memory works.</li>
+    </ol>
+    <p>
+      Claude Code then writes the code, sets up the hooks and finishes the initial setup. It takes about 30 minutes to 1 hour.
+      It writes about 9,000 lines of code, tests included, so it consumes a lot of your Claude Code usage (tokens). Check how much of your limit is left before you start.
+      The generated code stays in that folder. If you later delete or move the folder, the memory stops.
+    </p>
+
+    <h3>Method B — Install the package (bonus)</h3>
+    <p>
+      You can also install the finished package as it is.
+      Ask Claude Code "<strong>Please install n3memorycore-free and run <code>n3mc --init</code></strong>", and it goes as far as registering with Claude Code.
+      Then restart Claude Code, as in Method A.
+    </p>
+
+    <h2>What changes after installing</h2>
+    <ul>
+      <li>Your conversations with Claude Code are recorded automatically.</li>
+      <li>When you ask something, the related past exchanges are passed to Claude Code automatically.</li>
+      <li>Claude Code answers with that context, such as "About the ○○ issue we discussed before…".</li>
+      <li>You just use Claude Code as usual. There are no settings to change and no save button to press.</li>
+    </ul>
+
+    <h2>What the free edition covers</h2>
+    <p>
+      Free gives you <strong>all the basic memory functions for free</strong>: saving, recalling and working automatically. Memories have no time limit.
+    </p>
+    <p>
+      The paid <strong>N3MC Pro</strong> (coming soon in English) suits you if you want to:
+    </p>
+    <ul>
+      <li>recall the current project's memories first</li>
+      <li>start a new session from where the previous one stopped</li>
+      <li>keep search fast as records grow (Free gets slower as records grow)</li>
+      <li>delete old memories after a set number of days, or delete records one by one (Free has no delete feature)</li>
+      <li>use the same memory on several PCs of your own</li>
+    </ul>
+    <p>
+      Try Free first to see what an AI with a memory is like, and upgrade to Pro when you need it.
+      The upgrade is done by giving the Upgrade specification of Pro to Claude Code.
+    </p>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Claude Code (required). You need a Claude Code plan (Pro, Max, Ultra, Team or Enterprise, or a Console pay-as-you-go account). The free plan does not include Claude Code</li>
+      <li>Python 3.10 or later (if it is not installed, Claude Code guides you during setup)</li>
+      <li>Tested on Windows 11 and Ubuntu. macOS is not supported</li>
+      <li>The search model (about 1.1 GB) is downloaded once, the first time</li>
+    </ul>
+
+    <h2>Before you use it</h2>
+    <p>
+      The N3MC series is an open source project developed by an individual. Support is given in the Discord community for buyers, mainly by users helping each other (the invite link is sent to those who purchased). Individual support is not guaranteed.
+      Because it runs on code generated by AI, back up your current environment before using it with an important project.
+    </p>
+
+    <p class="legal-note">
+      For more technical details, see the <a href="https://github.com/NeuralNexusNote/n3mc-free/blob/main/README.md" target="_blank" rel="noopener">technical reference (README)</a>.
+    </p>
+
+    <div class="btn-row">
+      <a href="https://buy.polar.sh/polar_cl_DAk49kdILDf5wtRctJhwTO90akCha9paL8EkA2b2Qnp" target="_blank" rel="noopener" class="btn btn-primary">Get it on Polar (free, English)</a>
+      <a href="https://github.com/NeuralNexusNote/n3mc-free" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub</a>
+      <a href="../index.html#products" class="btn btn-ghost">Back to products</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal and support (JA)</h4>
+        <ul>
+          <li><a href="../tokutei.html">Specified Commercial Transactions Act</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a href="../terms.html">Terms of use</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">Commercial disclosure</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
