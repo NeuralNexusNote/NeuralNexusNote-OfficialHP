@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC MCP Pro for Codex | Getting started — NeuralNexusNote</title>
+  <meta name="description" content="N3MC MCP Pro for Codex is N3MC Pro for Codex with an entry point for the Codex local MCP added. Codex and the Codex local MCP use the same memory that does not fade.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../index.html#howto">How to get it</a>
+      <a href="../index.html#about">About</a>
+      <a href="../contact-en.html">Contact</a>
+      <a href="../index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC MCP Pro for Codex | Getting started</h1>
+      <p>For people who want Codex and the Codex local MCP to use the same memory.</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>What MCP Pro for Codex is</h2>
+    <p>
+      In short, it is <strong>N3MC Pro for Codex with an entry point (MCP) added for the Codex local MCP</strong>.
+    </p>
+    <ul>
+      <li>In Codex, as in N3MC Pro for Codex, <strong>hooks save your messages and the replies on every turn and recall the related memories</strong>.</li>
+      <li>In the Codex local MCP, Codex <strong>searches the same memory and saves notes with MCP tools</strong>.</li>
+      <li>Memories are kept (by default). You can also delete old memories after a number of days you choose.</li>
+      <li>The memory is kept in a file (SQLite) on your PC. There is no N3MC account and no N3MC cloud service. The memories recalled in a turn are sent to Codex (OpenAI) together with your message.</li>
+    </ul>
+
+    <h2>Free, Pro and MCP Pro</h2>
+    <table class="tokutei-table">
+      <tr><th></th><th>Free for Codex</th><th>Pro for Codex</th><th>MCP Pro for Codex</th></tr>
+      <tr><td>Price</td><td>Free</td><td>Paid</td><td>Paid</td></tr>
+      <tr><td>Where the memory lives</td><td>A file on your PC (SQLite)</td><td>A file on your PC (SQLite)</td><td>A file on your PC (SQLite)</td></tr>
+      <tr><td>Codex (fully automatic with hooks)</td><td>○</td><td>○</td><td>○</td></tr>
+      <tr><td>Current project first, continues where you stopped, fast as records grow</td><td>—</td><td>○</td><td>○</td></tr>
+      <tr><td>The same memory from the Codex local MCP</td><td>—</td><td>—</td><td><strong>○</strong></td></tr>
+    </table>
+    <p>
+      If you use Codex only, <a href="n3mc-pro-codex-guide-en.html">N3MC Pro for Codex</a> is enough.
+      MCP Pro for Codex uses its own command, data folder and port, separate from Pro for Codex, so you can also run the two side by side.
+    </p>
+
+    <h2>When MCP Pro is not a fit</h2>
+    <ul>
+      <li>You use Codex only. <a href="n3mc-pro-codex-guide-en.html">N3MC Pro for Codex</a> is enough.</li>
+      <li>You want the full conversations of the Codex local MCP kept (see the note below).</li>
+      <li>You want a team to share one memory. The server has no authentication, so it can be used only from your own PC.</li>
+    </ul>
+
+    <h2>Pro features (the same as N3MC Pro for Codex)</h2>
+    <ul>
+      <li>The current project's memories are recalled first.</li>
+      <li>A new session starts from where that project stopped (Codex).</li>
+      <li>Search stays fast above 20,000 records.</li>
+      <li>You can keep the memory of your own PCs in step by writing the changes to a file and importing it.</li>
+    </ul>
+
+    <h2>A note on the Codex local MCP</h2>
+    <p>
+      The Codex local MCP has no hooks, so <strong>the full conversation is not kept there</strong>.
+      What remains is only the notes Codex decides to save.
+      For work whose conversation you want kept in full, use Codex, where the hooks work.
+    </p>
+
+    <h2>How to set it up (no coding needed)</h2>
+    <p>
+      MCP Pro for Codex is installed by <strong>handing the specification to Codex and having it generate the code</strong>.
+    </p>
+    <ol>
+      <li>After buying on Polar, extract the zip you downloaded.</li>
+      <li>Create an empty folder in your file manager and put the specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code> in it (put nothing else in it).</li>
+      <li>Open that folder in Codex and send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code>." Codex generates the code and registers the hooks and the Codex local MCP (it backs up the settings before registering).</li>
+      <li>When it finishes, quit Codex completely and start it again, then check and trust the registered hooks in <strong>Settings → Hooks</strong> (<code>/hooks</code> in the CLI).</li>
+      <li>Send "I restarted" in the same session, and Codex checks that the memory is working.</li>
+    </ol>
+    <p>
+      It takes about 30 minutes to 1 hour. Codex writes about 13,000 lines of code including tests, so it uses a lot of your Codex usage (tokens). Check how much of your limit is left before you start.
+      The code stays in that folder. If you later delete or move the folder, the memory stops working.
+    </p>
+    <p>
+      <strong>If you use N3MC Free for Codex</strong>, after installing MCP Pro ask Codex "Please run <code>n3mcmcp-pro-codex --migrate-from-free</code>." Your Free memories are copied (Free's data is not changed; Free's hooks are removed after a backup).
+    </p>
+    <p>
+      <strong>If you use N3MC Pro for Codex</strong>, you can run the two side by side as they are. To share memories, see "Sharing memory with another N3MC on the same PC" in the <a href="n3mcmcp-pro-codex-readme-en.html">README</a>.
+    </p>
+
+    <h2>Price</h2>
+    <p>
+      <strong>$10 for the first 100 copies</strong> (regular price $15).
+      When they are gone, the price changes to the regular price.
+      The English edition is sold on Polar.
+    </p>
+
+    <h2>What you receive</h2>
+    <p>
+      The English specification and its documents (README and others). <strong>No code is included.</strong>
+      Codex generates the code from the specification on your PC.
+      Generating needs a Codex plan and uses a lot of your usage (tokens).
+      One purchase is for the purchaser alone (work use included). Redistributing or publishing the specification or the generated code is not allowed.
+    </p>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Codex (required). Generating needs a Codex plan</li>
+      <li>Codex local MCP (optional; a version that can start a local MCP server from its configuration file)</li>
+      <li>Python 3.10 or later (if it is missing, Codex guides you during setup)</li>
+      <li>Windows 11 and Linux (macOS is not supported)</li>
+      <li>No extra software such as Redis is needed</li>
+      <li>The search model (about 1.1 GB) is downloaded once, the first time</li>
+    </ul>
+
+    <h2>Before you use it</h2>
+    <p>
+      The N3MC series is a project developed by an individual. Support is given in the Discord community for buyers, mainly by users helping each other (the invite link is sent to those who purchased). Individual support is not guaranteed.
+      Because it runs on code generated by AI, back up your current environment before using it with an important project.
+      We also recommend backing up the memory files regularly.
+    </p>
+
+    <p class="legal-note">
+      Technical details (settings, commands, how it works) are in the <a href="n3mcmcp-pro-codex-readme-en.html">README</a>, which is also included with the specification.
+    </p>
+
+    <div class="btn-row">
+      <a href="https://buy.polar.sh/polar_cl_qHZCRiSDUxlX40aNj5EVlJfDCDLIXE6fzwNPd2c0a9g" target="_blank" rel="noopener" class="btn btn-primary">Buy on Polar (English)</a>
+      <a href="n3mcmcp-pro-codex-readme-en.html" class="btn btn-ghost">Read the README</a>
+      <a href="../index.html#howto" class="btn btn-ghost">Back to products</a>
+      <a href="n3mc-pro-codex-guide-en.html" class="btn btn-ghost">See Pro for Codex</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal and support</h4>
+        <ul>
+          <li><a href="../tokutei.html">Specified Commercial Transactions Act (JA)</a></li>
+          <li><a href="../privacy-en.html">Privacy policy</a></li>
+          <li><a href="../terms-en.html">Terms of use</a></li>
+          <li><a href="../contact-en.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">Commercial disclosure (JA)</a>
+        <a href="../privacy-en.html">Privacy</a>
+        <a href="../terms-en.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
