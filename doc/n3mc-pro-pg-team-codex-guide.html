@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC Pro on PostgreSQL Team for Codex｜はじめての方へ — NeuralNexusNote</title>
+  <meta name="description" content="N3MC Pro on PostgreSQL Team for Codexは、Codexを使う1社の中のチームのための有償版。各メンバーの会話は本人だけの記憶にし、共有すると決めた記憶だけをチームで使います。">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へ移動</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">仕組み</a>
+      <a href="../index.html#products">製品</a>
+      <a href="../index.html#compare">比較</a>
+      <a href="../index.html#howto">入手方法</a>
+      <a href="../index.html#about">組織について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../index.html#products" class="nav-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC Pro on PostgreSQL Team for Codex｜はじめての方へ</h1>
+      <p>チームの Codex に、消えない記憶を。担当が替わっても、決定とその理由を取り出せます。Codex を使う 1 社の中のチームのための有償版です。</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>この製品が解決すること</h2>
+    <p>
+      Codex の会話には、決定とその理由がたくさん残ります。ところが、その記憶は<strong>各メンバーの PC の中にあり、担当が替わると後任には届きません</strong>。
+    </p>
+    <p>
+      <strong>N3MC Pro on PostgreSQL Team for Codex（n3mc-pro-pg-team-codex）</strong>は、社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。
+      各メンバーの会話は本人だけの記憶にしたまま、共有すると決めた記憶だけを、チームのほかのメンバーの Codex に出します。
+      1 人で使う場合は、N3MC Pro（1 台の PC）か、個人用の N3MC Pro on PostgreSQL が向いています。
+    </p>
+
+    <h2>3つの特長</h2>
+
+    <h3>① 各メンバーの会話は、本人だけの記憶</h3>
+    <p>
+      Codex のフックが毎ターン、発言と返答を保存し、関係のある記憶を検索して、その人の Codex に渡します。
+      <strong>フックが保存した会話は、必ずその人の非公開の記録です</strong>。チームの管理者にも、ほかのメンバーの非公開の記録は見えません。
+    </p>
+
+    <h3>② 共有すると決めた記憶だけを、チームに</h3>
+    <p>
+      共有は、本人が頼んだときだけです。共有した記録には、だれが保存したかが付きます。
+      <strong>担当が替わっても、後任が、チームで共有した決定とその理由を、自分の Codex から取り出せます</strong>。
+    </p>
+
+    <h3>③ 分けるのはデータベース</h3>
+    <p>
+      メンバーごとの鍵で、要求のたびに本人を確かめ、データベース（PostgreSQL の Row Level Security）が各メンバーの読める記録を決めます。
+      外に開くのは HTTPS の 443 番だけで、メンバーの PC にはデータベースの接続情報も、検索用のモデルも置きません。
+      分離を使うかどうかは導入する組織が選べます（既定は「使う」）。
+    </p>
+
+    <h3>そのほかの機能</h3>
+    <ul>
+      <li><strong>記録の一時停止</strong> — 止めている間は、PC のログにもサーバーにも何も残りません。</li>
+      <li><strong>記録しないプロジェクトを決める</strong> — メンバーの設定で指定します。</li>
+      <li><strong>Free や Pro の記憶の持ち込み</strong> — 持ち込んだ記録は、本人の非公開の記録になります。</li>
+      <li><strong>古い記録を消す</strong> — 既定では自動で消えません。運用者が保持期限を決めて消せます。</li>
+      <li><strong>大きな記憶でも速い検索</strong> — 記録が 2 万件を超えると、pgvector の索引で探します。</li>
+      <li><strong>監査の表</strong> — だれが何をしたかを確かめられます（内容と検索の文は残しません）。</li>
+      <li><strong>サーバーに届かないとき</strong> — PC の中にためて、あとで送ります。Codex は止まりません。</li>
+    </ul>
+
+    <h2>個人用と組織用、どう違う？</h2>
+    <table class="tokutei-table">
+      <tr><th></th><th>Pro on PostgreSQL</th><th>Pro on PostgreSQL Team</th></tr>
+      <tr><td>使う人</td><td>購入者本人 1 人</td><td>1 法人の中のチーム（人数の制限なし）</td></tr>
+      <tr><td>サーバーの置き場所</td><td>自分が管理するサーバー（VPS など）</td><td>社内の LAN（社外からは使えない）</td></tr>
+      <tr><td>記憶の分け方</td><td>用途ごとの区画</td><td>メンバーごとの非公開の記録と、チームで共有する記録</td></tr>
+      <tr><td>担当の引き継ぎ</td><td>—</td><td>○</td></tr>
+      <tr><td>鍵</td><td>接続元ごと</td><td>メンバーごと</td></tr>
+    </table>
+
+    <h2>こんな方におすすめ</h2>
+    <ul>
+      <li>チームの<strong>複数のメンバー</strong>が Codex で開発している</li>
+      <li>担当が替わっても、<strong>決定とその理由</strong>を後任に引き継ぎたい</li>
+      <li>各自の会話は非公開のまま、<strong>共有したいものだけ</strong>をチームで使いたい</li>
+      <li>社内で PostgreSQL と Docker を運用できる</li>
+    </ul>
+
+    <h2>この製品が向かない場合</h2>
+    <ul>
+      <li>1 人で使う場合。<a href="n3mc-pro-codex-guide.html">N3MC Pro for Codex</a> か、個人用の <a href="n3mc-pro-pg-codex-guide.html">N3MC Pro on PostgreSQL for Codex</a> が向いています。</li>
+      <li>社外の人に使わせる場合、社内のネットワークの外から使えるようにしたい場合（インターネットに公開したサーバーを含む）。許諾の範囲外です。</li>
+      <li>サーバーを社内で運用できない場合。</li>
+    </ul>
+
+    <h2>記憶の置き場所と、保証しないこと</h2>
+    <p>
+      記憶は、社内に置くサーバーの PostgreSQL に置きます。N3MC のアカウントも、N3MC のクラウドサービスもありません。
+    </p>
+    <ul>
+      <li>データベースの管理者（運用者）の接続と、バックアップのファイルには、全メンバーの非公開の記録が入っています。</li>
+      <li>秘密情報の置き換えは、API キーやパスワードなどの決まった形だけです。すべての秘密を見分けるわけではありません。</li>
+      <li>検索で見つかった記録は、Codex がモデルへの要求と一緒に AI サービス（OpenAI）に送ります。データベースを社内に置いても、想起した抜粋が社内だけに残るとは限りません。</li>
+      <li>各メンバーの PC にも、保存した会話の原文がログとして残ります。</li>
+    </ul>
+
+    <h2>導入のしかた</h2>
+    <p>
+      Free 版や Pro 版と同じく、<strong>あなたがコードを書く必要はありません</strong>。ただし、サーバーの構築は導入する組織が行います。
+    </p>
+    <ol>
+      <li><strong>サーバーを作る</strong> — 空のフォルダに指示書 <code>n3mc-pro-pg-team-codex-v1.0.2_JP.md</code> を入れ、そのフォルダで Codex を開いて「この指示書 <code>n3mc-pro-pg-team-codex-v1.0.2_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。コードができたら、指示書の手順でサーバーを構築し、チームとメンバーを作ります。</li>
+      <li><strong>受け入れ試験</strong> — 指示書にある受け入れ試験を、架空のメンバーで実行します。チームで使い始める前に、非公開・共有・権限・メンバーの停止・バックアップからの復元・後任の想起などを確かめます。</li>
+      <li><strong>メンバーの PC をつなぐ</strong> — メンバーの部分だけを入れた ZIP を各 PC に写し、Codex に設定を頼みます。鍵は Codex の会話に貼らず、自分のターミナルで入力します。そのあと Codex を開き直し、フック 3 件を信頼して有効にします。</li>
+    </ol>
+    <p>
+      コードの生成は約 30 分〜1 時間です。作るのはテストを含めて約 13,000 行のコードなので、Codex の使用量（トークン）を多く使います。始める前に、利用枠の残りを確かめてください。
+    </p>
+    <p>
+      構築したあとの操作（メンバーの追加、日常の運用、引き継ぎ）は、一緒にお届けする運用ガイドにまとめてあります。
+    </p>
+
+    <h2>価格について</h2>
+    <p>
+      <strong>先着100個限定 ¥6,980</strong>（通常価格 ¥9,980）でご提供しています。
+      売り切れ次第、通常価格へ切り替わりますのでお早めにご検討ください。
+      日本語版を BOOTH で販売しています。英語版は準備中です。
+    </p>
+
+    <h2>お届けするもの</h2>
+    <p>
+      日本語の指示書と運用ガイド、付属文書（README など）です。<strong>コードは含みません。</strong>
+      コードは、指示書を Codex に渡して生成します。
+      1 つの購入で使えるのは 1 法人です。法人の中では、利用者の人数、端末の台数、拠点の数に制限はありません。社内の担当者が指示書を読み、生成したコードを社内で使い、直せます。
+      社外への提供と公開、社内のネットワークの外から使えるようにすること（インターネットに公開したサーバーを含む）はできません。
+    </p>
+
+    <h2>動作環境</h2>
+    <ul>
+      <li>サーバー：Docker Engine と Compose プラグイン（Linux）、または Docker Desktop（Windows 11）。イメージの構築のときに 1 回だけインターネットが要ります（検索用のモデル約 1.1 GB など）。そのあとはインターネットなしで動きます</li>
+      <li>メンバーの PC：Windows 11 または Linux、Python 3.10以上。社内の LAN または VPN でサーバーの 443 番に届くこと</li>
+      <li>Codex（必須）。生成には Codex の契約が必要です</li>
+      <li>macOSは対象外です</li>
+      <li>1 台の PC で試すこともできます（Docker Desktop でサーバーを動かし、同じ PC をメンバーとして設定します）</li>
+    </ul>
+
+    <h2>確かめていないこと</h2>
+    <ul>
+      <li>1 台のサーバーで何人まで使えるか（メンバーの数と負荷）</li>
+      <li>実際の会話での、秘密情報の置き換えの漏れと誤検知</li>
+      <li>チームで使う構成での検索の品質</li>
+    </ul>
+
+    <h2>ご利用にあたって</h2>
+    <p>
+      N3MCシリーズは個人開発のプロジェクトです。サポートは、購入者向けの Discord コミュニティで、利用者どうしの助け合いを基本に行います（招待リンクは、購入された方にお知らせします）。個別の対応は保証していません。
+      AIが生成したコードで動作します。サーバーのバックアップと、その復元の確認は、導入する組織が行ってください。
+    </p>
+
+    <p class="legal-note">
+      技術的な詳細（設定、コマンド、仕組み）は、指示書と一緒にお届けする README と運用ガイドにあります。
+    </p>
+
+    <div class="btn-row">
+      <a href="https://neuralnexusnote.booth.pm/items/9375426" target="_blank" rel="noopener"
+        class="btn btn-primary">BOOTHで購入（日本語版）</a>
+      <a href="n3mc-pro-pg-team-codex-readme.html" class="btn btn-ghost">README を読む</a>
+      <a href="../index.html#products" class="btn btn-ghost">製品一覧に戻る</a>
+      <a href="n3mc-pro-pg-codex-guide.html" class="btn btn-ghost">個人用を見る</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>AIアシスタントに永続的な記憶を。<br>AIツールの開発・販売を行う組織です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品・サービス</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>法的情報・サポート</h4>
+        <ul>
+          <li><a href="../tokutei.html">特定商取引法に基づく表記</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>情報発信</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">特定商取引法</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../terms.html">利用規約</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
