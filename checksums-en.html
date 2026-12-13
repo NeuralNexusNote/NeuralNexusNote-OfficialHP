@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File checksums | NeuralNexusNote</title>
+  <meta name="description" content="The SHA-256 checksums of the zip files that NeuralNexusNote distributes.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img src="images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#howto">How to get it</a>
+      <a href="index.html#about">About</a>
+      <a href="contact-en.html">Contact</a>
+      <a href="index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>File checksums</h1>
+      <p>SHA-256</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <p>This is the list of SHA-256 checksums of the zip files that NeuralNexusNote sells and distributes. If the value of your zip file is the same as the value in this list, the file has not changed since we distributed it.</p>
+    <p>The same values are also shown on each store page. If the values do not match, do not open that zip file, and <a href="contact-en.html">contact us</a>.</p>
+
+    <h2>How to check</h2>
+    <p>On Windows, open PowerShell in the folder where the zip file is, and run the command below. Compare the value shown with the value for the same file name in the list below (upper and lower case do not matter).</p>
+    <pre><code>Get-FileHash .\&lt;file name&gt;.zip -Algorithm SHA256</code></pre>
+    <p>On Linux, <code>sha256sum &lt;file name&gt;.zip</code> shows the value. To check against the whole list at once, put <a href="checksums/SHA256SUMS">SHA256SUMS</a> in the same folder as the zip file and run <code>sha256sum -c --ignore-missing SHA256SUMS</code>.</p>
+    <p class="legal-note">Once a zip file is published, its contents never change. When we correct the contents, we raise the version and publish it under a new file name. Rows are only added to the list, never removed.</p>
+
+    <h2>List</h2>
+    <!-- checksums:begin -->
+    <h3>n3mc-free</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mc-free_v1.9.5_EN.zip<br><small>2026-12-13 · 302,580 bytes</small></th>
+        <td><code>684b165d82fecf760600083135a6679303fc0bdac3843e42ac86af59c8ab39d0</code></td>
+      </tr>
+      <tr>
+        <th>n3mc-free_v1.9.5_JP.zip<br><small>2026-12-12 · 330,354 bytes</small></th>
+        <td><code>7926ca096a0794109e758243624ccda86eeeab6b394767e21d153b1d50803f54</code></td>
+      </tr>
+    </table>
+    <h3>n3mc-free-codex</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mc-free-codex_v1.10.1_EN.zip<br><small>2026-12-13 · 206,518 bytes</small></th>
+        <td><code>61d11a57e3947f30061bb3b8f405758c75378be4e288318a26fc66a85d96c6d4</code></td>
+      </tr>
+      <tr>
+        <th>n3mc-free-codex_v1.10.1-r2_JP.zip<br><small>2026-12-13 · 228,490 bytes</small></th>
+        <td><code>b2de2cafb945982da020ab52c718ec8df0afd86e4792e0ed529c02076c57f7dd</code></td>
+      </tr>
+      <tr>
+        <th>n3mc-free-codex_v1.10.1_JP.zip<br><small>2026-12-13 · 228,406 bytes</small></th>
+        <td><code>91746152b8198877c8f93b842945dce7abe0c4b36c4295ec5fec1ebe510cf3db</code></td>
+      </tr>
+    </table>
+    <h3>n3mc-pro</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mc-pro_v1.9.0_JP.zip<br><small>2026-12-12 · 447,871 bytes</small></th>
+        <td><code>909e97ca6029bb6479f9023314c129eb494d4fb200d53fafcaaf790f6a3271b5</code></td>
+      </tr>
+    </table>
+    <h3>n3mc-pro-codex</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mc-pro-codex_v1.9.0-r3_JP.zip<br><small>2026-12-13 · 394,421 bytes</small></th>
+        <td><code>2bac4b833d79cf01b297e0875a8a1c2ebb6292402cec166b4bb5504a0cb3f012</code></td>
+      </tr>
+      <tr>
+        <th>n3mc-pro-codex_v1.9.0-r2_JP.zip<br><small>2026-12-13 · 394,431 bytes</small></th>
+        <td><code>68f84f4f489273c4d5c7820ee1f378bd70260c9fb2f652b5ae0c68d7697b0697</code></td>
+      </tr>
+      <tr>
+        <th>n3mc-pro-codex_v1.9.0_JP.zip<br><small>2026-12-13 · 394,317 bytes</small></th>
+        <td><code>b5e2cb3338ec51290883b1f84f66101798b9d7862faa1d929b71fbdf082997fd</code></td>
+      </tr>
+    </table>
+    <h3>n3mcmcp-lite</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mcmcp-lite_v2.3.0_EN.zip<br><small>2026-12-13 · 406,219 bytes</small></th>
+        <td><code>75ededed68991c37ed38307c1c4f3c15cb5299a928875a4a206ecc35ef409a0d</code></td>
+      </tr>
+      <tr>
+        <th>n3mcmcp-lite_v2.3.0_JP.zip<br><small>2026-12-12 · 452,861 bytes</small></th>
+        <td><code>5b8dbf20957d53569cb5bf38d053be40cdd8d9daef721f5079fdb7c0e69342d2</code></td>
+      </tr>
+    </table>
+    <h3>n3mcmcp-pro</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mcmcp-pro_v1.0.0_JP.zip<br><small>2026-12-12 · 469,681 bytes</small></th>
+        <td><code>c16e2a869f4c52ddbd5ed73ffeb9156e387d172b11c49397363abc1a3f33a485</code></td>
+      </tr>
+    </table>
+    <h3>n3mcmcp-pro-codex</h3>
+    <table class="tokutei-table checksum-table">
+      <tr>
+        <th>n3mcmcp-pro-codex_v1.0.0-r2_JP.zip<br><small>2026-12-13 · 392,333 bytes</small></th>
+        <td><code>4e0e807e6044125e815886bb6ee6fcc265c4db544e556c3b9e1a0225bc158871</code></td>
+      </tr>
+      <tr>
+        <th>n3mcmcp-pro-codex_v1.0.0_JP.zip<br><small>2026-12-13 · 392,205 bytes</small></th>
+        <td><code>ef07773b5855d7a4c296e8a4ed594919076d503844c48c1674f766354531498f</code></td>
+      </tr>
+    </table>
+    <!-- checksums:end -->
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="index.html#products">N3MC Free</a></li>
+          <li><a href="index.html#howto">N3MC Pro</a></li>
+          <li><a href="index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal (JA) and support</h4>
+        <ul>
+          <li><a href="tokutei.html">Specified Commercial Transactions Act</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="contact-en.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="tokutei.html">Commercial disclosure</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
