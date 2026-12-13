@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC MCP Pro for Codex｜はじめての方へ — NeuralNexusNote</title>
+  <meta name="description" content="N3MC MCP Pro for Codexは、N3MC Pro for Codex に Codex のローカル MCP から使う入口を足した有償版。Codex と Codex のローカル MCP で、同じ消えない記憶を使えます。">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へ移動</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">仕組み</a>
+      <a href="../index.html#products">製品</a>
+      <a href="../index.html#compare">比較</a>
+      <a href="../index.html#howto">入手方法</a>
+      <a href="../index.html#about">組織について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../index.html#products" class="nav-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC MCP Pro for Codex｜はじめての方へ</h1>
+      <p>「Codex と Codex のローカル MCP で、同じ記憶を使いたい」方へ。</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>MCP Pro for Codex はどんなツール？</h2>
+    <p>
+      ひとことで言うと、<strong>「N3MC Pro for Codex に、Codex のローカル MCP から使う入口（MCP）を足したもの」</strong>です。
+    </p>
+    <ul>
+      <li>Codex では、N3MC Pro for Codex と同じく<strong>フックが毎ターン、発言と返答を保存し、関係のある記憶を呼び出します</strong>。</li>
+      <li>Codex のローカル MCP では、Codex が <strong>MCP のツールで同じ記憶を検索し、メモを保存</strong>します。</li>
+      <li>記憶は消えません（既定）。古い記憶は、日数を決めて消すこともできます。</li>
+      <li>記憶はあなたの PC のファイル（SQLite）に置きます。N3MC のアカウントやクラウドサービスはありません。そのターンに呼び出した記憶は、あなたの発言と一緒に Codex（OpenAI）に送られます。</li>
+    </ul>
+
+    <h2>Free・Pro とどう違う？</h2>
+    <table class="tokutei-table">
+      <tr><th></th><th>Free for Codex</th><th>Pro for Codex</th><th>MCP Pro for Codex</th></tr>
+      <tr><td>価格</td><td>無料</td><td>有料</td><td>有料</td></tr>
+      <tr><td>記憶の置き場所</td><td>PC のファイル（SQLite）</td><td>PC のファイル（SQLite）</td><td>PC のファイル（SQLite）</td></tr>
+      <tr><td>Codex（フックで全自動）</td><td>○</td><td>○</td><td>○</td></tr>
+      <tr><td>今のプロジェクトを優先・続きから始まる・記録が増えても速い</td><td>—</td><td>○</td><td>○</td></tr>
+      <tr><td>Codex のローカル MCP から同じ記憶</td><td>—</td><td>—</td><td><strong>○</strong></td></tr>
+    </table>
+    <p>
+      Codex だけで使うなら、<a href="n3mc-pro-codex-guide.html">N3MC Pro for Codex</a> で足ります。
+      MCP Pro for Codex は、Pro for Codex と別のコマンド・データフォルダ・ポートを使うので、並べて使うこともできます。
+    </p>
+
+    <h2>MCP Pro が向かない場合</h2>
+    <ul>
+      <li>Codex だけで使う場合。<a href="n3mc-pro-codex-guide.html">N3MC Pro for Codex</a> で足ります。</li>
+      <li>Codex のローカル MCP の会話の全文を残したい場合（下の注意を見てください）。</li>
+      <li>チームで1つの記憶を共有したい場合。サーバーに認証がないため、自分のPCからだけ使えます。</li>
+    </ul>
+
+    <h2>Pro 版の機能（N3MC Pro for Codex と同じ）</h2>
+    <ul>
+      <li>今のプロジェクトの記憶を優先して呼び出します。</li>
+      <li>新しいセッションは、そのプロジェクトの続きから始まります（Codex）。</li>
+      <li>記録が 2 万件を超えても、検索は速いままです。</li>
+      <li>自分の複数台の PC の記憶を、ファイルの書き出しと取り込みでそろえられます。</li>
+    </ul>
+
+    <h2>Codex のローカル MCP で使うときの注意</h2>
+    <p>
+      Codex のローカル MCP にはフックがないため、<strong>会話の全文は残りません</strong>。
+      残るのは、Codex が保存すると決めたメモだけです。
+      会話をすべて残したい作業は、フックの働く Codex で行ってください。
+    </p>
+
+    <h2>導入のしかた（コードを書く必要なし）</h2>
+    <p>
+      MCP Pro for Codex は<strong>「指示書」を Codex に渡してコードを生成してもらう</strong>方式で導入します。
+    </p>
+    <ol>
+      <li>BOOTHで購入後、ダウンロードした zip を展開します。</li>
+      <li>エクスプローラーで空のフォルダを1つ作り、指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> を入れます（指示書のほかに何も入れません）。</li>
+      <li>そのフォルダを Codex で開き、「この指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と送ります。Codex がコードを生成し、フックと Codex のローカル MCP への登録まで行います（登録の前に、設定の控えを取ります）。</li>
+      <li>終わったら、Codex を完全に終了して起動し直し、<strong>Settings → Hooks</strong>（CLIでは <code>/hooks</code>）で、登録されたフックを確認して信頼します。</li>
+      <li>同じセッションで「再起動しました」と送ると、記憶が働いているかをCodexが確かめます。</li>
+    </ol>
+    <p>
+      所要時間は約30分〜1時間です。作るのはテストを含めて約13,000行のコードなので、Codexの使用量（トークン）を多く使います。始める前に、利用枠の残りを確かめてください。
+      作ったコードはそのフォルダに残ります。あとでフォルダを消したり動かしたりすると、記憶が止まります。
+    </p>
+    <p>
+      <strong>N3MC Free for Codex を使っている方</strong>：MCP Pro を入れたあと、Codex に「<code>n3mcmcp-pro-codex --migrate-from-free</code> を実行してください」と頼むと、Free の記憶を写せます（Free のデータは変わりません。Free のフックは、控えを取ってから外されます）。
+    </p>
+    <p>
+      <strong>N3MC Pro for Codex を使っている方</strong>：そのまま並べて使えます。記憶を共有したいときは、お届けする README の「同じ PC のほかの N3MC と記憶を共有する」をご覧ください。
+    </p>
+
+    <h2>価格について</h2>
+    <p>
+      <strong>先着100個限定 ¥1,280 / $10</strong>（通常価格 ¥1,980 / $15）でご提供しています。
+      売り切れ次第、通常価格へ切り替わりますのでお早めにご検討ください。
+      日本語版は BOOTH で販売しています。海外ストア（Polar）は準備中です。
+    </p>
+
+    <h2>お届けするもの</h2>
+    <p>
+      日本語の指示書と付属文書です。<strong>コードは含みません。</strong>
+      コードは、指示書を Codex に渡して、あなたの PC で生成します。
+      生成には Codex の契約が必要で、使用量（トークン）を多く使います。
+      1 つの購入で使えるのは、購入者本人 1 人です（仕事での使用を含む）。指示書と生成したコードの再配布・公開はできません。
+    </p>
+
+    <h2>動作環境</h2>
+    <ul>
+      <li>Codex（必須）。生成には Codex の契約が必要です</li>
+      <li>Codex のローカル MCP（任意。設定ファイルからローカルの MCP サーバーを起動できる版）</li>
+      <li>Python 3.10以上（入っていない場合、セットアップ時にCodexが案内します）</li>
+      <li>Windows 11・Linux（macOS は対象外です）</li>
+      <li>Redis 等の追加ソフトは不要</li>
+      <li>最初の1回だけ、検索用のモデル（約1.1 GB）をダウンロードします</li>
+    </ul>
+
+    <h2>ご利用にあたって</h2>
+    <p>
+      N3MCシリーズは個人開発のプロジェクトです。サポート対応は保証していません。
+      AIが生成したコードで動作するため、大切なプロジェクトで使う前は、現在の環境のバックアップをおすすめします。
+      記憶ファイルは定期的にバックアップを取ることをおすすめします。
+    </p>
+
+    <p class="legal-note">
+      技術的な詳細（設定、コマンド、仕組み）は、指示書と一緒にお届けする README にあります。
+    </p>
+
+    <div class="btn-row">
+      <a href="https://neuralnexusnote.booth.pm/items/9371571" target="_blank" rel="noopener" class="btn btn-primary">BOOTHで購入（日本語版）</a>
+      <!-- POLAR: 英語版の購入ボタン(Polar の製品 URL が決まったら入れる) -->
+      <a href="../index.html#products" class="btn btn-ghost">製品一覧に戻る</a>
+      <a href="n3mc-pro-codex-guide.html" class="btn btn-ghost">Pro for Codex を見る</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>AIアシスタントに永続的な記憶を。<br>AIツールの開発・販売を行う組織です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品・サービス</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>法的情報・サポート</h4>
+        <ul>
+          <li><a href="../tokutei.html">特定商取引法に基づく表記</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>情報発信</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">特定商取引法</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../terms.html">利用規約</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
