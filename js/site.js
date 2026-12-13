@@ -71,20 +71,24 @@
     });
   }
   var mailLinks = document.querySelectorAll('a[href^="mailto:"], a[href*="/cdn-cgi/l/email-protection"]');
+  // Pages written in English (lang="en" on <html>) get English labels.
+  var copyLabels = document.documentElement.lang === 'en'
+    ? { copy: 'Copy', aria: 'Copy the email address', done: 'Copied', fail: 'Could not copy' }
+    : { copy: 'コピー', aria: 'メールアドレスをコピー', done: 'コピーしました', fail: 'コピーできませんでした' };
   Array.prototype.forEach.call(mailLinks, function (link) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-btn';
-    btn.textContent = 'コピー';
-    btn.setAttribute('aria-label', 'メールアドレスをコピー');
+    btn.textContent = copyLabels.copy;
+    btn.setAttribute('aria-label', copyLabels.aria);
     btn.addEventListener('click', function () {
       copyText(addressOf(link)).then(function () {
-        btn.textContent = 'コピーしました';
+        btn.textContent = copyLabels.done;
       }, function () {
-        btn.textContent = 'コピーできませんでした';
+        btn.textContent = copyLabels.fail;
       });
       clearTimeout(btn._timer);
-      btn._timer = setTimeout(function () { btn.textContent = 'コピー'; }, 2000);
+      btn._timer = setTimeout(function () { btn.textContent = copyLabels.copy; }, 2000);
     });
     link.insertAdjacentElement('afterend', btn);
   });
