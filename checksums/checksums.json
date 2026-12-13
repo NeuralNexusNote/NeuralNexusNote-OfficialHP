@@ -108,6 +108,15 @@
       "sha256": "684b165d82fecf760600083135a6679303fc0bdac3843e42ac86af59c8ab39d0",
       "size": 302580,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-free-codex",
+      "version": "1.10.1",
+      "lang": "EN",
+      "file": "n3mc-free-codex_v1.10.1_EN.zip",
+      "sha256": "61d11a57e3947f30061bb3b8f405758c75378be4e288318a26fc66a85d96c6d4",
+      "size": 206518,
+      "published": "2026-12-13"
     }
   ]
 }
