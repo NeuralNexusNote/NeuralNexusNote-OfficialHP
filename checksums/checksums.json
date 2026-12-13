@@ -270,6 +270,15 @@
       "sha256": "6e9a53279b72f87ed7c1834fb4678f65daca606515aa18228ae558dd1829bc6d",
       "size": 469897,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-pro-pg-codex",
+      "version": "1.0.2",
+      "lang": "EN",
+      "file": "n3mc-pro-pg-codex_v1.0.2_EN.zip",
+      "sha256": "702344087b6198ab11e34f33323e7b43156f5ada80bfe435a863ad1dbcaf917e",
+      "size": 399451,
+      "published": "2026-12-13"
     }
   ]
 }
