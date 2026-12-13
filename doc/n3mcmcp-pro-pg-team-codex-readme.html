@@ -58,18 +58,19 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro-pg-team-codex_v1.0.3_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro-pg-team-codex_v1.0.3-r2_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
 <h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-codex-v103" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team-codex) v1.0.3</h2>
 <p><strong>チームの Codex と Codex のローカル MCP に、消えない記憶を。担当が替わっても、決定とその理由を取り出せます。</strong></p>
 <p>Codex 版は、Codex のフックで会話を記録します。</p>
-<p>n3mcmcp-pro-pg-team-codex は、<strong>Codex を使う 1 社の中のチーム</strong>のための、会話の記憶です。n3mc-pro-pg-team-codex に、<strong>Codex のローカル MCP から同じ記憶を使う MCP の入口</strong>を足したものです。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。</p>
+<p>n3mcmcp-pro-pg-team-codex は、<strong>Codex を使う 1 社の中のチーム</strong>のための、会話の記憶です。n3mc-pro-pg-team-codex に、<strong>Codex のローカル MCP から同じ記憶を使う MCP の入口</strong>を足したものです。「Codex のローカル MCP」は、Codex デスクトップの ChatGPT の画面のことです。この画面ではフックが動かないので、MCP の入口でつなぎます。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。</p>
 <ul>
 <li><strong>各メンバーの会話は、本人だけの記憶になります。</strong> フックが毎ターン、発言と返答を保存し、関係のある記憶を検索して、その人の Codex に渡します。</li>
 <li><strong>共有すると決めた記憶だけが、チームのほかのメンバーの Codex に出ます。</strong> 共有した記録には、だれが保存したか(<code>by=&lt;名前&gt;</code>)が付きます。</li>
 <li><strong>担当が替わっても、後任が、チームで共有した決定とその理由を、自分の Codex から取り出せます。</strong></li>
+<li><strong>ChatGPT の会話を MCP で保存するには、ChatGPT の Business 以上のプランが必要です。</strong> ChatGPT が自作の MCP サーバーにつなげるのは、Business と Enterprise/Edu の Web 版だけで、つなぎ先はリモートの MCP サーバーに限られます。</li>
 </ul>
 <p>AI の記憶のうち、N3MC は<strong>会話履歴</strong>の層(いつ、どの会話で、何を話したかの記憶)を受け持ちます。AGENTS.md などのいつも読み込む決まりや、外部ツールとの連携は受け持ちません。1 人で使う場合は、N3MC Pro(SQLite、1 台の PC)か、個人用の n3mc-pro-pg-codex(自分のサーバー)が向いています。</p>
 <blockquote>
@@ -304,6 +305,7 @@ Codex ── フック・n3mc-pg-codex ──HTTPS(メンバーの鍵)──▶ 
 <li>1 台のサーバーで何人まで使えるか(メンバーの数と負荷)</li>
 <li>実際の会話での、秘密情報のパターンの漏れと誤検知</li>
 <li>チームで使う構成での検索の品質</li>
+<li>Codex デスクトップの ChatGPT の画面から、MCP の入口につながるか</li>
 </ul>
 <h2 id="このフォルダのファイル">このフォルダのファイル</h2>
 <div class="readme-scroll"><table>

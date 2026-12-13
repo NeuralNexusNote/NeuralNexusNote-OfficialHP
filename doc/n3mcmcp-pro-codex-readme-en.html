@@ -58,13 +58,13 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mcmcp-pro-codex_v1.0.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mcmcp-pro-codex_v1.0.0-r2_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
 <h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.0.0</h2>
 <p><strong>Give Codex a memory that does not fade — and the same memory in the Codex local MCP.</strong></p>
-<p>n3mcmcp-pro-codex is a conversation memory for <strong>one person who uses both Codex and the Codex local MCP</strong>. It is N3MC Pro with an MCP entry added for Codex local MCP. The memory is kept in a file on your own PC (SQLite).</p>
+<p>n3mcmcp-pro-codex is a conversation memory for <strong>one person who uses both Codex and the Codex local MCP</strong>. It is N3MC Pro with an MCP entry added for Codex local MCP. "Codex local MCP" here means the ChatGPT screen of the Codex desktop app. Hooks do not run there, so it connects through the MCP entry. The memory is kept in a file on your own PC (SQLite).</p>
 <ul>
 <li><strong>In Codex, hooks save and search on every turn.</strong> You do not have to say "remember this", and Codex does not have to call a search tool.</li>
 <li><strong>In the Codex local MCP, Codex searches the same memory and saves notes with MCP tools.</strong> Codex local MCP has no hooks, so the full conversation is not kept there: what remains is the notes Codex decides to save.</li>
@@ -766,6 +766,7 @@ N3MC_PROJECT = &quot;N3MC_Codex&quot;
 <h2 id="limits">Limits</h2>
 <ul>
 <li><strong>In Codex local MCP, saving is up to the model.</strong> The hooks keep every message and reply of Codex. Codex local MCP saves only what the model chooses to save with <code>save_memory</code>. The full text of desktop conversations is not kept.</li>
+<li><strong>Whether the ChatGPT screen of the Codex desktop app can reach the MCP entry has not been checked.</strong></li>
 <li><strong>The resident server must be able to run.</strong> When it cannot start, searches from Codex local MCP say that the memory search is unavailable, and saves are stored without a vector until the next repair — the same as for the commands.</li>
 <li><strong>The same note saved twice is stored twice</strong> from Codex local MCP.</li>
 <li><strong>The project in Codex local MCP</strong> comes from the folder the app starts the MCP entry in, which may have nothing to do with your work. It only changes the order of results; set <code>N3MC_PROJECT</code> (the registration example sets <code>N3MC_Codex</code>) when Codex local MCP's saves should belong to a project.</li>

@@ -51,7 +51,7 @@
       Codex の会話には、決定とその理由がたくさん残ります。ところが、その記憶は<strong>各メンバーの PC の中にあり、担当が替わると後任には届きません</strong>。
     </p>
     <p>
-      <strong>N3MCMCP Pro on PostgreSQL Team for Codex（n3mcmcp-pro-pg-team-codex）</strong>は、チーム版（<a href="n3mc-pro-pg-team-codex-guide.html">N3MC Pro on PostgreSQL Team for Codex</a>）に、<strong>Codex のローカル MCP から同じ記憶を使う MCP の入口</strong>を足したものです。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。
+      <strong>N3MCMCP Pro on PostgreSQL Team for Codex（n3mcmcp-pro-pg-team-codex）</strong>は、チーム版（<a href="n3mc-pro-pg-team-codex-guide.html">N3MC Pro on PostgreSQL Team for Codex</a>）に、<strong>Codex のローカル MCP から同じ記憶を使う MCP の入口</strong>を足したものです。「Codex のローカル MCP」は、Codex デスクトップの ChatGPT の画面のことです。この画面ではフックが動かないので、MCP の入口でつなぎます。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。
       各メンバーの会話は本人だけの記憶にしたまま、共有すると決めた記憶だけを、チームのほかのメンバーの Codex に出します。
       1 人で使う場合は、N3MC Pro（1 台の PC）か、個人用の N3MC Pro on PostgreSQL が向いています。
     </p>
@@ -84,6 +84,7 @@
     </p>
     <ul>
       <li>MCP で保存されるのは、モデルが保存すると決めたメモだけです。</li>
+      <li><strong>ChatGPT の会話を MCP で保存するには、ChatGPT の Business 以上のプランが必要です。</strong>ChatGPT が自作の MCP サーバーにつなげるのは、Business と Enterprise/Edu の Web 版だけで、つなぎ先はリモートの MCP サーバーに限られます。</li>
       <li>MCP で保存したメモの既定は非公開です。チームに共有するのは、利用者が頼んだときだけです。</li>
       <li>AI サービスのクラウドからつなぐコネクタ（リモートの MCP サーバー）は、社内の LAN のサーバーに届かないので使えません。PC の中で動く MCP の入口でつなぎます。</li>
     </ul>
@@ -183,6 +184,7 @@
       <li>1 台のサーバーで何人まで使えるか（メンバーの数と負荷）</li>
       <li>実際の会話での、秘密情報の置き換えの漏れと誤検知</li>
       <li>チームで使う構成での検索の品質</li>
+      <li>Codex デスクトップの ChatGPT の画面から、MCP の入口につながるか</li>
     </ul>
 
     <h2>ご利用にあたって</h2>
