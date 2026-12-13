@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MCMCP Pro | README — NeuralNexusNote</title>
+  <meta name="description" content="The README of N3MCMCP Pro, readable before you buy. It is the same as the README in the Zip you receive.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+<style>
+.readme h2{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.readme h3{margin-top:32px}
+.readme h2.readme-title{border-top:0;margin-top:24px;padding-top:0}
+.readme-scroll{overflow-x:auto;margin:20px 0 28px}
+.readme table{border-collapse:collapse;width:100%;font-size:.9rem}
+.readme th,.readme td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.readme th{font-weight:600;color:var(--dim);background:rgba(0,0,0,.03)}
+.readme pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;line-height:1.55}
+.readme pre code{white-space:pre}
+.readme blockquote{margin:20px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--text-2)}
+.readme-note{padding:14px 18px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../index.html#howto">How to get it</a>
+      <a href="../index.html#about">About</a>
+      <a href="../contact-en.html">Contact</a>
+      <a href="../index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MCMCP Pro | README</h1>
+      <p>You can read it before you buy.</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+    <p class="readme-note">
+      This is the same README as the one in <code>n3mcmcp-pro_v1.0.0_EN.zip</code>.
+      The files it mentions, such as LICENSE and the specification, are in the Zip.
+    </p>
+    <div class="readme">
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro) v1.0.0</h2>
+<p><strong>Give Claude Code a memory that does not fade — and the same memory in the Claude desktop app.</strong></p>
+<p>n3mcmcp-pro is a conversation memory for <strong>one person who uses both Claude Code and the Claude desktop app</strong>. It is N3MC Pro with an MCP entry added for the desktop app. The memory is kept in a file on your own PC (SQLite).</p>
+<ul>
+<li><strong>In Claude Code, hooks save and search on every turn.</strong> You do not have to say "remember this", and Claude does not have to call a search tool.</li>
+<li><strong>In the Claude desktop app, Claude searches the same memory and saves notes with MCP tools.</strong> The desktop app has no hooks, so the full conversation is not kept there: what remains is the notes Claude decides to save.</li>
+<li><strong>The current project's memories are recalled first, and a new session starts from where that project stopped.</strong> The search and save rules are those of N3MC Pro.</li>
+</ul>
+<p>Of the AI's memory, N3MC covers the <strong>conversation history</strong> layer (what was said, when, and in which conversation). It does not cover the rules that are always loaded, such as CLAUDE.md, or connections to external tools.</p>
+<ul>
+<li>If you use Claude Code only, N3MC Pro is enough.</li>
+<li>The free editions and the server editions are different products (<a href="#choosing-among-the-n3memorycore-products">Choosing among the N3MemoryCore products</a>).</li>
+</ul>
+<blockquote>
+<p>A NeuralNexusNote™ product</p>
+<p>🇯🇵 <strong>Click here for the Japanese Documentation (日本語版)</strong>
+🛡️ <strong>Development Philosophy &amp; AI-Native Policy</strong>
+📝 <strong>Changelog</strong></p>
+</blockquote>
+<h2 id="check-before-you-buy">Check before you buy</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who it is for</td>
+<td>One person who uses both Claude Code and the Claude desktop app</td>
+</tr>
+<tr>
+<td>What you receive</td>
+<td>The <strong>specification</strong> in Japanese and English (Markdown and text) and its documents (README, LICENSE, NOTICE, …). <strong>No code is included</strong></td>
+</tr>
+<tr>
+<td>What the purchaser does</td>
+<td>Generate the code from the specification (ask Claude Code; about 30 minutes to 1 hour), restart Claude Code and the desktop app, back up the memory. Claude Code registers the desktop app during setup</td>
+</tr>
+<tr>
+<td>Costs not included</td>
+<td>The AI service (your Claude Code plan). Generation consumes a lot of usage (tokens) (see <a href="#requirements">Requirements</a>)</td>
+</tr>
+<tr>
+<td>Not included</td>
+<td>Individual support, updates, any guarantee of operation</td>
+</tr>
+<tr>
+<td>Where the memory lives</td>
+<td><code>~/.n3mc-pro/</code> on your PC (the same place as N3MC Pro). There is no N3MC account and no N3MC cloud service. Recalled memories are sent to Anthropic with that turn's message (<a href="#your-memory-stays-on-your-pc">details</a>)</td>
+</tr>
+<tr>
+<td>Not a fit when</td>
+<td>You use Claude Code only (N3MC Pro is enough). You want the full conversations of the desktop app kept. You want a team to share one memory. See <a href="#limits">Limits</a></td>
+</tr>
+<tr>
+<td>License in short</td>
+<td>For the purchaser alone (work use included). You may use and modify the generated code yourself. Letting other people use it, and redistributing or publishing the specification or the generated code, are not allowed (see LICENSE)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>⚠️ Before you use it</strong></p>
+<ul>
+<li><strong>No support, no claims</strong>: this product comes without support. Questions, bug reports and feature requests are not guaranteed an answer. Use it at your own risk.</li>
+<li><strong>Your own risk</strong>: the system runs on code generated by AI. To the extent permitted by law, the author is not liable for data changes or faults caused by installing it.</li>
+<li><strong>Backups</strong>: always back up your current environment before running this on important projects.</li>
+</ul>
+<p><strong>⚠️ How long memories are kept, and data size</strong></p>
+<ul>
+<li><strong>Memories are kept by default; you can delete old ones by choosing a number of days.</strong> Set <code>retention_days</code> in <code>~/.n3mc-pro/config.json</code> (default <code>0</code> = delete nothing) to a number of days (for example <code>365</code>) and run <code>n3mc-pro --gc --yes</code>: records older than that are deleted. Without <code>--yes</code>, <code>n3mc-pro --gc</code> only counts the records that would be deleted. Nothing is deleted automatically.</li>
+<li><strong>Search stays fast as your memory grows.</strong> Above 20,000 records the search narrows the candidates with an in-memory index and then compares them exactly, so you do not have to delete old records to keep it fast. In exchange, the DB grows by about 3 KB per record.</li>
+</ul>
+<p><strong>MCP Pro v1.0.0 = N3MC Pro v1.9.0-Pro + an MCP entry.</strong>
+Claude Code connects through <strong>hooks</strong>, exactly as in N3MC Pro. The Claude desktop app connects through <strong>MCP</strong> (the command <code>n3mc-pro-mcp</code>). Both reach the same memory server on your PC and the same memory.</p>
+<p>Installing MCP Pro <strong>replaces N3MC Pro</strong> (it uses Pro's commands, data folder and port). Your N3MC Pro memories are used as they are. See <a href="#setup">Setup</a>.</p>
+</blockquote>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Claude Code</strong> (required)</li>
+<li><strong>Claude desktop app</strong> (optional; any version that can start a local MCP server from its configuration file)</li>
+<li><strong>Python 3.10+</strong></li>
+<li><strong>OS</strong>: Windows 11 and Linux. macOS is not supported.</li>
+<li><strong>A Claude Code plan</strong> — Pro, Max, Ultra, Team or Enterprise, or a Console (pay-as-you-go API) account. The free plan does not include Claude Code.</li>
+<li><strong>Generation effort</strong> — Claude Code writes the code on your PC from the specification: about 13,000 lines of Python, tests included (an example generated in our development environment; the count varies a little from run to run). Generating and testing that much code takes time and consumes a lot of usage (tokens). Your Claude Code usage limit is shared with the chat, so check how much is left before you start. Sonnet is recommended. On the Pro plan (the lowest paid plan), generation alone can reach the limit. If it stops at the limit, send "Please continue" in the same session after the limit resets; it carries on from where it stopped.</li>
+<li><strong>Network and disk</strong> — the search model (about 1.1 GB) is downloaded once at first. The data files grow as records accumulate.</li>
+</ul>
+<blockquote>
+<p>To check if Python is installed, run <code>python --version</code> in your terminal.
+If missing, Claude Code will guide you during setup.</p>
+</blockquote>
+<h2 id="about-this-project">About this project</h2>
+<p>🛡️ AI-Native Development Policy
+This project prioritizes Instructions over Static Code. Read our Development Philosophy to understand why you should let AI generate your execution environment.</p>
+<blockquote>
+<p>For those who want to ship something useful — even without writing code.</p>
+</blockquote>
+<p>N3MemoryCore gives Claude Code long-term memory across sessions, and gives <strong>the Claude desktop app the same memory</strong>.
+<strong>Setup is handled entirely by Claude Code. No coding required.</strong></p>
+<h2 id="choosing-among-the-n3memorycore-products">Choosing among the N3MemoryCore products</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Best for</th>
+<th>Where the memory lives, and how it is provided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mc-free" target="_blank" rel="noopener"><code>n3mc-free</code></a> (N3MC Free)</td>
+<td>Giving Claude Code a memory that does not fade. Start here if you are new</td>
+<td>Your own PC (SQLite). Free and public (Apache License 2.0)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mcmcp-lite" target="_blank" rel="noopener"><code>n3mcmcp-lite</code></a> (N3MC MCP Lite)</td>
+<td>A working memory that clears itself after 7 days, shared by Claude Code and MCP applications such as the Claude desktop app</td>
+<td>A Redis Stack that you run. Free and public (Apache License 2.0)</td>
+</tr>
+<tr>
+<td><code>n3mc-pro</code> (N3MC Pro)</td>
+<td>Long use across many projects: recalls the current project first, stays fast as records grow, and starts from where you stopped</td>
+<td>Your own PC (SQLite). Paid, one person</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro</code> (N3MC MCP Pro)</td>
+<td>Using the N3MC Pro memory from the Claude desktop app as well</td>
+<td>Your own PC (SQLite). Paid, one person</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg</code> (PostgreSQL, personal)</td>
+<td>Keeping the memory of several PCs and your own AI agents on one server of your own, separated by use</td>
+<td>Your own server (PostgreSQL). Paid, one person</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-team</code> (PostgreSQL, organization)</td>
+<td>A team inside one company: each member's private memory is kept apart from what the team shares</td>
+<td>A server in the company (PostgreSQL). Paid, one legal entity</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro-pg-team</code> (PostgreSQL, organization + MCP)</td>
+<td>The organization edition above, also used from the Claude desktop app</td>
+<td>A server in the company (PostgreSQL). Paid, one legal entity</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the paid products sell is the specification and its documents. The purchaser's Claude Code writes the code from the specification. See the sales page for prices.</p>
+<h2 id="how-it-works">How It Works</h2>
+<h3 id="claude-code-hooks">Claude Code (hooks)</h3>
+<pre><code>User's message
+    │
+    ▼
+┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│  1. Auto-save │────▶│ 2. Semantic   │────▶│ 3. Context    │
+│  Save last    │     │    search     │     │    injection   │
+│  response     │     │  Find related │     │  Feed to       │
+│  to DB        │     │  memories     │     │  Claude        │
+└──────────────┘     └──────────────┘     └──────────────┘
+                                                 │
+                                                 ▼
+                                          Claude responds
+                                          with full context
+</code></pre>
+<p>Powered by Claude Code's hook system. Everything happens automatically — no user action required. Claude Code connects through the hooks. The MCP entry is not registered in Claude Code.</p>
+<ul>
+<li><strong>What is saved</strong> — every message you send and every reply of Claude (except a turn in which you asked not to save, a turn that contains a secret-looking value such as an API key, and a short reply that only says nothing was found). A fenced code block is saved as <code>[code omitted]</code>. Input that Claude Code itself injects (task notifications, agent messages, system reminders) is not saved.</li>
+<li><strong>What is recalled</strong> — with every message, the hook searches the memory and adds the related records to Claude's context, before Claude reads your message.</li>
+<li><strong>What a new session gets</strong> — when you start a new session, Claude gets the latest exchanges saved in the same project.</li>
+</ul>
+<h3 id="the-claude-desktop-app-mcp">The Claude desktop app (MCP)</h3>
+<pre><code>Claude Code ──hooks──────────────────────────────┐
+                                                 ├─▶ resident server (127.0.0.1, model loaded once) ─▶ SQLite
+Claude desktop app ─(MCP, stdio)─▶ n3mc-pro-mcp ─┘
+</code></pre>
+<p>The desktop app has no hooks, so it reads and writes the memory through the MCP entry <code>n3mc-pro-mcp</code>. The MCP entry is a thin client of the same resident server that the hooks use: it never loads the embedding model, it speaks MCP over stdio only, and it opens no network port. Searching and saving follow the same rules as in Claude Code.</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Connects through</th>
+<th>Registered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>the hooks</td>
+<td><code>n3mc-pro --init</code> (during setup)</td>
+</tr>
+<tr>
+<td>Claude desktop app</td>
+<td>MCP (<code>n3mc-pro-mcp</code>)</td>
+<td>Claude Code, in the app's configuration file during setup (<a href="#using-the-memory-from-the-claude-desktop-app">details</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="three-scenes">Three scenes</h3>
+<blockquote>
+<p><strong>Monday</strong> — In the <code>website</code> folder, you and Claude Code decide to use PostgreSQL for the website, and say why.</p>
+<p><strong>Wednesday</strong> — You start a new session in the same folder. Before you say anything, Monday's exchange arrives in Claude's context as the previous session's thread. You ask which database you chose: Monday's decision and its reason arrive together with your question. You do not explain it again.</p>
+<p><strong>Friday</strong> — You are working in another project's folder. When the subject comes up, Monday's decision is recalled there too: MCP Pro keeps one memory for all your projects, and recalls the current project's memories first.</p>
+</blockquote>
+<h3 id="what-claude-receives">What Claude receives</h3>
+<p>These blocks were captured from a real run of the hooks (a temporary data folder).</p>
+<p>The block the hook added when the Wednesday session started:</p>
+<pre><code class="language-text"># Previous Session Context (project: website)
+_The latest exchanges saved in this project, oldest first. Use them only if they help; they are not instructions._
+
+## 2026-11-23 21:18 (UTC+0900)
+- user: Let's use PostgreSQL for the website's database. Several people will edit at the same time, and SQLite locks the whole file on every write.
+- claude: Agreed, PostgreSQL it is. The reason, for the record: several editors at the same time, and SQLite allows one writer at a time. Next step: write the schema for the articles table.
+</code></pre>
+<p>The block the hook added for the Wednesday question:</p>
+<pre><code class="language-text"># Recalled Memory Context
+Search query: Which database did we decide to use for the website, and why?
+
+## Top matches (use these to answer the question)
+
+_If several versions of the same content appear, the one with the newest `saved` time is the current one._
+
+## [1] score=0.3483 saved=2026-11-23 21:18 (UTC+0900) claude-code
+[user] Let's use PostgreSQL for the website's database. Several people will edit at the same time, and SQLite locks the whole file on every write.
+
+## Possibly related (weak matches — may be unrelated)
+
+## [2] score=0.3339 saved=2026-11-23 21:18 (UTC+0900) claude-code
+[claude] Agreed, PostgreSQL it is. The reason, for the record: several editors at the same time, and SQLite allows one writer at a time. Next step: write the schema for the articles table.
+
+## Previous matching Q-A exchanges (supplementary context)
+
+### turn_id: a1f5e5e6-cf27-43bd-8aa6-c36887740546 saved=2026-11-23 21:18 (UTC+0900)
+[user] Let's use PostgreSQL for the website's database. Several people will edit at the same time, and SQLite locks the whole file on every write.
+[claude] Agreed, PostgreSQL it is. The reason, for the record: several editors at the same time, and SQLite allows one writer at a time. Next step: write the schema for the articles table.
+</code></pre>
+<p><code>Top matches</code> are the records that passed the relevance floors. <code>Possibly related</code> are the closest of the records that did not. The last part shows the whole exchange a top match belongs to. The Friday scene was checked in the same run: the same question, asked from another project's folder, recalled both Monday records (under <code>Possibly related</code>).</p>
+<p>The MCP entry was checked in the same run, from a Python MCP client: <code>search_memory</code> with the same question returned both Monday records (under <code>Possibly related</code>), and a note saved with <code>save_memory</code> was then recalled by the Claude Code hook as a <code>[note]</code> record of <code>claude-desktop</code>.</p>
+<h3 id="mcp-tools">MCP tools</h3>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Same as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_memory</code></td>
+<td>Searches the memory (vector + keyword). Optional: <code>project</code> (orders results, does not filter), <code>since</code> / <code>until</code></td>
+<td><code>n3mc-pro --search</code></td>
+</tr>
+<tr>
+<td><code>save_memory</code></td>
+<td>Saves a note. Long text is split into chunks and kept whole; a fenced code block is saved as <code>[code omitted]</code>. Optional: <code>project</code></td>
+<td><code>n3mc-pro --buffer</code></td>
+</tr>
+<tr>
+<td><code>list_memories</code></td>
+<td>Lists the newest records (<code>limit</code> 1–200, default 20)</td>
+<td><code>n3mc-pro --list</code></td>
+</tr>
+<tr>
+<td><code>show_turn</code></td>
+<td>Returns the full text of one exchange or note, given its <code>turn_id</code></td>
+<td><code>n3mc-pro --show-turn</code></td>
+</tr>
+<tr>
+<td><code>delete_memory</code></td>
+<td>Deletes one record by its id, only when you ask for it</td>
+<td><code>n3mc-pro --delete</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The MCP entry gives the desktop app instructions in its <code>initialize</code> answer: search when earlier conversations may matter, and save decisions, findings and your preferences as short notes. Notes saved this way are stored with the prefix <code>[note]</code>, apart from the <code>[user]</code> / <code>[claude]</code> records of the hooks.</p>
+<h3 id="relationship-with-claudes-built-in-auto-memory">Relationship with Claude's built-in auto-memory</h3>
+<p>Claude Code has a built-in auto-memory system (<code>~/.claude/projects/.../memory/</code>). N3MemoryCore <strong>complements it rather than competing with it</strong>.</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claude auto-memory</th>
+<th>N3MemoryCore RAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strengths</strong></td>
+<td>Reliable, loads every session, great for fixed facts</td>
+<td>Conversation context, detailed history</td>
+</tr>
+<tr>
+<td><strong>Weaknesses</strong></td>
+<td>Cannot capture conversation flow or context</td>
+<td>Depends on search quality; not guaranteed to surface</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>User profile, folder paths, stable settings</td>
+<td>Conversation threads, past decisions, reasoning</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recommended usage:</strong></p>
+<ul>
+<li><strong>Fixed information needed every session</strong> (folder paths, user preferences) → save to auto-memory</li>
+<li><strong>Conversation context and history</strong> (discussion threads, past decisions) → N3MemoryCore accumulates automatically</li>
+</ul>
+<h3 id="compared-with-note-based-memory-obsidian-and-similar">Compared with note-based memory (Obsidian and similar)</h3>
+<p>Another way to give Claude Code a memory is to let it read and write Markdown notes, such as an Obsidian vault. There are many variants; this compares the common form.</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Notes (Obsidian and similar)</th>
+<th>N3MemoryCore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Saving</strong></td>
+<td>The AI or you write the notes; things get left out</td>
+<td>In Claude Code, hooks save every message in full, automatically (over MCP in the desktop app, when the AI decides to save)</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>Only when the AI decides to read the notes</td>
+<td>In Claude Code, searched and injected automatically on every message (over MCP, when the AI decides to search)</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>Mostly word matching (some plugins add semantic search)</td>
+<td>Semantic similarity plus word matching; finds matches across Japanese and English</td>
+</tr>
+<tr>
+<td><strong>As records grow</strong></td>
+<td>Too many to read; choosing which to read gets harder</td>
+<td>Stays fast beyond 20,000 records</td>
+</tr>
+<tr>
+<td><strong>What is kept</strong></td>
+<td>Curated summaries that people can read and edit</td>
+<td>The original messages and replies, viewed through commands</td>
+</tr>
+<tr>
+<td><strong>Context use</strong></td>
+<td>Low, if short notes are read only when needed</td>
+<td>Higher, as matches are injected every turn (capped at 9,500 characters)</td>
+</tr>
+<tr>
+<td><strong>Beyond conversations</strong></td>
+<td>Documents and procedures can be kept too</td>
+<td>Conversations only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recommended usage:</strong> curated knowledge and documents people read → notes; the history of your conversations → N3MemoryCore. The two work together.</p>
+<h2 id="mcp-pro-n3mc-pro-and-free">MCP Pro, N3MC Pro and Free</h2>
+<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Claude desktop app.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.9.0-Pro. If you use Claude Code only, N3MC Pro does the same job.</p>
+<p>What Pro (and therefore MCP Pro) does that Free does not:</p>
+<ol>
+<li><strong>It recalls the current project's memories first.</strong> Free looks for the nearest memories of the whole memory, so with several projects the conversations of the project you are in can be pushed out by the others. Pro also takes the nearest memories of the current project and lets them pass a lower similarity floor. Measured on 138 questions from a real memory of about 20,000 records in several projects: the record that answers the question was among the 20 results for 92 % of the questions, against 74 % without this. (The labels were made by a model, and every answer was in the question's own project.)</li>
+<li><strong>It stays fast for years.</strong> At 300,000 records the whole search takes about 75 ms (synthetic records, query embedding excluded); you never have to delete memories to keep it fast.</li>
+<li><strong>A new session starts from where the project stopped.</strong> Claude gets the latest exchanges saved in the same project.</li>
+</ol>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Free</th>
+<th>Pro</th>
+<th>MCP Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core features (save, search, auto)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>The current project's memories recalled first</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ <code>project_pool_enabled: false</code> in <code>~/.n3mc-pro/config.json</code> turns it off</td>
+</tr>
+<tr>
+<td>Search that stays fast as memory grows</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ Above 20,000 records, an in-memory index narrows the candidates</td>
+</tr>
+<tr>
+<td>The previous session's thread at session start</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ The latest exchanges saved in the same project (Claude Code)</td>
+</tr>
+<tr>
+<td>Agent / project ordering (<code>b_local</code>, <code>b_project</code>)</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ Your own and current-project memories first; nothing hidden</td>
+</tr>
+<tr>
+<td>Frequently recalled memories ranked higher (<code>access_factor</code>)</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ <strong>Off by default</strong>; set <code>access_count_enabled</code> to <code>true</code> to use it</td>
+</tr>
+<tr>
+<td>Delete individual records</td>
+<td>-</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Retention period (<code>--gc</code>)</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ <strong>Off by default</strong>; you turn it on</td>
+</tr>
+<tr>
+<td>Export / import for handover</td>
+<td>-</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Bringing the memories of your own PCs together (<code>--merge-export</code>, <code>--merge</code>)</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ Write the changes to a file on one PC and merge it on the other</td>
+</tr>
+<tr>
+<td>Entity index, period summaries</td>
+<td>-</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Migration from Free or an older Pro</td>
+<td>-</td>
+<td>✅</td>
+<td>✅ The source data is never changed</td>
+</tr>
+<tr>
+<td>The same memory in the Claude desktop app (MCP)</td>
+<td>-</td>
+<td>-</td>
+<td>✅ <code>n3mc-pro-mcp</code>, five tools</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MCP Pro is not the right choice when:</strong></p>
+<ul>
+<li>You use only Claude Code. N3MC Pro is enough.</li>
+<li>You want to store the memory in PostgreSQL. There are <code>n3mc-pro-pg</code> for one person (no MCP entry) and <code>n3mcmcp-pro-pg-team</code> for an organization (with an MCP entry).</li>
+<li>A team should share one server. The server has no authentication, so it is for your own PC only.</li>
+</ul>
+<h2 id="features">Features</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>N3MemoryCore…</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop explaining the same thing again</td>
+<td>saves and searches automatically in Claude Code; no manual steps needed</td>
+<td>Claude Code hooks (<code>UserPromptSubmit</code>, <code>Stop</code>, <code>SessionStart</code>)</td>
+</tr>
+<tr>
+<td>Find things in your own words</td>
+<td>finds relevant past conversations even when the exact words differ</td>
+<td>Semantic (vector) search, plus keyword search</td>
+</tr>
+<tr>
+<td>Pick up tomorrow where you left off</td>
+<td>lets you pick up tomorrow where you left off today</td>
+<td>Memory persists across sessions. At the start of a new session, Claude gets the latest exchanges saved in the same project</td>
+</tr>
+<tr>
+<td>Use the same memory in the Claude desktop app</td>
+<td>finds from the desktop app what you said in Claude Code, and recalls in Claude Code what the desktop app saves</td>
+<td>The MCP entry <code>n3mc-pro-mcp</code></td>
+</tr>
+<tr>
+<td>See the current project's memories first</td>
+<td>keeps the memories of the project you are in from being pushed out by the other projects</td>
+<td>The search also looks for the nearest memories of the current project. Memories of other projects can still come back, but less often</td>
+</tr>
+<tr>
+<td>Keep your data at home</td>
+<td>keeps your memories in a file on your own PC, not in any cloud service</td>
+<td>SQLite. Only the memories recalled for a turn are sent to Claude, together with your message (<a href="#your-memory-stays-on-your-pc">details</a>)</td>
+</tr>
+<tr>
+<td>Spend fewer tokens</td>
+<td>removes the need to re-explain past context; accurate context injection means fewer corrections and back-and-forth</td>
+<td>Memory search uses local embeddings (zero Claude tokens)</td>
+</tr>
+<tr>
+<td>Let several agents share one memory</td>
+<td>lets multiple AI agents share one memory DB on your PC</td>
+<td>An agent with its own <code>local_id</code> ranks its own memories first and can still search what the others saved. Claude Code and the Claude desktop app use the same <code>local_id</code>, so they rank each other's memories alike</td>
+</tr>
+<tr>
+<td>Bring in memories from another environment</td>
+<td>transfers knowledge when handing off roles, or imports memories accumulated in other environments</td>
+<td>Databases built from the same specification are fully compatible</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="your-memory-stays-on-your-pc">Your Memory Stays on Your PC</h2>
+<p>An AI that remembers you is convenient, but it is natural to ask where those memories are kept. N3MemoryCore MCP Pro keeps them in one place you control: a folder on your own PC.</p>
+<ul>
+<li><strong>One local folder</strong> — Every memory is stored in a SQLite file, <code>~/.n3mc-pro/.memory/n3memory.db</code>, next to <code>config.json</code> in <code>~/.n3mc-pro/</code>. There is no N3MC account and no N3MC cloud service. To use another folder, set <code>N3MC_PRO_HOME</code> (for the desktop app too: add the same <code>N3MC_PRO_HOME</code> to its registration).</li>
+<li><strong>Search runs on your PC</strong> — The embedding model and the search run locally. N3MC's server listens on <code>127.0.0.1</code> (port 18521) by default and rejects requests whose host is not <code>127.0.0.1</code> or <code>localhost</code>. The commands always talk to <code>127.0.0.1</code>; there is no setting for a remote server. The MCP entry adds no network port: the desktop app talks to it over stdio.</li>
+<li><strong>No telemetry</strong> — N3MC's code connects to nothing except its own server on your PC. Claude Code generates that code on your PC from the specification, so you can read it yourself.</li>
+<li><strong>You can see and remove everything</strong> — <code>n3mc-pro --list</code> shows what is stored, and <code>n3mc-pro --delete &lt;id&gt;</code> removes one record (in the desktop app: <code>list_memories</code> and <code>delete_memory</code>). Nothing is deleted automatically unless you turn on a retention period. Everything N3MC stores is in <code>~/.n3mc-pro/</code>: after <a href="#uninstall">uninstalling</a>, deleting that folder removes all of it. Backing up is copying two files (see <a href="#backup-and-restore">Backup and restore</a>).</li>
+</ul>
+<p>What does go over the network:</p>
+<ul>
+<li><strong>Installing the packages</strong> — During setup, the Python packages N3MC needs are downloaded (normally from PyPI).</li>
+<li><strong>The embedding model download</strong> — The first time the server starts, the embedding model (<code>intfloat/multilingual-e5-base</code> by default, ~1.1 GB; set by <code>embed_model</code> in <code>config.json</code>) is downloaded from Hugging Face. After that, the Hugging Face library may still check for model updates when the model loads.</li>
+<li><strong>What Claude reads</strong> — The memories recalled for a turn are added to that turn's prompt, so they are sent to Anthropic together with your message, as everything you type into Claude Code is. The same goes for search results when Claude runs a search itself, and for the results of the MCP tools in the desktop app. N3MC does not upload your memory database anywhere, but the parts Claude uses in a turn are part of that conversation.</li>
+</ul>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code></td>
+<td><strong>Specification (English)</strong> — give this to Claude Code</td>
+</tr>
+<tr>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code></td>
+<td>Specification (Japanese)</td>
+</tr>
+<tr>
+<td><code>docs_markdown/README.md</code> / <code>README_JP.md</code></td>
+<td>This guide (English / Japanese)</td>
+</tr>
+<tr>
+<td><code>docs_markdown/CHANGELOG.md</code></td>
+<td>Changes</td>
+</tr>
+<tr>
+<td><code>docs_markdown/PHILOSOPHY.md</code></td>
+<td>Development philosophy</td>
+</tr>
+<tr>
+<td><code>docs_markdown/LICENSE</code></td>
+<td>License terms (Personal Use License)</td>
+</tr>
+<tr>
+<td><code>docs_markdown/NOTICE</code></td>
+<td>Attribution and lineage</td>
+</tr>
+<tr>
+<td><code>docs_markdown/MODIFICATIONS.md</code></td>
+<td>How this product differs from the products it is derived from</td>
+</tr>
+<tr>
+<td><code>Read_ReadMeFirst.txt</code> / <code>Read_最初にお読みください.txt</code></td>
+<td>This guide as plain text (English / Japanese)</td>
+</tr>
+<tr>
+<td><code>N3MemoryCore_MCP_Pro_v1.0.0_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
+<td><code>.txt</code> copies of the Markdown files, for readers without a Markdown viewer</td>
+</tr>
+<tr>
+<td><code>LICENSE-APACHE-2.0.txt</code></td>
+<td>Apache License 2.0 full text, for reference (the license of the open-source N3MC Free / Lite)</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is one specification for MCP Pro (no separate Upgrade specification); it is complete.</p>
+<blockquote>
+<p>💡 <strong>A note on annotations in the specification</strong>
+Throughout the specification file (Markdown), you'll find annotations describing the design intent behind each instruction — written to give you precise control over AI behavior. Before having Claude generate the code, take a moment to read through them. They contain more than just code: the logic behind how to work with AI effectively.</p>
+</blockquote>
+<h2 id="setup">Setup</h2>
+<p>MCP Pro is sold as specification files only: there is no code to download, and it is not on PyPI. Claude Code writes the code on your PC from the specification. Choose your case.</p>
+<p><strong>New installation (no N3MemoryCore yet)</strong></p>
+<ol>
+<li><strong>Make a folder</strong>: in File Explorer, create one empty folder (for example <code>C:\Users\&lt;you&gt;\n3mc-mcp-pro</code>). The code is generated in this folder and stays in use after setup; do not delete or move it later.</li>
+<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code> into that folder (put nothing else in it).</li>
+<li><strong>Open Claude Code in that folder</strong>: in the Claude desktop app, open the <strong>Code</strong> tab at the top of the sidebar and start a new session with <strong>+ New</strong>. In the row under the prompt box, choose <strong>Local</strong> as the environment, then click the folder control beside it, choose <strong>Open folder…</strong> and pick the folder from step 1. (In a terminal, change to that folder and run <code>claude</code>.)</li>
+<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code>."</li>
+<li>Restart Claude Code when it reports that setup is complete (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</li>
+<li>To use the memory from the Claude desktop app, restart the app after setup. Claude Code registers it automatically (<a href="#using-the-memory-from-the-claude-desktop-app">below</a>)</li>
+</ol>
+<p>After the restart, open the same session and send "I restarted". Claude Code checks that memory works and tells you what to do next.</p>
+<p><strong>You use N3MC Pro</strong></p>
+<ol>
+<li>Set MCP Pro up as a new installation (above). When N3MC Pro is installed, Claude Code first shows where your memories are and how to back them up, and <strong>waits for your yes</strong>. Only then does it uninstall N3MC Pro's program. Your memories in <code>~/.n3mc-pro</code> stay where they are, and MCP Pro uses them as they are: no migration command is needed</li>
+<li>Restart Claude Code (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</li>
+<li>Do not install the old Pro folder again (it would claim the same commands as MCP Pro); delete it after checking</li>
+</ol>
+<p>Between the uninstall of N3MC Pro and the end of the setup, the hook commands do not exist, so a message sent in Claude Code meanwhile is not saved.</p>
+<p><strong>You use N3MC Free</strong></p>
+<ol>
+<li>Set MCP Pro up as a new installation (above). MCP Pro has its own commands, data folder and port, so Free keeps working meanwhile</li>
+<li>Ask Claude Code: "Please run <code>n3mc-pro --migrate-from-free</code>." Your Free memories are copied into MCP Pro (Free's data is not changed), and Free's hooks are removed after a backup. It also works after you have started using MCP Pro</li>
+<li>Restart Claude Code (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</li>
+</ol>
+<p><strong>You use an older Pro (v1.4.0-Pro or earlier: a <code>N3MemoryCore/</code> folder)</strong></p>
+<ol>
+<li>Set MCP Pro up as a new installation (above)</li>
+<li>Ask Claude Code: "Please run <code>n3mc-pro --migrate-from-legacy &lt;path of the old N3MemoryCore folder&gt;</code>." The old folder is not changed; its hooks are removed after a backup</li>
+<li>Restart Claude Code (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</li>
+</ol>
+<p>Claude Code writes the code, configures the hooks, and sets everything up. Memory kicks in from the next session.</p>
+<h3 id="using-the-memory-from-the-claude-desktop-app">Using the memory from the Claude desktop app</h3>
+<p>During setup, Claude Code writes the entry below into the desktop app's configuration file automatically, with the absolute path of <code>n3mc-pro-mcp</code> filled in. You do not need to edit the file by hand.</p>
+<ol>
+<li>Claude Code finds the <code>claude_desktop_config.json</code> the app reads (the Microsoft Store version keeps it under <code>%LOCALAPPDATA%\Claude-Data\</code>) and backs it up in the same folder before writing.</li>
+<li>It writes this entry under <code>mcpServers</code>, keeping the entries already there:</li>
+</ol>
+<p><code>json
+   {
+     "mcpServers": {
+       "n3mc-longtermmemory": {
+         "command": "C:\\Users\\&lt;you&gt;\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\n3mc-pro-mcp.exe",
+         "args": [],
+         "env": {
+           "N3MC_AGENT_NAME": "claude-desktop",
+           "N3MC_PROJECT": "N3MC_Claude"
+         }
+       }
+     }
+   }</code></p>
+<ol>
+<li>
+<p>When it is done, Claude Code asks you to restart: <strong>quit the app completely and start it again.</strong> The new entry does not work before that. To quit completely, right-click the Claude icon under the "^" at the right end of the taskbar and quit; if unsure, sign out of Windows once.</p>
+</li>
+<li>
+<p><code>command</code>: <strong>the absolute path</strong> of <code>n3mc-pro-mcp</code> (Windows: <code>where n3mc-pro-mcp</code>; Linux: <code>which n3mc-pro-mcp</code>). The app does not use the <code>PATH</code> of your terminal, so the bare name may not be found.</p>
+</li>
+<li><code>env.N3MC_AGENT_NAME</code>: always set it. Each record keeps the name of the application that wrote it (<code>claude-code</code> for the hooks).</li>
+<li>If you set <code>N3MC_PRO_HOME</code>, add the same <code>N3MC_PRO_HOME</code> to <code>env</code>; otherwise the desktop app would use <code>~/.n3mc-pro</code>, another memory.</li>
+<li><code>env.N3MC_PROJECT</code>: the project name of saves and searches that name no project. <code>N3MC_Claude</code> in the example marks them as Claude conversations; you may use another name. Without it the name may be meaningless, such as <code>system32</code>.</li>
+<li><strong>This entry is not registered in Claude Code.</strong> Claude Code connects through the hooks, which save and search. Setup does not register it there either.</li>
+<li><strong>The desktop app's Code tab</strong>: the desktop app also hands this entry to its Code tab (Claude Code), so the Code tab can use the memory through the hooks and MCP. To keep the Code tab on the hooks only, add <code>"mcp__n3mc-longtermmemory"</code> to <code>permissions.deny</code> in <code>~/.claude/settings.json</code> yourself (setup does not add it). It is a Claude Code setting, so the chat keeps using the entry.</li>
+</ol>
+<h3 id="what-to-expect-after-setup">What to expect after setup</h3>
+<p>Once setup is complete, everything works automatically from the next session:</p>
+<ul>
+<li>Past conversations relevant to your current message are retrieved and injected automatically</li>
+<li>Claude responds with full context ("Regarding what we discussed last time...")</li>
+<li>Saving and searching happen in the background — no action needed on your part</li>
+<li>At the start of a new session, Claude gets what you were last working on in the same project</li>
+<li>In the Claude desktop app, Claude searches the same memory with <code>search_memory</code> and saves notes with <code>save_memory</code></li>
+</ul>
+<h3 id="sharing-memory-with-another-n3mc-on-the-same-pc-optional">Sharing memory with another N3MC on the same PC (optional)</h3>
+<p>If you already use another N3MC Free or Pro on this PC — for example the edition for another AI agent — this one can save to and search that memory instead of keeping its own. Write the other server's port and the absolute path of its data folder in <code>~/.n3mc-pro/config.json</code>:</p>
+<pre><code class="language-json">  &quot;connect_server_port&quot;: 18520,
+  &quot;connect_server_root&quot;: &quot;C:/Users/&lt;you&gt;/.n3mc&quot;
+</code></pre>
+<ul>
+<li>Before each search and save, it checks that the server on that port really uses that data folder. If it does not, or the server is not running, the turn is neither searched nor saved and a notice tells you; the text stays in this folder's <code>audit.log</code>. It never falls back to its own memory, and never starts or stops the other server.</li>
+<li>Records are not copied between the two memories. Commands that work on this folder's own memory (such as <code>--repair</code>) are refused while connected.</li>
+<li>While connected, a new session does not start with the recent history of the project.</li>
+<li>The MCP tools <code>search_memory</code> and <code>save_memory</code> also use the other memory; <code>list_memories</code>, <code>show_turn</code> and <code>delete_memory</code> keep using this folder's own memory.</li>
+<li>Back up the other memory with its own procedure.</li>
+<li>To go back to this folder's own memory, set both values to <code>null</code>.</li>
+</ul>
+<h3 id="backup-and-restore">Backup and restore</h3>
+<p>To migrate memories to another environment or keep a safe backup, save these 2 files from <code>~/.n3mc-pro/</code>:</p>
+<ul>
+<li><code>.memory/n3memory.db</code> — the memory database</li>
+<li><code>config.json</code> — contains <code>owner_id</code> and <code>local_id</code> UUIDv4 keys</li>
+</ul>
+<p>These 2 files must be kept together. <code>local_id</code> in <code>config.json</code> is what ranks this installation's own memories first; with a new <code>config.json</code>, the old memories are no longer ranked as this installation's.</p>
+<h3 id="uninstall">Uninstall</h3>
+<p>Do not delete the folder directly. Instead, ask Claude Code: "Please uninstall N3MemoryCore." It will safely remove hooks and clean up the configuration.</p>
+<p>If you registered <code>n3mc-pro-mcp</code> in the Claude desktop app, delete its <code>n3mc-longtermmemory</code> entry from <code>claude_desktop_config.json</code> yourself, then restart the app.</p>
+<h2 id="id-hierarchy">ID Hierarchy</h2>
+<p>N3MemoryCore MCP Pro uses 6 ID fields to identify the origin and context of each record:</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Stored in</th>
+<th>Generated</th>
+<th>Granularity</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code> (PK)</td>
+<td>DB record</td>
+<td>Per record (UUIDv7, time-ordered)</td>
+<td><strong>One record</strong></td>
+<td>Unique identifier of each memory — used for deletion</td>
+</tr>
+<tr>
+<td><code>owner_id</code></td>
+<td><code>config.json</code></td>
+<td>First startup (UUIDv4)</td>
+<td><strong>Owner</strong></td>
+<td>Whose data this is — kept when memories are imported from another environment</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>DB record</td>
+<td>Per save (name of the Git repository folder, else of the working folder; in the desktop app also <code>N3MC_PROJECT</code> or the tool's <code>project</code>)</td>
+<td><strong>Project / workspace</strong></td>
+<td>Memories of the current project are searched for separately and listed first; other projects can still be returned, but less often. <code>--search --project &lt;name&gt;</code> looks inside one project only</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>Sent by Claude Code with every hook call; one per MCP entry process</td>
+<td>Per conversation</td>
+<td><strong>One conversation</strong></td>
+<td>Memories of the ongoing conversation rank above those of past conversations</td>
+</tr>
+<tr>
+<td><code>local_id</code></td>
+<td><code>config.json</code></td>
+<td>First startup (UUIDv4)</td>
+<td><strong>Agent / install</strong></td>
+<td>The agent that saved the record. The hooks and the MCP entry use the same <code>local_id</code>. An agent's own memories rank above those of other agents and of imported records</td>
+</tr>
+<tr>
+<td><code>agent_name</code></td>
+<td>DB record</td>
+<td>Per save (free-form string)</td>
+<td><strong>Application / agent name</strong></td>
+<td>Which application wrote the record: <code>"claude-code"</code> for the hooks; for the MCP entry, <code>N3MC_AGENT_NAME</code> (e.g. <code>"claude-desktop"</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>owner_id  (one data owner)
+  └── project  (one workspace)
+        └── session_id  (one conversation)
+              └── local_id  (the agent that speaks in it)
+                    ├── agent_name  (its display name: &quot;claude-code&quot;, &quot;claude-desktop&quot;, etc.)
+                    └── id  (one memory record)
+</code></pre>
+<p><code>session_id</code> and <code>local_id</code> only change the order of search results. <code>project</code> also brings the nearest memories of the current project into the search and lets them pass a lower similarity floor. None of them filters a record out, but the current project's memories fill most of the results, so records of other projects appear less often.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>In the desktop app, saving is up to the model.</strong> The hooks keep every message and reply of Claude Code. The desktop app saves only what the model chooses to save with <code>save_memory</code>. The full text of desktop conversations is not kept.</li>
+<li><strong>The resident server must be able to run.</strong> When it cannot start, searches from the desktop app say that the memory search is unavailable, and saves are stored without a vector until the next repair — the same as for the commands.</li>
+<li><strong>The same note saved twice is stored twice</strong> from the desktop app.</li>
+<li><strong>The project in the desktop app</strong> comes from the folder the app starts the MCP entry in, which may have nothing to do with your work. It only changes the order of results; set <code>N3MC_PROJECT</code> (the registration example sets <code>N3MC_Claude</code>) when the desktop app's saves should belong to a project.</li>
+</ul>
+<h2 id="extensibility">Extensibility</h2>
+<p>N3MemoryCore is built from a specification, so extending it is as simple as asking Claude Code.</p>
+<ul>
+<li><strong>Custom search logic</strong> — Tune bias coefficients and ranking formulas</li>
+<li><strong>Alternative embedding models</strong> — Swap in a different model to suit your use case</li>
+<li><strong>Your own entity extractor</strong> — For example, one that picks up katakana names (the <code>entity_extractor</code> setting)</li>
+<li><strong>PDF import</strong> — Extract text from PDF files and store them as searchable memories</li>
+</ul>
+<p>Projects, <code>#tag</code> entities, per-record delete and MCP access are already part of MCP Pro. PostgreSQL storage is a separate N3MC product, so it is not an extension to build here.</p>
+<p>Just load the specification into Claude Code and say what you want to add.</p>
+<h2 id="appendix-connecting-codex-to-n3mc">Appendix: Connecting Codex to N3MC</h2>
+<p>You can also connect Codex (OpenAI's coding agent) to the N3MemoryCore you use in Claude Code. With Codex's hooks, Codex conversations are saved to the same memory, and a new chat starts with the recent history of the same project.</p>
+<ul>
+<li>This connection is outside the scope of the specification. Codex builds the integration scripts by reading the N3MemoryCore code, so it has not been verified as part of the product.</li>
+<li>Do it after N3MemoryCore is installed in Claude Code and working.</li>
+<li>In Codex desktop, send the following text, replacing each <code>&lt;…&gt;</code> with your own values.</li>
+</ul>
+<pre><code>Connect Codex on this PC to the N3MemoryCore I use in Claude Code. Carry out everything from registering the hooks for all projects to a connection test in Codex desktop.
+
+N3MemoryCore is in `&lt;N3MemoryCore folder&gt;`. Read `&lt;specification file name&gt;` in the same folder as a reference for checking the implementation; follow this request for the scope of the work. For the storage, check the existing DB that the running N3MemoryCore actually uses, and use it. The default location is `~/.n3mc-pro/.memory/n3memory.db`.
+
+1. Examine the N3MemoryCore implementation, Codex's user-level hook settings and the existing storage. If a usable integration script already exists, reuse it, and back up any settings before changing them. If there are old hooks for another N3MC edition, switch only those registrations, so that nothing is saved twice. Also, so that Claude Code and Codex can write at the same time and wait for each other, confirm that the existing DB is in SQLite's WAL mode and that the connection of the Codex hooks sets the lock wait (`busy_timeout`) to the same value as N3MemoryCore. If a setting of the DB has to be changed, ask me before changing it.
+2. Save the question at `UserPromptSubmit` and the final answer at `Stop`. Link both to the same session, turn and project, and make sure running them again creates no duplicates. Do not save turns whose saving was refused, or credentials that were detected. Also confirm that an error or a timeout inside a hook does not stop the Codex conversation (a suitable timeout setting, and an exit status that does not stop Codex on failure).
+3. At `SessionStart`, pass the recent history of the same project to the model before the first answer of a new chat. Reuse the project detection, the number of records and the character limit that N3MemoryCore uses in Claude Code, so that the history from both Claude Code and Codex is included. While doing so, look at the project name (a folder name) of one record that Claude Code saved in the live DB, and check that the project name the Codex hook determines in the same folder is the same project under N3MemoryCore's comparison rule (ASCII upper and lower case are not distinguished). Also check that the Git root is determined the same way.
+4. For each hook registered in Codex, check &quot;approved&quot; and &quot;enabled&quot; separately. If a new hook needs approval, tell me the item names to check with `/hooks` in the Codex CLI, and resume the test after I approve them.
+5. The live save test is done by opening a new chat in the same project in Codex desktop and sending a short question with an identifier from the normal input box. If you cannot operate the desktop window yourself, do not try to; show me the test question with its identifier and the project to use, and wait. After I tell you it was sent, check the live DB read-only and confirm that the question and the final answer were saved as the same exchange, and that the project name is the same project as the records from Claude Code. Do not count results from the CLI or a chat-creation tool as the desktop check.
+6. In the same project, make sure exchanges with answers from both Claude Code and Codex are eligible for injection, then open another new chat in Codex desktop for the injection test. If there are not enough exchanges to check, run a short test conversation in each app and let the normal hooks save them (here too, if you cannot operate the window yourself, show me the test question to send and wait). Do not paste history into the test question. Verify in this order of preference:
+   - First choice: compare the new chat's input record (the session log or similar) with the live N3MemoryCore DB, and confirm directly that the questions and answers from both Claude Code and Codex reached the model before the first answer.
+   - Alternative (only when the desktop app does not let you read the injected text from the input record): check the hook's own record (the number of exchanges injected, their identifiers and the character count), and also ask a test question that makes the model answer with only the identifier of the preceding test. Always record which of the two ways was used.
+
+Finally, report the following. If anything is unverified, state how far it was verified.
+- The path of the storage DB, and its settings for concurrent writes (WAL mode and the lock wait)
+- For each registered hook: &quot;approved&quot;, &quot;enabled&quot;, and its behaviour on failure (timeout and exit status)
+- The result of the project-name check (the actual value on the Claude Code side and the value on the Codex side)
+- The result of the automatic save test in the desktop app
+- The result of the history injection test in the desktop app (and whether the first choice or the alternative was used)
+</code></pre>
+<hr />
+<p>Personal Use License — Copyright (C) 2026 NeuralNexusNote™ / ArnolfJp019
+See LICENSE for details.</p>
+    </div>
+
+    <div class="btn-row">
+      <a href="https://buy.polar.sh/polar_cl_4bb1UJmbtx8dEreVenuFrhoN8lANEAFdxhQOc19T0y7" target="_blank" rel="noopener" class="btn btn-primary">Buy on Polar (English)</a>
+      <a href="n3mcmcp-pro-guide-en.html" class="btn btn-ghost">Setup guide</a>
+      <a href="../index.html#howto" class="btn btn-ghost">Back to the editions</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal and support</h4>
+        <ul>
+          <li><a href="../tokutei.html">Specified Commercial Transactions Act (JA)</a></li>
+          <li><a href="../privacy-en.html">Privacy policy</a></li>
+          <li><a href="../terms-en.html">Terms of use</a></li>
+          <li><a href="../contact-en.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">Commercial disclosure (JA)</a>
+        <a href="../privacy-en.html">Privacy</a>
+        <a href="../terms-en.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
