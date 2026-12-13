@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC Pro on PostgreSQL｜README — NeuralNexusNote</title>
+  <meta name="description" content="N3MC Pro on PostgreSQL の README(購入前にお読みいただけます)。お届けする Zip に入っている README と同じ中身です。">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+<style>
+.readme h2{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.readme h3{margin-top:32px}
+.readme h2.readme-title{border-top:0;margin-top:24px;padding-top:0}
+.readme-scroll{overflow-x:auto;margin:20px 0 28px}
+.readme table{border-collapse:collapse;width:100%;font-size:.9rem}
+.readme th,.readme td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.readme th{font-weight:600;color:var(--dim);background:rgba(0,0,0,.03)}
+.readme pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;line-height:1.55}
+.readme pre code{white-space:pre}
+.readme blockquote{margin:20px 0;padding:4px 18px;border-left:3px solid var(--line);color:var(--text-2)}
+.readme-note{padding:14px 18px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">本文へ移動</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">仕組み</a>
+      <a href="../index.html#products">製品</a>
+      <a href="../index.html#compare">比較</a>
+      <a href="../index.html#howto">入手方法</a>
+      <a href="../index.html#about">組織について</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../index.html#products" class="nav-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC Pro on PostgreSQL｜README</h1>
+      <p>購入前に、そのままお読みいただけます。</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+    <p class="readme-note">
+      BOOTH で販売中の <code>n3mc-pro-pg_v1.0.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      文中の LICENSE・指示書などのファイルは、Zip に入っています。
+    </p>
+    <div class="readme">
+<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-v100" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg) v1.0.0</h2>
+<p><strong>自分の PC と AI エージェントの記憶を、自分のサーバー 1 台に。用途ごとに区画を分け、混ぜません。</strong></p>
+<p>n3mc-pro-pg は、<strong>Claude Code を使う個人 1 人</strong>のための、会話の記憶です。VPS などの自分が管理するサーバー 1 台に、PostgreSQL で記憶を置きます。そのサーバーに、自分の PC(デスクトップ、ノート PC)と、サーバーで動かす自分の AI エージェント(AI 秘書、AI の組織など)をつなぎます。</p>
+<ul>
+<li><strong>用途ごとに記憶の区画を分けます。</strong> たとえば「AI 秘書」「AI の組織」「PC どうしの中継」をそれぞれ別の区画にすると、ある区画の記憶がほかの区画に混ざることはありません。分けるのはデータベース(PostgreSQL の Row Level Security)です。</li>
+<li><strong>つなぐ PC やエージェントごとに鍵を作ります。</strong> 1 台を止めたり、鍵を替えたりしても、ほかに触れません。</li>
+<li><strong>フックが毎ターン、発言と返答を保存し、関係のある記憶を検索して、Claude に渡します。</strong></li>
+</ul>
+<p>AI の記憶のうち、N3MC は<strong>会話履歴</strong>の層(いつ、どの会話で、何を話したかの記憶)を受け持ちます。CLAUDE.md などのいつも読み込む決まりや、外部ツールとの連携は受け持ちません。</p>
+<ul>
+<li>1 台の PC だけで使う場合は、N3MC Pro(SQLite、サーバーなし)が向いています。</li>
+<li>複数の人で使う場合は、組織用の n3mc-pro-pg-team を使ってください。この製品は購入者本人 1 人のためのものです。</li>
+</ul>
+<blockquote>
+<p>A NeuralNexusNote™ product</p>
+<p>🇺🇸 <strong>Click here for the English Documentation</strong>
+🛡️ <strong>開発理念 &amp; AI-Native Policy</strong></p>
+</blockquote>
+<h2 id="買う前に確かめてください">買う前に確かめてください</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>だれのための製品か</td>
+<td>Claude Code を使う個人 1 人。<strong>サーバー(VPS など)で PostgreSQL と Docker を自分で運用できること</strong>が前提です</td>
+</tr>
+<tr>
+<td>納品するもの</td>
+<td>日本語と英語の<strong>指示書</strong>(Markdown とテキスト)と付属文書(README、LICENSE、NOTICE など)。<strong>コードは入っていません</strong></td>
+</tr>
+<tr>
+<td>購入者がすること</td>
+<td>指示書からのコードの生成(Claude Code に頼みます。約 30 分〜1 時間)、サーバーの構築、区画と接続元(PC・エージェント)の追加と停止、バックアップと復元の確認</td>
+</tr>
+<tr>
+<td>別にかかるもの</td>
+<td>AI の利用料(Claude Code の契約)、VPS などのサーバーの費用</td>
+</tr>
+<tr>
+<td>含まないもの</td>
+<td>個別の対応、更新の提供、稼働の保証。<strong>PC どうしの記憶を、サーバーを中継して同期するプログラムは含みません</strong>(この製品は、そのためのサーバーと区画を用意するところまでです)</td>
+</tr>
+<tr>
+<td>許諾の要点</td>
+<td>購入者本人 1 人が使えます(仕事での使用を含む)。自分が管理するサーバー(借りている VPS を含む)に置き、インターネットから自分の端末とエージェントでつないでかまいません。端末とエージェントの数に制限はありません。ほかの人に使わせること(鍵を渡すことを含む)、ほかの人へのサービスの提供、公開はできません(詳しくは LICENSE)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>⚠️ ご利用にあたって</strong></p>
+<ul>
+<li><strong>ノーサポート・ノークレーム</strong>: 本製品はサポートを提供していません。動作に関する問い合わせ・不具合報告・機能要望への対応は保証されません。すべて自己責任のもとでご利用ください。</li>
+<li><strong>自己責任</strong>: 本システムは AI が生成したコードで動作します。導入によるデータの変化や不具合については、法令で認められる範囲で、製作者は責任を負いかねます。</li>
+<li><strong>バックアップ</strong>: サーバーのバックアップと、その復元の確認は、ご自身で行ってください。</li>
+</ul>
+</blockquote>
+<h2 id="動作環境">動作環境</h2>
+<ul>
+<li><strong>サーバー</strong>: Docker Engine と Compose プラグイン(Linux。VPS を想定)、または Docker Desktop(Windows 11)。イメージの構築のときに 1 回だけインターネットが要ります(PyTorch の CPU 版と、埋め込みモデル約 1.1 GB)。埋め込みモデルはメモリの上でも約 1.1 GB を使います</li>
+<li><strong>PC・エージェントの環境</strong>: Windows 11 または Linux、Python 3.10 以上、Claude Code。サーバーの 443 番に届くこと</li>
+<li><strong>OS</strong>: Windows 11・Linux(macOS は対象外)</li>
+<li><strong>Claude Code の契約</strong>: Pro・Max・Ultra・Team・Enterprise のどれか、または Console(API の従量課金)。無料プランでは Claude Code を使えません</li>
+<li><strong>生成の手間</strong>: コードは、指示書をもとに Claude Code があなたの PC で作ります。作るのは、テストを含めて約 13,000 行の Python のコードです(開発環境で生成した例。生成のたびに少し変わります)。そのため、生成とテストに時間がかかり、使用量(トークン)を多く消費します。Claude Code の利用枠はチャットと共通の上限なので、始める前に残りを確かめてください。モデルは Sonnet を勧めます。Pro プラン(いちばん安い有料プラン)では、生成だけで上限に達することがあります。上限で止まったときは、上限が戻ってから同じセッションで「続けてください」と送ると、続きから作れます。測った例: Hyper-V の仮想マシン(Windows 11、CPU 4 コア、メモリ 8 GB)で Sonnet を使い、コードの生成からサーバーの配置と受け入れ試験まで、再起動の依頼の前で約 1 時間でした。サーバーのイメージの構築(PyTorch と検索用のモデル約 1.1 GB のダウンロード)を含みます。ネットの速さと PC の性能で変わります</li>
+<li>1 台の PC で試すこともできます(Docker Desktop でサーバーを動かし、同じ PC を接続元として設定します)</li>
+<li>組織用の n3mc-pro-pg-team・n3mcmcp-pro-pg-team と、1 台の PC に並べて入れることはできません(同じパッケージとコマンドを使うため)</li>
+</ul>
+<h2 id="n3memorycore-シリーズの選び方">N3MemoryCore シリーズの選び方</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>製品</th>
+<th>向いている使い方</th>
+<th>記憶の置き場所・提供の形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mc-free" target="_blank" rel="noopener"><code>n3mc-free</code></a>（N3MC Free）</td>
+<td>Claude Code に、消えない記憶を持たせる。初めての方はここから</td>
+<td>自分の PC（SQLite）。無償・公開（Apache License 2.0）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NeuralNexusNote/n3mcmcp-lite" target="_blank" rel="noopener"><code>n3mcmcp-lite</code></a>（N3MC MCP Lite）</td>
+<td>7 日で消える作業メモリを、Claude Code と、Claude のデスクトップアプリなど MCP 対応のアプリで使う</td>
+<td>自分で動かす Redis Stack。無償・公開（Apache License 2.0）</td>
+</tr>
+<tr>
+<td><code>n3mc-pro</code>（N3MC Pro）</td>
+<td>複数のプロジェクトで長く使う。今のプロジェクトの記憶を優先し、記録が増えても速く探し、前回の続きから始める</td>
+<td>自分の PC（SQLite）。有償・個人 1 人</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro</code>（N3MC MCP Pro）</td>
+<td>N3MC Pro の記憶を、Claude のデスクトップアプリからも使う</td>
+<td>自分の PC（SQLite）。有償・個人 1 人</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg</code>（PostgreSQL・個人用）</td>
+<td>複数の PC や自分の AI エージェントの記憶を、自分のサーバー 1 台に置き、用途ごとに分ける</td>
+<td>自分のサーバー（PostgreSQL）。有償・個人 1 人</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-team</code>（PostgreSQL・組織用）</td>
+<td>1 社の中のチームで使う。各メンバーの非公開の記憶と、チームで共有する記憶を分ける</td>
+<td>社内のサーバー（PostgreSQL）。有償・1 法人</td>
+</tr>
+<tr>
+<td><code>n3mcmcp-pro-pg-team</code>（PostgreSQL・組織用 + MCP）</td>
+<td>上の組織用を、Claude のデスクトップアプリからも使う</td>
+<td>社内のサーバー（PostgreSQL）。有償・1 法人</td>
+</tr>
+</tbody>
+</table></div>
+<p>有償の製品で販売しているのは、指示書と付属文書です。コードは、購入者の Claude Code が指示書から作ります。価格は販売ページで確かめてください。</p>
+<h2 id="仕組み">仕組み</h2>
+<pre><code>自分の PC・AI エージェント(Python の標準ライブラリだけ)        自分のサーバー 1 台(VPS など、Docker Compose)
+Claude Code ── フック・n3mc-pg ──HTTPS(接続元ごとの鍵)──▶ Caddy :443 ──▶ N3MC サーバー ──▶ PostgreSQL
+                                                                         (埋め込みモデル)   (区画と接続元の分離)
+</code></pre>
+<ul>
+<li><strong>サーバーは 1 台。</strong> PostgreSQL、N3MC のサーバー(検索と保存、埋め込みモデル)、HTTPS の Caddy を Docker Compose で動かします。外に開くのは 443 番だけです。HTTPS の証明書は、Caddy が作る自分の認証局のものを使います。</li>
+<li><strong>PC とエージェントの環境にはクライアントだけ。</strong> フックと CLI が、接続元ごとの鍵を付けて HTTPS でサーバーに送ります。PC に、データベースの接続情報も埋め込みモデルも置きません。</li>
+<li><strong>サーバーに届かないときは、PC の中にためて、あとで送ります。</strong> Claude Code は止まりません。</li>
+</ul>
+<p>フックは 3 つです(<code>UserPromptSubmit</code>、<code>Stop</code>、<code>SessionStart</code>)。発言のたびに記憶を検索して <code># Recalled Memory Context</code> として Claude に渡し、新しいセッションの始めには、同じプロジェクトで自分が保存した最新の往復を渡します。コードブロックは <code>[code omitted]</code> として保存します。</p>
+<h2 id="用途ごとの区画">用途ごとの区画</h2>
+<p>指示書では、区画を「チーム」、接続元を「メンバー」と呼びます(組織用の製品と同じ仕組みを使うためです)。たとえば次のように分けます。</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>区画</th>
+<th>つなぐもの</th>
+<th>区画の中で見えるもの(既定)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 秘書</td>
+<td>AI 秘書のエージェント</td>
+<td>AI 秘書自身の記録</td>
+</tr>
+<tr>
+<td>AI の組織</td>
+<td>エージェントごとに 1 つの接続元</td>
+<td>各エージェント自身の記録と、エージェントが共有した記録</td>
+</tr>
+<tr>
+<td>PC どうしの中継</td>
+<td>デスクトップ、ノート PC</td>
+<td>各 PC 自身の記録と、共有した記録</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>区画どうしは、どの設定でも混ざりません。</strong> ある区画の接続元は、ほかの区画の記録を読むことも書くこともできません。</li>
+<li><strong>区画の中で、接続元どうしの記録を見せるかどうか</strong>は、サーバーを作るときに選べます(サーバー全体で 1 つの設定です。<strong>既定は「見せない」</strong>)。見せない設定では、各接続元が読めるのは自分の記録と、共有した記録だけです。見せる設定では、区画の中の接続元はすべて、その区画のすべての記録を読めます。</li>
+<li>Claude Code のほかのプログラム(別に作る同期のプログラムなど)も、接続元の鍵を付けてサーバーの HTTP の入口に送れば、同じ決まりで読み書きできます。</li>
+</ul>
+<h2 id="何を分け何を保証しないか">何を分け、何を保証しないか</h2>
+<ul>
+<li><strong>分けるもの</strong>: 接続元ごとの鍵で、要求のたびに本人を確かめます。データベース(PostgreSQL の Row Level Security)が、各接続元が読める行を決めます。<strong>フックが保存した会話は、必ずその接続元の非公開の記録です。</strong> 共有は、頼んだときだけです(<code>--buffer-team</code>、<code>--share</code>)。区画の管理者(<code>admin</code>)にも、ほかの接続元の非公開の記録は見えません(既定の設定のとき)。ほかの区画の記録は読めません。</li>
+<li><strong>保証しないもの</strong>: データベースの管理者(運用者)の接続と、<code>pg_dump</code> のファイルやバックアップには、<strong>すべての区画の記録が入っています。</strong> サーバーのプロセスが乗っ取られた場合は、どの区画の記録にも届きます。</li>
+<li><strong>VPS に置くと、サーバーにはインターネットから届きます。</strong> 外に開くのは 443 番(と、ホストを管理する SSH)だけにします。鍵はランダムな 43 文字で、失敗が続くアドレスは締め出します。<strong>VPS の事業者は、ホストのディスクとメモリに届きえます。</strong> どの事業者に記憶を置くかは、ご自身で決めてください。</li>
+<li><strong>秘密情報の置き換えは、決まった形だけです。</strong> API キー、トークン、パスワードのよくある形を、保存の前に <code>[secret omitted]</code> に置き換えます。すべての秘密を見分けるわけではありません。漏れと誤検知は、実際の会話では測っていません。</li>
+<li><strong>想起した抜粋は、AI サービスに渡ります。</strong> 検索で見つかった記録は、Claude Code がモデルへの要求と一緒に送ります。データベースを自分のサーバーに置いても、想起した抜粋がそこだけに残るとは限りません。</li>
+<li><strong>PC にも会話が残ります。</strong> 各 PC の <code>~/.n3mc-pg/.memory/audit.log</code> と、送る前の <code>outbox/</code> に、保存した会話の原文(置き換え前)が残ります。</li>
+</ul>
+<p>保存場所、削除が及ぶ範囲、ご自身で決めること(区画と接続元、鍵とネットワーク、サーバーを置く場所、記録してよいデータ、保管の期間、バックアップの保護と消去、AI サービス)は、指示書の §3.15 にまとめてあります。</p>
+<h2 id="そのほかの機能">そのほかの機能</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>したいこと</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>記録を止めたい</td>
+<td><code>n3mc-pg --pause</code> / <code>--resume</code>。止めている間は、PC のログにもサーバーにも何も残りません</td>
+</tr>
+<tr>
+<td>記録しないプロジェクトを決めたい</td>
+<td>接続元の <code>config.json</code> の <code>excluded_projects</code></td>
+</tr>
+<tr>
+<td>Free や Pro の記憶を持ち込みたい</td>
+<td><code>n3mc-pg --migrate-from-free</code> / <code>--migrate-from-pro</code>。持ち込んだ記録は、その接続元の非公開の記録になります</td>
+</tr>
+<tr>
+<td>古い記録を消したい</td>
+<td>既定では自動で消えません。保持期限を決めて消せます</td>
+</tr>
+<tr>
+<td>大きな記憶でも速く探したい</td>
+<td>記録が 2 万件を超えると、pgvector の HNSW 索引で探します</td>
+</tr>
+<tr>
+<td>だれが何をしたかを確かめたい</td>
+<td>サーバーの監査の表(内容と検索の文は残しません)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="obsidian-などのノートを使う方法との違い">Obsidian などのノートを使う方法との違い</h2>
+<p>Obsidian の保管庫などの Markdown のノートを、Claude Code に読み書きさせて記憶にする方法もあります。方法がいくつもあるので、ここではよくある形と比べます。</p>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>ノート（Obsidian など）</th>
+<th>N3MemoryCore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>保存</strong></td>
+<td>AI か自分が書く。書き忘れが起きる</td>
+<td>フックが毎回、全文を自動で保存する</td>
+</tr>
+<tr>
+<td><strong>思い出し</strong></td>
+<td>AI が読みに行くと判断したときだけ</td>
+<td>発言のたびに自動で検索して差し込む</td>
+</tr>
+<tr>
+<td><strong>検索</strong></td>
+<td>語の一致が中心（意味の検索はプラグインで足せるものもある）</td>
+<td>意味の近さと語の一致を組み合わせる。日本語と英語をまたいでも見つかる</td>
+</tr>
+<tr>
+<td><strong>記録が増えたとき</strong></td>
+<td>全部は読めず、どれを読むかの判断が難しくなる</td>
+<td>2 万件を超えても速いまま検索する</td>
+</tr>
+<tr>
+<td><strong>残るもの</strong></td>
+<td>整理したまとめ。人が読んで直せる</td>
+<td>発言と返答の原文。見るのはコマンドから</td>
+</tr>
+<tr>
+<td><strong>コンテキスト</strong></td>
+<td>短いノートを必要なときだけ読めば少ない</td>
+<td>毎ターン差し込むので増える（上限 9,500 文字）</td>
+</tr>
+<tr>
+<td><strong>会話以外</strong></td>
+<td>資料や手順も残せる</td>
+<td>会話だけ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>推奨の使い分け：</strong> 整理した知識や人も読む資料はノートに、会話の経緯は N3MemoryCore に。両方を一緒に使えます。</p>
+<h2 id="確かめたこと確かめていないこと">確かめたこと、確かめていないこと</h2>
+<p>指示書には、購入者が自分で実行できる受け入れ試験(架空の接続元で、非公開・共有・権限・接続元の停止・バックアップからの復元・入れ替えた接続元の想起・記録の一時停止・秘密情報の置き換え・分離を使わない設定・ほかの区画の分離)の手順があります。構築したら、使い始める前に実行してください。</p>
+<p><strong>検索(RAG)について</strong>: 受け入れ試験では、初期設定のまま記録を検索し、結果とその出どころが Claude Code まで届くことを確かめます。検索の精度は、使う言語や記録の中身で変わります。使い始めたら、実際のデータで確かめ、必要なら設定を調整してください。</p>
+<p>次は確かめていません。</p>
+<ul>
+<li>VPS に置き、インターネット越しにつないだ構成での動作</li>
+<li>どの大きさの VPS で足りるか(メモリ、CPU、接続元の数と負荷)</li>
+<li>実際の会話での、秘密情報のパターンの漏れと誤検知</li>
+<li>この構成での検索の品質</li>
+<li>許諾の条文の、専門家による確認</li>
+</ul>
+<h2 id="このフォルダのファイル">このフォルダのファイル</h2>
+<div class="readme-scroll"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n3mc-pro-pg-v1.0.0_JP.md</code></td>
+<td>指示書(日本語) — このファイルを Claude Code に渡します</td>
+</tr>
+<tr>
+<td><code>n3mc-pro-pg-v1.0.0_EN.md</code></td>
+<td>指示書(英語)</td>
+</tr>
+<tr>
+<td><code>README_JP.md</code> / <code>README.md</code></td>
+<td>この文書(日本語 / 英語)</td>
+</tr>
+<tr>
+<td><code>N3MC-PG_OperationGuide_v1.0.0_JP.md</code> / <code>_EN.md</code></td>
+<td>運用ガイド(区画と接続元の追加、日常の運用、PC の入れ替え、バックアップ。日本語 / 英語)</td>
+</tr>
+<tr>
+<td><code>CHANGELOG.md</code></td>
+<td>版ごとの変更</td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>個人利用限定ライセンス</td>
+</tr>
+<tr>
+<td><code>NOTICE</code>、<code>MODIFICATIONS.md</code>、<code>LICENSE-APACHE-2.0.txt</code></td>
+<td>著作権の表示と、N3MC Free・Pro との違い</td>
+</tr>
+<tr>
+<td><code>PHILOSOPHY.md</code></td>
+<td>開発理念</td>
+</tr>
+</tbody>
+</table></div>
+<p>Markdown のファイルは <code>docs_markdown/</code> にあります。Markdown を読めない人のための <code>.txt</code> の写しは、このファイルと同じ場所にあります。<code>Read_最初にお読みください.txt</code> と <code>Read_ReadMeFirst.txt</code> は、<code>README_JP.md</code> と <code>README.md</code> と同じ文です。</p>
+<h2 id="始め方">始め方</h2>
+<ol>
+<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Claude Code を開いて「この指示書 <code>n3mc-pro-pg-v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Claude Code がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し(VPS に置くときは「VPS に置くとき」も読みます)、§3.11 で区画と接続元を作ります。</li>
+<li><strong>受け入れ試験</strong>: 指示書の §6 の検証レポートと「チームの受け入れテスト」を実行します。</li>
+<li><strong>PC・エージェントの環境</strong>: 作ったフォルダで、メンバーの部分だけを入れた ZIP(<code>n3mc-member.zip</code>)を作って写し、Claude Code に §3.14 のとおりの設定を頼みます。鍵は、Claude Code の会話に貼らず、自分のターミナルで <code>n3mc-pg --connect</code> に入力します。そのあと Claude Code を再起動します。</li>
+</ol>
+<p>詳しい手順は指示書の「セットアップ」にあります。指示書の末尾の「付録：推奨開発ワークフロー」も読んでください。構築したあとの操作(区画と接続元の追加、AI エージェントのつなぎ方、PC の入れ替え、バックアップ)は、運用ガイド <code>N3MC-PG_OperationGuide_v1.0.0_JP.md</code> にまとめてあります。</p>
+<h2 id="付録-codex-から-n3mc-に接続する">付録: Codex から N3MC に接続する</h2>
+<p>Claude Code で使っている N3MemoryCore に、Codex(OpenAI のコーディングエージェント)をつなぐこともできます。Codex のフックで、Codex の会話も同じ記憶に保存し、新しいチャットの始めに、同じプロジェクトの直近の履歴を渡します。</p>
+<ul>
+<li>この接続は指示書の範囲の外です。連携のスクリプトは Codex が N3MemoryCore のコードを読んで作るので、製品としては確かめていません。</li>
+<li>N3MemoryCore を Claude Code に入れ、動いていることを確かめてから行います。</li>
+<li>Codex デスクトップで次の文を送ります。<code>&lt;…&gt;</code> は自分の環境に置き換えます。</li>
+</ul>
+<pre><code>この PC の Codex を、普段 Claude Code で使っている N3MemoryCore に接続してください。全プロジェクト共通のフックの登録から、Codex デスクトップでの接続テストまで実行してください。
+
+N3MemoryCore の場所は `&lt;N3MemoryCore のフォルダ&gt;` です。同じフォルダの `&lt;指示書のファイル名&gt;` は実装を確認するための資料として読み、作業範囲はこの依頼に従ってください。保存先は、稼働中の N3MemoryCore が実際に送っているサーバーです。この PC の接続の設定(`~/.n3mc-pg`)を確認し、Codex のフックも Claude Code のフックと同じ接続で、同じサーバーに保存してください。鍵の値は表示せず、ほかの場所に写さないでください。
+
+1. N3MemoryCore の実装、Codex のユーザー共通フック設定、既存の接続先を調べてください。使える連携スクリプトがすでにあれば再利用し、設定を変更する前にバックアップしてください。別の N3MC 版への旧フックがある場合は、二重保存を防ぐため該当する登録だけを切り替えてください。
+2. `UserPromptSubmit` で質問を、`Stop` で最終回答を保存してください。両方を同じセッション・ターン・プロジェクトにひも付け、再実行で重複しないようにしてください。保存を拒否されたターンや検出した認証情報は保存対象から外してください。また、フック内でエラーやタイムアウトが発生しても Codex 本体の会話を止めないこと(適切なタイムアウトの設定と、失敗しても本体の処理を止めない終了コード)を確認してください。
+3. `SessionStart` で、同じプロジェクトの直近の履歴を新規チャットの最初の回答前に渡してください。N3MemoryCore が Claude Code で使っているプロジェクト判定、取得件数、文字数上限を再利用し、Claude Code と Codex の両方の履歴が対象に入るようにしてください。その際、サーバーに保存済みの Claude Code 側の記録のプロジェクト名(フォルダの名前)を 1 件確認し、Codex のフックが同じフォルダで決めるプロジェクト名が、N3MemoryCore の比較の決まり(英字の大文字と小文字は区別しない)で同じプロジェクトになることを照合してください。Git のルートの判定にずれがないことも確認してください。
+4. Codex に登録した各フックの「承認」と「有効化」を別々に確認してください。新規フックの承認が必要なら、Codex CLI の `/hooks` で確認する項目名を私に伝え、承認後にテストを再開してください。
+5. 本番保存テストは、Codex デスクトップで同じプロジェクトの新規チャットを開き、通常の入力欄から識別子付きの短い質問を送って行います。あなたからデスクトップの画面を直接操作できない場合は、無理に操作を試みず、私に送ってもらう識別子付きのテスト質問文と対象プロジェクトを示して待ってください。送信完了の連絡を受けたあと、保存先のサーバーの記録を `n3mc-pg --search` や `n3mc-pg --show-turn` で読み取り専用で照合し、質問と最終回答が同じ往復として保存されたこと、およびプロジェクト名が Claude Code 側の記録と同じプロジェクトになっていることを確認してください。CLI やチャット作成ツールでの実行結果だけで、デスクトップの確認を済ませないでください。
+6. 同じプロジェクトで Claude Code と Codex の回答付きの往復を差し込み対象に揃えてから、Codex デスクトップでもう一つ新規チャットを開いて差し込みテストを行ってください。確認用の往復が足りなければ、各アプリから短いテスト会話を実行し、通常のフックで保存してください(ここでも画面を直接操作できない場合は、私に実行してもらうテスト質問文を示して待ってください)。テスト質問には履歴本文を貼り付けないでください。確認は次の優先順で行ってください。
+   - 第一優先: 新規チャットの入力記録(セッションログなど)とサーバーの記録を照合し、Claude Code と Codex 両方の質問と回答が最初の回答前にモデルへ渡ったことを直接確認する。
+   - 代わりの方法(デスクトップアプリの仕様で、入力記録から差し込みの本文を取り出せない場合だけ): フック側の記録(差し込んだ件数・識別子・文字数)の確認と、テスト質問で直前のテスト識別子だけをモデルに答えさせる確認を、両方行う。どちらの方法で確認したかを必ず記録する。
+
+最後に、次の項目を報告してください。未確認の項目があれば、どこまで確認できたか明記してください。
+- 保存先のサーバー(鍵の値は書かない)
+- 登録した各フックの「承認」「有効化」と、失敗したときの動き(タイムアウトと終了コード)
+- プロジェクト名の照合の結果(Claude Code 側の実際の値と、Codex 側の値)
+- デスクトップでの自動保存テストの結果
+- デスクトップでの履歴差し込みテストの結果(第一優先と代わりの方法のどちらで確認したか)
+</code></pre>
+<hr />
+<p>個人利用限定ライセンス — Copyright (C) 2026 NeuralNexusNote™ / ArnolfJp019
+詳細は LICENSE をご覧ください。</p>
+    </div>
+
+    <div class="btn-row">
+      <a href="https://neuralnexusnote.booth.pm/items/9374304" target="_blank" rel="noopener" class="btn btn-primary">BOOTHで購入（日本語版）</a>
+      <a href="n3mc-pro-pg-guide.html" class="btn btn-ghost">導入ガイド</a>
+      <a href="../index.html#howto" class="btn btn-ghost">製品一覧に戻る</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>AIアシスタントに永続的な記憶を。<br>AIツールの開発・販売を行う組織です。</p>
+      </div>
+      <div class="footer-col">
+        <h4>製品・サービス</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>法的情報・サポート</h4>
+        <ul>
+          <li><a href="../tokutei.html">特定商取引法に基づく表記</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>情報発信</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">特定商取引法</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../terms.html">利用規約</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
