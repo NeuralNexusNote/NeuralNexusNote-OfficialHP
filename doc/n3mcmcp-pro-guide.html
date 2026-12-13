@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>N3MCMCP Pro｜はじめての方へ — NeuralNexusNote</title>
-  <meta name="description" content="N3MCMCP Proは、Claude Code以外のAIツールでも使える「永続版」のメモリサーバー。複数のAIエージェントで同じ長期記憶を共有できます。">
+  <meta name="description" content="N3MCMCP Proは、N3MC Proに、Claudeのデスクトップアプリから使う入口（MCP）を足した有償版。Claude Codeとデスクトップアプリで、同じ消えない記憶を使えます。">
   <meta name="theme-color" content="#0B0F14">
   <link rel="icon" type="image/jpeg" href="../favicon.jpg">
   <link rel="apple-touch-icon" href="../favicon.jpg">
@@ -54,7 +54,7 @@
       <li>Claude Code では、N3MC Pro と同じく<strong>フックが毎ターン、発言と返答を保存し、関係のある記憶を呼び出します</strong>。</li>
       <li>Claude のデスクトップアプリでは、Claude が <strong>MCP のツールで同じ記憶を検索し、メモを保存</strong>します。</li>
       <li>記憶は消えません（既定）。古い記憶は、日数を決めて消すこともできます。</li>
-      <li>記憶はあなたの PC のファイル（SQLite）に置きます。N3MC のアカウントやクラウドサービスはありません。</li>
+      <li>記憶はあなたの PC のファイル（SQLite）に置きます。N3MC のアカウントやクラウドサービスはありません。そのターンに呼び出した記憶は、あなたの発言と一緒に Claude（Anthropic）に送られます。</li>
     </ul>
 
     <h2>N3MC Pro・Lite とどう違う？</h2>
@@ -70,6 +70,13 @@
       Claude Code だけで使うなら、<a href="n3mc-pro-guide.html">N3MC Pro</a> で足ります。
       MCP Pro を入れると N3MC Pro と入れ替わり、N3MC Pro の記憶はそのまま使われます。
     </p>
+
+    <h2>MCP Pro が向かない場合</h2>
+    <ul>
+      <li>Claude Code だけで使う場合。<a href="n3mc-pro-guide.html">N3MC Pro</a> で足ります。</li>
+      <li>デスクトップアプリの会話の全文を残したい場合（下の注意を見てください）。</li>
+      <li>チームで1つの記憶を共有したい場合。サーバーに認証がないため、自分のPCからだけ使えます。</li>
+    </ul>
 
     <h2>Pro 版の機能（N3MC Pro と同じ）</h2>
     <ul>
@@ -92,12 +99,19 @@
     </p>
     <ol>
       <li>BOOTHで購入後、ダウンロードした zip を展開します。</li>
-      <li>中の指示書を Claude Code に渡し、「指示書通りに実装してください」と頼みます。</li>
-      <li>Claude Code がコードを生成し、フックとデスクトップアプリへの登録まで行います。</li>
-      <li>Claude Code とデスクトップアプリを再起動すると、記憶が働き始めます。</li>
+      <li>エクスプローラーで空のフォルダを1つ作り、指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> を入れます（指示書のほかに何も入れません）。</li>
+      <li>Claudeのデスクトップアプリで <strong>Code</strong> タブを開き、<strong>+ New</strong> で新しいセッションを始め、<strong>Local</strong> を選んでから <strong>Open folder…</strong> でそのフォルダを選びます（ターミナルでは、そのフォルダに移って <code>claude</code> を起動します）。</li>
+      <li>「この指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と送ります。Claude Code がコードを生成し、フックとデスクトップアプリへの登録まで行います。</li>
+      <li>終わったら、Claude Code とデスクトップアプリを再起動します。再起動のあと、同じセッションで「再起動しました」と送ると、記憶が働いているかをClaude Codeが確かめます。</li>
     </ol>
     <p>
-      所要時間は約30分〜1時間です。
+      所要時間は約30分〜1時間です。作るのはテストを含めて約13,000行のコードなので、Claude Codeの使用量（トークン）を多く使います。始める前に、利用枠の残りを確かめてください。
+    </p>
+    <p>
+      <strong>N3MC Pro を使っている方</strong>：Claude Code は、記憶の場所とバックアップの取り方を示し、<strong>あなたの「はい」を待ってから</strong> N3MC Pro のプログラムを外します。記憶はそのまま MCP Pro が使います。外してからセットアップが終わるまでに Claude Code で送った発言は保存されません。古い Pro は、入れ直さないでください。
+    </p>
+    <p>
+      <strong>N3MC Free を使っている方</strong>：MCP Pro を入れたあと、Claude Code に「<code>n3mc-pro --migrate-from-free</code> を実行してください」と頼むと、Free の記憶を写せます（Free のデータは変わりません）。
     </p>
 
     <h2>価格について</h2>
@@ -112,16 +126,17 @@
       日本語の指示書と付属文書です。<strong>コードは含みません。</strong>
       コードは、指示書を Claude Code に渡して、あなたの PC で生成します。
       生成には Claude Code の有料プランの契約が必要で、使用量（トークン）を多く使います。
-      1 つの購入で使えるのは、購入者本人 1 人です。
+      1 つの購入で使えるのは、購入者本人 1 人です（仕事での使用を含む）。指示書と生成したコードの再配布・公開はできません。
     </p>
 
     <h2>動作環境</h2>
     <ul>
-      <li>Claude Code（必須）</li>
-      <li>Claude のデスクトップアプリ（任意）</li>
+      <li>Claude Code（必須）。Claude Codeの契約（Pro・Max・Ultra・Team・Enterpriseのどれか、またはConsoleの従量課金）が必要です。無料プランではClaude Codeを使えません</li>
+      <li>Claude のデスクトップアプリ（任意。設定ファイルからローカルの MCP サーバーを起動できる版）</li>
       <li>Python 3.10以上</li>
       <li>Windows 11・Linux（macOS は対象外です）</li>
       <li>Redis 等の追加ソフトは不要</li>
+      <li>最初の1回だけ、検索用のモデル（約1.1 GB）をダウンロードします</li>
     </ul>
 
     <h2>ご利用にあたって</h2>
@@ -132,7 +147,7 @@
     </p>
 
     <p class="legal-note">
-      もっと技術的な詳細を知りたい方は、<a href="N3MCMCP-Pro-説明書.md">技術リファレンス（README）</a>もご用意しています。
+      技術的な詳細（設定、コマンド、仕組み）は、指示書と一緒にお届けする README にあります。
     </p>
 
     <div class="btn-row">
