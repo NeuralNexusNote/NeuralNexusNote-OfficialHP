@@ -135,6 +135,15 @@
       "sha256": "8999ad270333df9782bb8c0f9edf1548100a3144d8e3ba6171df2275256e8fdf",
       "size": 406059,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mcmcp-pro",
+      "version": "1.0.0",
+      "lang": "EN",
+      "file": "n3mcmcp-pro_v1.0.0_EN.zip",
+      "sha256": "22f35579961b6099d092deae3cf34aaa17f49d01c1e8d6bc4359f7809c65163f",
+      "size": 425537,
+      "published": "2026-12-13"
     }
   ]
 }
