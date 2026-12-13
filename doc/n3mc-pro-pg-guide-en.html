@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N3MC Pro on PostgreSQL | Getting started — NeuralNexusNote</title>
+  <meta name="description" content="N3MC Pro on PostgreSQL keeps the memory of your own PCs and AI agents on one server you manage, in separate areas for each use. The paid edition for one person who uses Claude Code.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/jpeg" href="../favicon.jpg">
+  <link rel="apple-touch-icon" href="../favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../index.html#howto">How to get it</a>
+      <a href="../index.html#about">About</a>
+      <a href="../contact-en.html">Contact</a>
+      <a href="../index.html#products" class="nav-cta">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container narrow">
+    <div class="page-header">
+      <h1>N3MC Pro on PostgreSQL | Getting started</h1>
+      <p>The memory of your own PCs and AI agents, on one server of your own, divided into an area for each use and never mixed. The paid edition for one person who uses Claude Code.</p>
+    </div>
+  </div>
+
+  <div class="legal-wrap">
+
+    <h2>What this product solves</h2>
+    <p>
+      N3MC Pro keeps the memory in a file (SQLite) on one PC. When you use the memory in several places, such as a desktop, a laptop and AI agents running on a server, <strong>each place ends up with a memory of its own</strong>.
+    </p>
+    <p>
+      <strong>N3MC Pro on PostgreSQL (n3mc-pro-pg)</strong> keeps the memory in PostgreSQL on one server you manage, such as a VPS.
+      Your own PCs and your own AI agents (an AI secretary, an AI organization and so on) connect to that server.
+      For one PC only, N3MC Pro (no server) is the better fit.
+    </p>
+
+    <h2>Three features</h2>
+
+    <h3>1. An area of memory for each use</h3>
+    <p>
+      With separate areas for, say, "the AI secretary", "the AI organization" and "the relay between PCs", <strong>the memory of one area never mixes into another</strong>.
+      The database (PostgreSQL's Row Level Security) keeps them apart, whatever the settings.
+      Whether connections inside one area can see each other's records is chosen when you build the server (the default is "no").
+    </p>
+
+    <h3>2. A key for each PC or agent that connects</h3>
+    <p>
+      Each connection's key is checked on every request. Stopping one PC, or giving it a new key, touches nothing else.
+      Only HTTPS port 443 is open to the outside. No database connection string and no search model are kept on a PC.
+    </p>
+
+    <h3>3. Saving and searching stay automatic</h3>
+    <p>
+      Hooks save every message and reply each turn, search for related memories, and hand them to Claude. At the start of a new session they hand over the latest exchanges you saved in the same project.
+      When the server cannot be reached, messages wait on the PC and are sent later. Claude Code is never blocked.
+    </p>
+
+    <h3>Other features</h3>
+    <ul>
+      <li><strong>Pause recording</strong> — while paused, nothing is kept, neither in the PC's log nor on the server.</li>
+      <li><strong>Projects that are never recorded</strong> — set in each connection's settings.</li>
+      <li><strong>Bring in Free or Pro memories</strong> — imported records become private records of that connection.</li>
+      <li><strong>Delete old records</strong> — nothing is deleted automatically by default; you can set a retention period.</li>
+      <li><strong>Fast search in a large memory</strong> — above 20,000 records, search uses a pgvector index.</li>
+      <li><strong>Audit table</strong> — shows who did what (the content and the search text are not kept).</li>
+    </ul>
+
+    <h2>N3MC Pro vs N3MC Pro on PostgreSQL</h2>
+    <table class="tokutei-table">
+      <tr><th></th><th>N3MC Pro</th><th>Pro on PostgreSQL</th></tr>
+      <tr><td>Where the memory lives</td><td>Your own PC (SQLite)</td><td>One server of your own (PostgreSQL)</td></tr>
+      <tr><td>Server</td><td>Not needed</td><td>Needed (Docker; a VPS, for example)</td></tr>
+      <tr><td>One memory for several PCs and AI agents</td><td>—</td><td>○</td></tr>
+      <tr><td>An area for each use</td><td>—</td><td>○</td></tr>
+      <tr><td>A key for each connection</td><td>—</td><td>○</td></tr>
+      <tr><td>Who may use it</td><td>The purchaser alone</td><td>The purchaser alone</td></tr>
+    </table>
+
+    <h2>Who it is for</h2>
+    <ul>
+      <li>You want <strong>several PCs</strong>, such as a desktop and a laptop, to use the same memory</li>
+      <li>You want <strong>your own AI agents</strong> running on a server to have a memory too</li>
+      <li>You want memories for different uses <strong>kept apart</strong></li>
+      <li>You can run PostgreSQL and Docker on a server (a VPS, for example) yourself</li>
+    </ul>
+
+    <h2>When it is not a fit</h2>
+    <ul>
+      <li>One PC only. <a href="n3mc-pro-guide-en.html">N3MC Pro</a> is the better fit.</li>
+      <li>Several people. This product is for the purchaser alone (you may not give a key to anyone else). Use n3mc-pro-pg-team, the product for organizations.</li>
+      <li>You want the memory of your PCs synchronized automatically through the server. No program for that is included (this product provides the server and the areas for it).</li>
+      <li>You cannot run a server yourself.</li>
+    </ul>
+
+    <h2>Where the memory lives, and what is not guaranteed</h2>
+    <p>
+      The memory is kept in PostgreSQL on a server you manage. There is no N3MC account and no N3MC cloud service.
+    </p>
+    <ul>
+      <li>The database administrator's connection and the backup files contain the records of every area.</li>
+      <li>On a VPS, the server is reachable from the internet, and the VPS provider can reach the host's disk and memory. Choosing the provider is up to you.</li>
+      <li>The memories recalled in a turn are sent to Claude (Anthropic) together with your message.</li>
+      <li>Each PC also keeps the original text of the saved conversations in its log.</li>
+    </ul>
+
+    <h2>How to set it up</h2>
+    <p>
+      As with the Free and Pro editions, <strong>you do not write any code</strong>. Building the server, though, is up to you.
+    </p>
+    <ol>
+      <li><strong>Build the server</strong> — put the specification <code>n3mc-pro-pg-v1.0.0_EN.md</code> in an empty folder, open Claude Code in that folder and send "Please implement N3MemoryCore according to the specification <code>n3mc-pro-pg-v1.0.0_EN.md</code>." When the code is ready, build the server and create the areas and connections by the steps in the specification.</li>
+      <li><strong>Acceptance test</strong> — run the acceptance test in the specification. Before you start using it, check privacy, sharing, rights, stopping a connection, restoring from a backup and more.</li>
+      <li><strong>Connect your PCs and agents</strong> — copy the ZIP that holds only the member part to each PC and ask Claude Code to set it up. Do not paste the key into the Claude Code conversation; type it in your own terminal. Then restart Claude Code.</li>
+    </ol>
+    <p>
+      In an example measured in our development environment, generating the code, deploying the server and running the acceptance test took about one hour (a Hyper-V virtual machine with Sonnet, building the server image included). Claude Code writes about 13,000 lines of code, tests included, so it consumes a lot of your Claude Code usage (tokens). Check how much is left before you start.
+    </p>
+    <p>
+      The operations after the build (adding areas and connections, connecting AI agents, replacing a PC, backup) are collected in the operation guide that comes with it.
+    </p>
+
+    <h2>Price</h2>
+    <p>
+      <strong>$26 for the first 100 copies</strong> (regular price $39).
+      When they are gone, the price changes to the regular price.
+      The English edition is sold on Polar.
+    </p>
+
+    <h2>What you receive</h2>
+    <p>
+      The English specification, the operation guide and their documents (README and others). <strong>No code is included.</strong>
+      Claude Code generates the code from the specification on your PC.
+      One purchase is for the purchaser alone (work use included). You may run it on a server you manage (a rented VPS included) and connect from your own devices and agents, with no limit on their number.
+      Letting anyone else use it (including giving them a key), providing it as a service to others, and publishing the specification or the generated code are not allowed.
+    </p>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Server: Docker Engine with the Compose plugin (Linux; a VPS is assumed) or Docker Desktop (Windows 11). The search model uses about 1.1 GB of memory. The server costs extra</li>
+      <li>PCs and agents: Windows 11 or Linux, Python 3.10 or later</li>
+      <li>Claude Code (required), with a paid plan: Pro, Max, Ultra, Team or Enterprise, or a Console (pay-as-you-go API) account. The free plan does not include Claude Code</li>
+      <li>macOS is not supported</li>
+      <li>You can also try it on one PC (the server in Docker Desktop, the same PC as a connection)</li>
+    </ul>
+
+    <h2>Not yet checked</h2>
+    <ul>
+      <li>Operation with the server on a VPS, connected over the internet</li>
+      <li>What size of VPS is enough (memory, CPU, number of connections and load)</li>
+      <li>Search quality in this setup</li>
+    </ul>
+
+    <h2>Before you use it</h2>
+    <p>
+      The N3MC series is a personal development project. Support is provided in a Discord community for buyers, mainly by users helping one another (the invite link is sent to buyers). Individual support is not guaranteed.
+      It runs on code generated by AI. Backing up the server and testing the restore are your own tasks.
+    </p>
+
+    <p class="legal-note">
+      The technical details (settings, commands, how it works) are in the README and the operation guide delivered with the specification.
+    </p>
+
+    <div class="btn-row">
+      <a href="https://buy.polar.sh/polar_cl_VwJcUHbN3W78iqV8WgPU9wcQnPVAB2t9CpJRK3qPUlC" target="_blank" rel="noopener" class="btn btn-primary">Buy on Polar (English)</a>
+      <a href="n3mc-pro-pg-readme-en.html" class="btn btn-ghost">Read the README</a>
+      <a href="../index.html#howto" class="btn btn-ghost">Back to products</a>
+      <a href="n3mc-pro-guide-en.html" class="btn btn-ghost">See N3MC Pro</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo"><img src="../images/logo-mark.png" alt="" width="28" height="28">NeuralNexusNote</a>
+        <p>Persistent memory for AI assistants.<br>We develop and sell AI tools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="../index.html#products">N3MC Free</a></li>
+          <li><a href="../index.html#howto">N3MC Pro</a></li>
+          <li><a href="../index.html#products">N3MCMCP Lite</a></li>
+          <li><a href="../index.html#howto">N3MCMCP Pro</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal and support</h4>
+        <ul>
+          <li><a href="../tokutei.html">Specified Commercial Transactions Act (JA)</a></li>
+          <li><a href="../privacy-en.html">Privacy policy</a></li>
+          <li><a href="../terms-en.html">Terms of use</a></li>
+          <li><a href="../contact-en.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/NeuralNexusNote" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://zenn.dev/arnolfjp" target="_blank" rel="noopener">Zenn</a></li>
+          <li><a href="https://github.com/NeuralNexusNote" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NeuralNexusNote. All rights reserved.</p>
+      <div class="footer-links-row">
+        <a href="../tokutei.html">Commercial disclosure (JA)</a>
+        <a href="../privacy-en.html">Privacy</a>
+        <a href="../terms-en.html">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
