@@ -72,6 +72,24 @@
       "sha256": "68f84f4f489273c4d5c7820ee1f378bd70260c9fb2f652b5ae0c68d7697b0697",
       "size": 394431,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mcmcp-pro-codex",
+      "version": "1.0.0",
+      "lang": "JP",
+      "file": "n3mcmcp-pro-codex_v1.0.0_JP.zip",
+      "sha256": "ef07773b5855d7a4c296e8a4ed594919076d503844c48c1674f766354531498f",
+      "size": 392205,
+      "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-pro-codex",
+      "version": "1.9.0-r3",
+      "lang": "JP",
+      "file": "n3mc-pro-codex_v1.9.0-r3_JP.zip",
+      "sha256": "2bac4b833d79cf01b297e0875a8a1c2ebb6292402cec166b4bb5504a0cb3f012",
+      "size": 394421,
+      "published": "2026-12-13"
     }
   ]
 }
