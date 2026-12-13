@@ -153,6 +153,15 @@
       "sha256": "fd0ff46e6526883e1569f647a31ea46a553e4fc2593c584fe8d33b3136f50211",
       "size": 358517,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mcmcp-pro-codex",
+      "version": "1.0.0",
+      "lang": "EN",
+      "file": "n3mcmcp-pro-codex_v1.0.0_EN.zip",
+      "sha256": "9f6e1367d13e478e0978aa21a7d2f3f8f7526f1ac2c374ed8c08c891157799c3",
+      "size": 354991,
+      "published": "2026-12-13"
     }
   ]
 }
