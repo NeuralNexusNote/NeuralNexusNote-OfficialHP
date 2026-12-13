@@ -261,6 +261,15 @@
       "sha256": "92c3323f8bc438f9001fd01c7e271b96b0cb9cb25af463bc897178e09a8e99b9",
       "size": 433617,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mcmcp-pro-pg-team",
+      "version": "1.0.0",
+      "lang": "EN",
+      "file": "n3mcmcp-pro-pg-team_v1.0.0_EN.zip",
+      "sha256": "6e9a53279b72f87ed7c1834fb4678f65daca606515aa18228ae558dd1829bc6d",
+      "size": 469897,
+      "published": "2026-12-13"
     }
   ]
 }
