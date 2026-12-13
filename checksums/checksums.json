@@ -144,6 +144,15 @@
       "sha256": "22f35579961b6099d092deae3cf34aaa17f49d01c1e8d6bc4359f7809c65163f",
       "size": 425537,
       "published": "2026-12-13"
+    },
+    {
+      "product": "n3mc-pro-codex",
+      "version": "1.9.0",
+      "lang": "EN",
+      "file": "n3mc-pro-codex_v1.9.0_EN.zip",
+      "sha256": "fd0ff46e6526883e1569f647a31ea46a553e4fc2593c584fe8d33b3136f50211",
+      "size": 358517,
+      "published": "2026-12-13"
     }
   ]
 }
