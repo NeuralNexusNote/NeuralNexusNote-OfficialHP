@@ -6,7 +6,7 @@
 <title>N3MemoryCore｜開発エージェントの長期記憶</title>
 <meta name="description" content="Claude Code・Codex 向けのローカル記憶ツール N3MemoryCore。開発環境に合う製品と導入ガイドを紹介します。">
 <meta property="og:title" content="N3MemoryCore — Memory for coding agents">
-<meta property="og:image" content="https://neuralnexusnote.com/images/n3mc-hero.webp">
+<meta property="og:image" content="https://neuralnexusnote.com/images/n3mc-hero-memory-flow.webp">
 <link rel="icon" href="favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +25,12 @@ header{border-bottom:1px solid var(--rule)}.bar,.brand,nav,.languages,.acts,.edi
 nav{gap:24px;margin-left:auto}nav a{text-decoration:none;font-size:.9rem}nav a:hover{color:var(--green)}
 .languages{border:1px solid var(--rule);padding:3px;border-radius:22px}.languages button{border:0;background:transparent;border-radius:18px;padding:5px 10px;font-size:.8rem;font-weight:600}.languages button[aria-pressed=true]{background:var(--ink);color:white}
 .hero{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;padding-block:clamp(48px,6vw,88px)}
-.kicker,small,.plate-head,.plate-foot{font-size:.78rem;font-weight:650;letter-spacing:.1em}.kicker{display:flex;align-items:center;gap:10px;color:var(--green);margin:0 0 19px}.kicker:before{content:"";background:var(--mint);height:3px;width:26px}
+.kicker,small{font-size:.78rem;font-weight:650;letter-spacing:.1em}.kicker{display:flex;align-items:center;gap:10px;color:var(--green);margin:0 0 19px}.kicker:before{content:"";background:var(--mint);height:3px;width:26px}
 h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2.4rem,4.75vw,4.65rem);line-height:1.23;letter-spacing:-.065em;font-weight:650}html[lang=en] h1{font-size:clamp(3rem,5.45vw,5rem);line-height:1.02}h1 em{font-style:normal;color:var(--green)}
 .lead{max-width:50ch;margin-top:24px;color:#4e5b57}.acts{gap:12px;flex-wrap:wrap;margin-top:30px}.action{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:7px;font-weight:650;text-decoration:none;font-size:.93rem;border:1px solid var(--ink);background:var(--ink);color:white}
 .action,.languages button{transition:transform .3s ease,box-shadow .3s ease}.secondary{background:transparent;border-color:#acbcb7;color:var(--ink)}
 @media(hover:hover){.action:hover,.languages button:hover{transform:translateY(-3px);box-shadow:0 5px 14px #19383018}}
-.plate{overflow:hidden;position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1.29;border-radius:16px;background-color:#112c29;background-image:radial-gradient(ellipse at 53% 49%,#25746578,transparent 63%),linear-gradient(#a3eacf0b 1px,transparent 1px),linear-gradient(90deg,#a3eacf0b 1px,transparent 1px);background-size:auto,22px 22px,22px 22px;color:#d5f5e9}
-.plate-head,.plate-foot{position:absolute;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;font-size:.76rem}.plate-head{top:6%}.plate-foot{bottom:6%;border-top:1px solid #a4cebc44;padding-top:8px}.plate-foot span+span{letter-spacing:0;font-weight:450}
-.stack{width:53%;aspect-ratio:1;position:relative;transform:translateY(-10%)}.layer{position:absolute;inset:0;transform:scaleY(.54) rotate(45deg);border:2px solid #84edd0;border-radius:10%;background:repeating-linear-gradient(0deg,transparent 0 14px,#64e9bd24 14px 15px),repeating-linear-gradient(90deg,#1a5d52 0 14px,#3d947d 14px 15px);box-shadow:5px 5px 0 #215349,8px 8px 0 #539782,15px 15px 22px #04251f80}.layer:nth-child(1){top:30%;bottom:-30%;opacity:.65}.layer:nth-child(2){top:15%;bottom:-15%;opacity:.87}.layer:last-child{background:repeating-linear-gradient(90deg,transparent 0 9px,#bcffe329 9px 10px),linear-gradient(140deg,#aaf6d9,#55c7a9 56%,#17806d);border:3px solid #beffe4;display:grid;place-items:center}.chip{width:60%;height:60%;border:1px solid #164a4059;border-radius:9%;background:#8de3c5;display:grid;place-items:center;color:#123e35;font-size:clamp(1.5rem,3.5vw,3.9rem);font-weight:700;letter-spacing:-.09em}
+.hero-art{display:block;width:100%;height:auto;min-width:0;border-radius:16px}
 section.block{padding-block:62px;border-top:1px solid var(--rule)}h2{font-size:clamp(1.85rem,3.4vw,3rem);line-height:1.3;letter-spacing:-.055em}.editions,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:29px}.edition{display:flex;flex-direction:column;padding:24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--green);border-radius:4px 4px 12px 12px}.edition-top{justify-content:space-between;color:var(--green)}.edition-top b{font-size:.8rem;background:#daf6ed;padding:2px 10px;border-radius:14px}.edition h3{font-size:1.45rem;letter-spacing:-.055em;margin:22px 0 8px}.edition p,.steps p,.pro p{color:#4f5e59}.edition-links{display:grid;justify-items:start;gap:9px;padding-top:22px;margin-top:auto;font-size:.88rem}.edition-links .action{margin-bottom:4px}.pro{margin-top:20px;padding:22px;background:#e7f1ed;border-radius:8px}.pro summary{cursor:pointer;font-weight:650}.pro p{margin-top:12px}
 .pro h3{font-size:1.15rem;margin:0}
 .pro-editions{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
@@ -43,7 +41,7 @@ section.block{padding-block:62px;border-top:1px solid var(--rule)}h2{font-size:c
 footer{background:#142925;color:#e3f1eb;padding:44px 0}.footer-links{gap:12px 25px;flex-wrap:wrap;font-size:.88rem;margin-top:20px}
 .enter{animation:enter .55s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:800px){.editions.pro-editions{grid-template-columns:1fr}
-.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:30px}.plate{aspect-ratio:1.65}.stack{width:42%}.editions{grid-template-columns:1fr}.edition h3{margin-top:14px}.demo{grid-template-columns:1fr;gap:20px}.steps{grid-template-columns:1fr}.bar{flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:12px}nav{order:3;flex-basis:100%;margin:0;gap:18px}.acts{margin-top:22px}.block .kicker{margin-bottom:12px}section.block{padding-block:38px}}
+.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:30px}.editions{grid-template-columns:1fr}.edition h3{margin-top:14px}.demo{grid-template-columns:1fr;gap:20px}.steps{grid-template-columns:1fr}.bar{flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:12px}nav{order:3;flex-basis:100%;margin:0;gap:18px}.acts{margin-top:22px}.block .kicker{margin-bottom:12px}section.block{padding-block:38px}}
 </style>
 </head>
 <body>
@@ -55,7 +53,7 @@ footer{background:#142925;color:#e3f1eb;padding:44px 0}.footer-links{gap:12px 25
 <h1><span lang="ja">開発の続きを、<br><em>記憶とともに。</em></span><span lang="en">Pick up where<br><em>your code left off.</em></span></h1>
 <p class="lead"><span lang="ja">Claude Code・Codex の開発者向けローカル記憶ツール。設計を決めた理由も、デバッグで試したことも、過去の会話から探せます。</span><span lang="en">Local memory for developers using Claude Code and Codex. Search earlier conversations for the reasoning behind a design or the fixes you already tried.</span></p>
 <div class="acts"><a href="#products" class="action"><span lang="ja">製品を選ぶ</span><span lang="en">Explore editions</span></a><a href="#demo" class="action secondary"><span lang="ja">動作画面を見る</span><span lang="en">See the demo</span></a></div></div>
-<figure class="plate" aria-label="N3MemoryCore"><div class="plate-head"><span>NeuralNexusNote</span><span>N3MC</span></div><div class="stack" aria-hidden="true"><i class="layer"></i><i class="layer"></i><div class="layer"><div class="chip">N3</div></div></div><figcaption class="plate-foot"><strong>MEMORY CORE</strong><span lang="ja">記憶層のイメージ</span><span lang="en">Concept illustration</span></figcaption></figure></section>
+<img class="hero-art" src="images/n3mc-hero-memory-flow.webp" width="1430" height="1100" fetchpriority="high" alt=""></section>
 <section class="block" id="products"><p class="kicker">Editions</p><h2 id="compare"><span lang="ja">開発環境から選ぶ</span><span lang="en">Choose your environment</span></h2><div class="editions"><article class="edition"><div class="edition-top"><small>Claude Code</small><b><span lang="ja">無料</span><span lang="en">Free</span></b></div>
 <h3>N3MC Free</h3><p><span lang="ja">設計や実装について交わした会話をローカルに保存し、次の作業で検索できます。</span><span lang="en">Keep design and implementation conversations on your machine and search them in a later session.</span></p>
 <div class="edition-links"><a href="https://github.com/NeuralNexusNote/n3mc-free" class="action secondary"><span lang="ja">GitHubで見る</span><span lang="en">View on GitHub</span></a>
