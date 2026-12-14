@@ -44,7 +44,7 @@ section.block{padding-block:62px;border-top:1px solid var(--rule)}h2{font-size:c
 .nw{white-space:nowrap}
 .pro ol{margin:12px 0 0;padding-left:1.4em;color:#4f5e59}.pro details{margin-top:14px}.pro details ul{margin:10px 0 0;padding-left:1.3em;color:#4f5e59;font-size:.92rem}
 .demo ol{margin:16px 0 0;padding-left:1.3em;color:#4f5e59;font-size:.92rem}.demo .acts{margin-top:20px}.demo small{letter-spacing:0;font-weight:400;color:#4f5e59}
-.steps article{border-left:2px solid var(--mint);padding-left:17px}.steps h3{margin-bottom:6px}.demo{display:grid;grid-template-columns:.8fr 1fr;gap:5%;align-items:center}.demo p{margin-top:18px}.demo img{display:block;width:100%;border-radius:10px}.demo a{display:block}
+.steps article{border-left:2px solid var(--mint);padding-left:17px}.steps h3{margin-bottom:6px}.demo{display:grid;grid-template-columns:.8fr 1fr;gap:5%;align-items:center}.demo p{margin-top:18px}.demo img{display:block;width:100%;border-radius:10px}.demo video{display:block;width:100%;height:auto;border-radius:10px;background:#0b0f14}.demo video[height="1920"]{max-width:420px;margin-inline:auto}.demo a{display:block}
 footer{background:#142925;color:#e3f1eb;padding:44px 0}.footer-links{gap:12px 25px;flex-wrap:wrap;font-size:.88rem;margin-top:20px}
 .enter{animation:enter .55s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:800px){.editions.pro-editions{grid-template-columns:1fr}
@@ -115,6 +115,8 @@ footer{background:#142925;color:#e3f1eb;padding:44px 0}.footer-links{gap:12px 25
 <div class="steps"><article><h3><span lang="ja">環境を接続</span><span lang="en">Connect your agent</span></h3><p><span lang="ja">利用するエージェント用の版を導入し、ガイドに沿ってフックを有効にします。</span><span lang="en">Install the edition for your coding agent and follow its guide to enable the hooks.</span></p></article>
 <article><h3><span lang="ja">開発の経緯を残す</span><span lang="en">Keep the reasoning</span></h3><p><span lang="ja">会話を自分の PC に保存。コードだけでは読み取れない設計判断も、会話の言葉で残せます。</span><span lang="en">Store conversations on your own computer, including the design decisions that are hard to reconstruct from code alone.</span></p></article>
 <article><h3><span lang="ja">判断に立ち返る</span><span lang="en">Revisit a decision</span></h3><p><span lang="ja">次のセッションで関連する記録を検索し、そのときの前提を確認して作業を再開します。呼び出した記録は、回答のために、利用中の AI サービスに送られます。</span><span lang="en">Search for relevant records in a later session and check the original assumptions before continuing. Retrieved excerpts are sent to the AI service you use as part of the conversation.</span></p></article></div></section>
+<section id="video" class="demo block"><div><p class="kicker">Video · 15 s</p><h2><span lang="ja">15 秒で見る N3MC</span><span lang="en">N3MC in 15 seconds</span></h2><p><span lang="ja">話しかけるたびに、関係する過去の会話を探して Claude に渡す流れです。動画の「裏側」の枠は、フックが Claude に渡す内容で、実際の画面には表示されません。</span><span lang="en">Each time you send a message, related past exchanges are found and handed to Claude. The “Behind the scenes” box in the video shows what the hook hands to Claude; it does not appear on your screen.</span></p><p><small><span lang="ja">画面はイメージです。会話の中身は説明のための例です。</span><span lang="en">Illustrative screen. The conversation is an example.</span></small></p><div class="acts"><a href="https://youtube.com/shorts/acIpJFdZS64" class="action secondary" lang="ja">YouTube で見る(縦型)</a><a href="https://youtube.com/shorts/TfO1c8TOVzw" class="action secondary" lang="en">Watch on YouTube (vertical)</a></div></div>
+<video id="promo-video" src="images/n3mc-promo-15s-jp-16x9.mp4" poster="images/n3mc-promo-15s-jp-16x9-poster.webp" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="N3MC の紹介動画 / N3MC promo video"></video></section>
 <section id="demo" class="demo block"><div><p class="kicker">Claude Code · Demo</p><h2><span lang="ja">記憶を呼び出した画面</span><span lang="en">A look at recall</span></h2><p><span lang="ja">Claude Code が以前の回答を参照したときの画面です。画像を選ぶと、原寸で確認できます。</span><span lang="en">This Claude Code session refers back to an earlier answer. Open the screenshot to read it at full size.</span></p><ol><li><span lang="ja">以前の会話で、架空の世界の設定について質問し、回答を得ていた</span><span lang="en">In an earlier conversation, the setting of a fictional world (Vastfall) was worked out</span></li><li><span lang="ja">新しい会話で、同じ問いをもう一度たずねる</span><span lang="en">In a new conversation, the user asks “What holds Vastfall together”</span></li><li><span lang="ja">「前回の回答がメモリに保存されています」と、以前の回答をもとに答える</span><span lang="en">The answer draws on the saved setting (“Drawing from the established lore”)</span></li></ol><p><small><span lang="ja">架空の世界設定についての会話の例です。Codex 版の画面ではありません。</span><span lang="en">An example using a conversation about a fictional setting. It is not a Codex screen.</span></small></p><div class="acts"><a href="#products" class="action"><span lang="ja">無料版を選ぶ</span><span lang="en">Choose a free edition</span></a><a href="#compare" class="action secondary"><span lang="ja">Pro との違いを見る</span><span lang="en">Compare with Pro</span></a></div></div>
 <span lang="ja"><a href="images/hero-recall-jp.webp"><img loading="lazy" src="images/hero-recall-jp.webp" alt="Claude Code が以前の回答を表で示した日本語のデモ画面"></a></span><span lang="en"><a href="images/Demo_EN_Ver2_whatHoldsTogether.png"><img loading="lazy" src="images/Demo_EN_Ver2_whatHoldsTogether.png" alt="Claude Code answering a question about the Vastfall setting"></a></span></section></main>
 <footer id="about"><div class="wrap"><strong class="brand">NeuralNexusNote</strong><p><span lang="ja">NeuralNexusNote は、開発中の会話から設計の経緯を探せるツールを個人で開発しています。無料版のコードは GitHub で、導入の条件は各製品のガイドで確認できます。</span><span lang="en">NeuralNexusNote is an independent developer project. It helps you find the reasoning behind past decisions in your coding conversations. Explore the free source code on GitHub or check the setup guides.</span></p><div class="footer-links"><a href="contact.html" class="" lang="ja">お問い合わせ</a><a href="contact-en.html" class="" lang="en">Contact</a><a href="tokutei.html" class=""><span lang="ja">特定商取引法に基づく表記</span><span lang="en">Commercial disclosure (Japanese only)</span></a><a href="privacy.html" class="" lang="ja">プライバシーポリシー</a><a href="privacy-en.html" class="" lang="en">Privacy</a><a href="terms.html" class="" lang="ja">利用規約</a><a href="terms-en.html" class="" lang="en">Terms</a><a href="https://github.com/NeuralNexusNote/">GitHub</a><a href="https://x.com/NeuralNexusNote">X</a><a href="https://zenn.dev/arnolfjp">Zenn</a></div></div></footer>
@@ -123,7 +125,23 @@ function setLanguage(language) {
   document.documentElement.lang = language;
   document.title = language === "ja" ? "N3MemoryCore｜開発エージェントの長期記憶" : "N3MemoryCore | Memory for coding agents";
   for (const button of languageButtons) button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  choosePromoVideo();
 }
+// The promo video follows the language; narrow screens get the vertical cut so the text stays readable.
+const narrowScreen = matchMedia("(max-width:800px)");
+function choosePromoVideo() {
+  const video = document.getElementById("promo-video");
+  if (!video) return;
+  const tall = narrowScreen.matches;
+  const base = "images/n3mc-promo-15s-" + (document.documentElement.lang === "ja" ? "jp" : "en") + (tall ? "-9x16" : "-16x9");
+  if (video.getAttribute("src") === base + ".mp4") return;
+  video.width = tall ? 1080 : 1920;
+  video.height = tall ? 1920 : 1080;
+  video.poster = base + "-poster.webp";
+  video.src = base + ".mp4";
+  if (video.dataset.inView === "1") video.play().catch(() => {});
+}
+narrowScreen.addEventListener("change", choosePromoVideo);
 let preferred;
 try { preferred = localStorage.getItem("n3-site-language"); } catch {}
 const browserLanguage = (navigator.languages || [navigator.language]).find(value => /^(ja|en)(-|$)/i.test(value));
@@ -142,6 +160,14 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     }
   });
   document.querySelectorAll(".edition, .steps article, .demo").forEach(el => observer.observe(el));
+  // Play the silent promo video only while it is on screen.
+  const promo = document.getElementById("promo-video");
+  if (promo) new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      promo.dataset.inView = entry.isIntersecting ? "1" : "0";
+      if (entry.isIntersecting) promo.play().catch(() => {}); else promo.pause();
+    }
+  }, { threshold: 0.5 }).observe(promo);
 }</script>
 </body>
 </html>
