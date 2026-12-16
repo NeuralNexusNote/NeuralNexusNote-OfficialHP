@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.0.0-r3_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.0.0</h2>
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v110" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.1.0</h2>
 <p><strong>Codex に、消えない記憶を。同じ記憶を、Codex のローカル MCP でも。</strong></p>
 <p>n3mcmcp-pro-codex は、<strong>Codex と Codex のローカル MCP の両方を使う個人</strong>のための、会話の記憶です。N3MC Pro に、Codex のローカル MCP のための MCP の入口を足したものです。「Codex のローカル MCP」は、Codex デスクトップの ChatGPT の画面のことです。この画面ではフックが動かないので、MCP の入口でつなぎます。記憶は、あなたの PC のファイル（SQLite）に置きます。</p>
 <ul>
@@ -137,7 +137,7 @@
 <li><strong>記憶は消えません（既定）。古い記憶は、日数を決めて消せます。</strong> <code>~/.n3mcmcp-pro-codex/config.json</code> の <code>retention_days</code>（既定 <code>0</code> = 消さない）に日数（例：<code>365</code>）を書き、<code>n3mcmcp-pro-codex --gc --yes</code> を実行すると、その日数より古い記録が消えます。<code>--yes</code> を付けずに <code>n3mcmcp-pro-codex --gc</code> を実行すると、消える件数を数えるだけで、何も消しません。自動では消えません。</li>
 <li><strong>記録が増えても、検索は速いままです。</strong> 記録が 2 万件を超えると、メモリ上の索引で候補を絞ってから正確に比べます。速さのために古い記録を消す必要はありません。その代わり、DB は 1 件あたり約 3 KB 大きくなります。</li>
 </ul>
-<p><strong>MCP Pro v1.0.0 = N3MC Pro v1.9.0-Pro + MCP の入口</strong>です。
+<p><strong>MCP Pro v1.1.0 = N3MC Pro v1.10.0-Pro + MCP の入口</strong>です。
 Codex は、N3MC Pro と同じく<strong>フック</strong>でつなぎます。Codex のローカル MCP は <strong>MCP</strong>（コマンド <code>n3mcmcp-pro-codex-mcp</code>）でつなぎます。どちらも、PC の中の同じ記憶サーバーと同じ記憶に届きます。</p>
 <p>MCP Pro は、N3MC Pro と<strong>別の</strong>コマンド（<code>n3mcmcp-pro-codex</code>）、データフォルダ（<code>~/.n3mcmcp-pro-codex</code>）、ポート（18529）を使います。そのため、N3MC Pro と並べて使えます。N3MC Pro の記憶を共有するときは、<a href="#同じ-pc-のほかの-n3mc-と記憶を共有する任意">同じ PC のほかの N3MC と記憶を共有する</a>をご覧ください。</p>
 </blockquote>
@@ -386,7 +386,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 </table></div>
 <p><strong>推奨の使い分け：</strong> 整理した知識や人も読む資料はノートに、会話の経緯は N3MemoryCore に。両方を一緒に使えます。</p>
 <h2 id="mcp-pron3mc-profree">MCP Pro・N3MC Pro・Free</h2>
-<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Codex のローカル MCP のための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.9.0-Pro のものです。Codex だけで使うなら、N3MC Pro でも同じ働きをします。</p>
+<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Codex のローカル MCP のための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.10.0-Pro のものです。Codex だけで使うなら、N3MC Pro でも同じ働きをします。</p>
 <p>Pro（つまり MCP Pro も）にあって、Free にない点が 3 つあります。</p>
 <ol>
 <li><strong>今のプロジェクトの記憶を優先して思い出します。</strong> Free 版は、記憶全体から近いものを探します。プロジェクトが複数あると、作業中のプロジェクトの会話が、ほかのプロジェクトの記憶に押し出されることがあります。Pro は、今のプロジェクトの近い記憶も別に取り、その記憶には低い類似度の下限を使います。複数のプロジェクトを含む約 2 万件の実際の記憶で、138 問を測りました。質問に答える記録が 20 件の結果に入った率は、この仕組みがないと 74 %、あると 92 % でした。（ラベルはモデルが付けたもので、答えはすべて質問と同じプロジェクトにありました。）</li>
@@ -570,11 +570,11 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code></td>
 <td><strong>指示書（日本語）</strong> — これを Codex に渡します</td>
 </tr>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code></td>
 <td>指示書（英語）</td>
 </tr>
 <tr>
@@ -606,7 +606,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 <td>この案内のテキスト版（日本語 / 英語）</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_MCP_Pro_v1.0.0_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
+<td><code>N3MemoryCore_MCP_Pro_v1.1.0_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
 <td>Markdown を読めない人のための、<code>.txt</code> の写し</td>
 </tr>
 <tr>
@@ -625,9 +625,9 @@ _If several versions of the same content appear, the one with the newest `saved`
 <p><strong>新しく入れる（N3MemoryCore をまだ使っていない）</strong></p>
 <ol>
 <li><strong>フォルダを作る</strong>:エクスプローラーで、空のフォルダを 1 つ作ります(例:<code>C:\Users\&lt;あなたの名前&gt;\n3mc-mcp-pro</code>)。コードはこのフォルダに作られ、セットアップのあとも使い続けます。あとで消したり動かしたりしないでください。</li>
-<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
+<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
 <li><strong>そのフォルダを Codex で開く</strong>。</li>
-<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
+<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
 <li>Codex を完全に終了して起動し直し、Settings → Hooks（CLI は <code>/hooks</code>）で登録したフックを確認して信頼します。</li>
 <li>MCP を利用する場合は下の登録手順を確認します。</li>
 </ol>
