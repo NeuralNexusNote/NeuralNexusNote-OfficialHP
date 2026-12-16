@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mc-pro-pg_v1.0.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mc-pro-pg_v1.1.0_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
-<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-v100" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg) v1.0.0</h2>
+<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-v110" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg) v1.1.0</h2>
 <p><strong>The memory of your own PCs and AI agents, on one server of your own. Divided into an area for each use, never mixed.</strong></p>
 <p>n3mc-pro-pg is a conversation memory for <strong>one person who uses Claude Code</strong>. The memory is kept in PostgreSQL on one server you manage, such as a VPS. Your own PCs (a desktop, a laptop) and your own AI agents running on that server (an AI secretary, an AI organization and so on) connect to it.</p>
 <ul>
@@ -339,11 +339,11 @@ Claude Code ── hooks, n3mc-pg ──HTTPS (key per connection)──▶ Cadd
 </thead>
 <tbody>
 <tr>
-<td><code>n3mc-pro-pg-v1.0.0_EN.md</code></td>
+<td><code>n3mc-pro-pg-v1.1.0_EN.md</code></td>
 <td>The specification (English) — give this file to Claude Code</td>
 </tr>
 <tr>
-<td><code>n3mc-pro-pg-v1.0.0_JP.md</code></td>
+<td><code>n3mc-pro-pg-v1.1.0_JP.md</code></td>
 <td>The specification (Japanese)</td>
 </tr>
 <tr>
@@ -351,7 +351,7 @@ Claude Code ── hooks, n3mc-pg ──HTTPS (key per connection)──▶ Cadd
 <td>This document (English / Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG_OperationGuide_v1.0.0_EN.md</code> / <code>_JP.md</code></td>
+<td><code>N3MC-PG_OperationGuide_v1.1.0_EN.md</code> / <code>_JP.md</code></td>
 <td>Operation guide (adding areas and devices, daily operation, replacing a PC, backup; English / Japanese)</td>
 </tr>
 <tr>
@@ -375,11 +375,11 @@ Claude Code ── hooks, n3mc-pg ──HTTPS (key per connection)──▶ Cadd
 <p>The Markdown files are in <code>docs_markdown/</code>. A <code>.txt</code> copy of each, for readers without a Markdown viewer, is next to this file. <code>Read_ReadMeFirst.txt</code> and <code>Read_最初にお読みください.txt</code> are the same text as <code>README.md</code> and <code>README_JP.md</code>.</p>
 <h2 id="getting-started">Getting started</h2>
 <ol>
-<li><strong>Server</strong>: put the specification in an empty folder, open Claude Code there and ask "Please implement N3MemoryCore according to the specification <code>n3mc-pro-pg-v1.0.0_EN.md</code>." When the code is generated, build the server with §3.10 of the specification (on a VPS, also read "On a VPS") and create the areas and connections with §3.11.</li>
+<li><strong>Server</strong>: put the specification in an empty folder, open Claude Code there and ask "Please implement N3MemoryCore according to the specification <code>n3mc-pro-pg-v1.1.0_EN.md</code>." When the code is generated, build the server with §3.10 of the specification (on a VPS, also read "On a VPS") and create the areas and connections with §3.11.</li>
 <li><strong>Acceptance</strong>: run the Evidence Report and the "Team acceptance test" of §6.</li>
 <li><strong>PCs and agent environments</strong>: build a ZIP with the member part only (<code>n3mc-member.zip</code>) in the generated folder, copy it to the device, and ask Claude Code to set it up as §3.14 describes. Type the key into <code>n3mc-pg --connect</code> in your own terminal, never into the Claude Code conversation. Then restart Claude Code.</li>
 </ol>
-<p>The full steps are in "Setup" of the specification. Also read "Appendix: Recommended Development Workflow" at its end. The operations after the build (adding areas and devices, connecting AI agents, replacing a PC, backup) are collected in the operation guide <code>N3MC-PG_OperationGuide_v1.0.0_EN.md</code>.</p>
+<p>The full steps are in "Setup" of the specification. Also read "Appendix: Recommended Development Workflow" at its end. The operations after the build (adding areas and devices, connecting AI agents, replacing a PC, backup) are collected in the operation guide <code>N3MC-PG_OperationGuide_v1.1.0_EN.md</code>.</p>
 <h2 id="appendix-connecting-codex-to-n3mc">Appendix: Connecting Codex to N3MC</h2>
 <p>You can also connect Codex (OpenAI's coding agent) to the N3MemoryCore you use in Claude Code. With Codex's hooks, Codex conversations are saved to the same memory, and a new chat starts with the recent history of the same project.</p>
 <ul>
