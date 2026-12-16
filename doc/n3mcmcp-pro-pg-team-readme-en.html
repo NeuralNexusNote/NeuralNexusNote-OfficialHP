@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mcmcp-pro-pg-team_v1.0.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mcmcp-pro-pg-team_v1.1.0_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-v100" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team) v1.0.0</h2>
+<h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-v110" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team) v1.1.0</h2>
 <p><strong>A lasting memory for your team's Claude Code and Claude desktop app. When the person in charge changes, the decisions and their reasons can still be recalled.</strong></p>
 <p>n3mcmcp-pro-pg-team is a conversation memory for <strong>a team inside one company that uses Claude Code</strong>. It is n3mc-pro-pg-team with <strong>an MCP entry that gives the Claude desktop app the same memory</strong>. One server in the company LAN keeps every member's memory in PostgreSQL.</p>
 <ul>
@@ -314,11 +314,11 @@ Claude Code ── hooks, n3mc-pg ──HTTPS (member key)──▶ Caddy :443 �
 </thead>
 <tbody>
 <tr>
-<td><code>n3mcmcp-pro-pg-team-v1.0.0_EN.md</code></td>
+<td><code>n3mcmcp-pro-pg-team-v1.1.0_EN.md</code></td>
 <td>The specification (English) — give this file to Claude Code</td>
 </tr>
 <tr>
-<td><code>n3mcmcp-pro-pg-team-v1.0.0_JP.md</code></td>
+<td><code>n3mcmcp-pro-pg-team-v1.1.0_JP.md</code></td>
 <td>The specification (Japanese)</td>
 </tr>
 <tr>
@@ -326,7 +326,7 @@ Claude Code ── hooks, n3mc-pg ──HTTPS (member key)──▶ Caddy :443 �
 <td>This document (English / Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG-Team_OperationGuide_v1.0.0_EN.md</code> / <code>_JP.md</code></td>
+<td><code>N3MC-PG-Team_OperationGuide_v1.1.0_EN.md</code> / <code>_JP.md</code></td>
 <td>Operation guide (adding members, daily operation, handover; English / Japanese)</td>
 </tr>
 <tr>
@@ -350,7 +350,7 @@ Claude Code ── hooks, n3mc-pg ──HTTPS (member key)──▶ Caddy :443 �
 <p>The Markdown files are in <code>docs_markdown/</code>. A <code>.txt</code> copy of each, for readers without a Markdown viewer, is next to this file. <code>Read_ReadMeFirst.txt</code> and <code>Read_最初にお読みください.txt</code> are the same text as <code>README.md</code> and <code>README_JP.md</code>.</p>
 <h2 id="getting-started">Getting started</h2>
 <ol>
-<li><strong>Server</strong>: put the specification in an empty folder, open Claude Code there and ask "Please implement N3MemoryCore according to the specification <code>n3mcmcp-pro-pg-team-v1.0.0_EN.md</code>." When the code is generated, build the server with §3.10 of the specification and create the team and the members with §3.11.</li>
+<li><strong>Server</strong>: put the specification in an empty folder, open Claude Code there and ask "Please implement N3MemoryCore according to the specification <code>n3mcmcp-pro-pg-team-v1.1.0_EN.md</code>." When the code is generated, build the server with §3.10 of the specification and create the team and the members with §3.11.</li>
 <li><strong>Acceptance</strong>: run the Evidence Report and the "Team acceptance test" of §6.</li>
 <li><strong>Members' PCs</strong>: the operator builds the member ZIP with <code>python deploy/build-member-package.py n3mc-member.zip</code> (it holds none of the server's secrets or settings) and hands the ZIP, the specification, <code>team-ca.crt</code> and the server name to each member. Each key is handed over separately, by a safe route. In the folder where the ZIP is extracted, the member asks Claude Code to set it up as §3.14 describes; Claude Code also registers the MCP entry in the Claude desktop app (§4.6). Type your key into <code>n3mc-pg --connect</code> in your own terminal, never into the Claude Code conversation. Then restart Claude Code.</li>
 </ol>
