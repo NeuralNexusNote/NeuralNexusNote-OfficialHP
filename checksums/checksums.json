@@ -65,15 +65,6 @@
       "published": "2026-12-13"
     },
     {
-      "product": "n3mc-pro-pg-team",
-      "version": "1.0.0",
-      "lang": "JP",
-      "file": "n3mc-pro-pg-team_v1.0.0_JP.zip",
-      "sha256": "dd97de09851e53f224aab7f239cc043e59ca12c6027b93b1d8c617c6e3b65144",
-      "size": 489879,
-      "published": "2026-12-13"
-    },
-    {
       "product": "n3mc-pro-pg-codex",
       "version": "1.0.2",
       "lang": "JP",
@@ -269,6 +260,15 @@
       "file": "n3mcmcp-pro-pg-team_v1.1.0_JP.zip",
       "sha256": "c1b7c3e91708d38313ea1fe5e63508d812204508c20687c1d758c0babddcd852",
       "size": 543327,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-pro-pg-team",
+      "version": "1.1.0",
+      "lang": "JP",
+      "file": "n3mc-pro-pg-team_v1.1.0_JP.zip",
+      "sha256": "10ca59e42150e5b57c9da06cca51e0d88f0048a50255655528914a6226527c26",
+      "size": 501705,
       "published": "2026-12-16"
     }
   ]
