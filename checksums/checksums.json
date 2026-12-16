@@ -2,15 +2,6 @@
   "algorithm": "SHA-256",
   "files": [
     {
-      "product": "n3mc-free-codex",
-      "version": "1.11.1",
-      "lang": "JP",
-      "file": "n3mc-free-codex_v1.11.1_JP.zip",
-      "sha256": "f8795a386ba752a35deada8205fb8df2b676b123e4ee8d75a4691bf45bd4ac2b",
-      "size": 230818,
-      "published": "2026-12-16"
-    },
-    {
       "product": "n3mc-free-antigravity",
       "version": "1.10.1",
       "lang": "JP",
@@ -251,6 +242,15 @@
       "file": "n3mc-free_v1.10.2_JP.zip",
       "sha256": "85ee17638ecf3061f0650c88468a1f01141cc0f95b0a66ac1b0afbf4f23f71f0",
       "size": 335172,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-free-codex",
+      "version": "1.11.2",
+      "lang": "JP",
+      "file": "n3mc-free-codex_v1.11.2_JP.zip",
+      "sha256": "78b1c747425237de25886fa6e76c2d2b5d0b9131008e0df8d079f2552d0b86ae",
+      "size": 231906,
       "published": "2026-12-16"
     }
   ]
