@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro-pg-team_v1.0.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro-pg-team_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-v100" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team) v1.0.0</h2>
+<h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-v110" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team) v1.1.0</h2>
 <p><strong>チームの Claude Code と Claude のデスクトップアプリに、消えない記憶を。担当が替わっても、決定とその理由を取り出せます。</strong></p>
 <p>n3mcmcp-pro-pg-team は、<strong>Claude Code を使う 1 社の中のチーム</strong>のための、会話の記憶です。n3mc-pro-pg-team に、<strong>Claude のデスクトップアプリから同じ記憶を使う MCP の入口</strong>を足したものです。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。</p>
 <ul>
@@ -314,11 +314,11 @@ Claude Code ── フック・n3mc-pg ──HTTPS(メンバーの鍵)──▶ 
 </thead>
 <tbody>
 <tr>
-<td><code>n3mcmcp-pro-pg-team-v1.0.0_JP.md</code></td>
+<td><code>n3mcmcp-pro-pg-team-v1.1.0_JP.md</code></td>
 <td>指示書(日本語) — このファイルを Claude Code に渡します</td>
 </tr>
 <tr>
-<td><code>n3mcmcp-pro-pg-team-v1.0.0_EN.md</code></td>
+<td><code>n3mcmcp-pro-pg-team-v1.1.0_EN.md</code></td>
 <td>指示書(英語)</td>
 </tr>
 <tr>
@@ -326,7 +326,7 @@ Claude Code ── フック・n3mc-pg ──HTTPS(メンバーの鍵)──▶ 
 <td>この文書(日本語 / 英語)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG-Team_OperationGuide_v1.0.0_JP.md</code> / <code>_EN.md</code></td>
+<td><code>N3MC-PG-Team_OperationGuide_v1.1.0_JP.md</code> / <code>_EN.md</code></td>
 <td>運用ガイド(メンバーの追加、日常の運用、引き継ぎ。日本語 / 英語)</td>
 </tr>
 <tr>
@@ -350,7 +350,7 @@ Claude Code ── フック・n3mc-pg ──HTTPS(メンバーの鍵)──▶ 
 <p>Markdown のファイルは <code>docs_markdown/</code> にあります。Markdown を読めない人のための <code>.txt</code> の写しは、このファイルと同じ場所にあります。<code>Read_最初にお読みください.txt</code> と <code>Read_ReadMeFirst.txt</code> は、<code>README_JP.md</code> と <code>README.md</code> と同じ文です。</p>
 <h2 id="始め方">始め方</h2>
 <ol>
-<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Claude Code を開いて「この指示書 <code>n3mcmcp-pro-pg-team-v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Claude Code がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し、§3.11 でチームとメンバーを作ります。</li>
+<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Claude Code を開いて「この指示書 <code>n3mcmcp-pro-pg-team-v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Claude Code がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し、§3.11 でチームとメンバーを作ります。</li>
 <li><strong>受け入れ試験</strong>: 指示書の §6 の検証レポートと「チームの受け入れテスト」を実行します。</li>
 <li><strong>メンバーの PC</strong>: 運用者が <code>python deploy/build-member-package.py n3mc-member.zip</code> でメンバー用の ZIP を作り(サーバーの秘密や設定は入りません)、ZIP、指示書、<code>team-ca.crt</code>、サーバーの名前を各メンバーに渡します。鍵は、1 人ずつ、別の安全な方法で渡します。メンバーは ZIP を展開したフォルダで、Claude Code に §3.14 のとおりの設定を頼みます。Claude のデスクトップアプリへの登録(§4.6)も、このとき Claude Code が行います。鍵は、Claude Code の会話に貼らず、自分のターミナルで <code>n3mc-pg --connect</code> に入力します。そのあと Claude Code を再起動します。</li>
 </ol>
