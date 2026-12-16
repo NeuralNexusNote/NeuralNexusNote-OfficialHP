@@ -2,15 +2,6 @@
   "algorithm": "SHA-256",
   "files": [
     {
-      "product": "n3mc-pro",
-      "version": "1.9.0",
-      "lang": "EN",
-      "file": "n3mc-pro_v1.9.0_EN.zip",
-      "sha256": "8999ad270333df9782bb8c0f9edf1548100a3144d8e3ba6171df2275256e8fdf",
-      "size": 406059,
-      "published": "2026-12-13"
-    },
-    {
       "product": "n3mcmcp-pro",
       "version": "1.0.0",
       "lang": "EN",
@@ -260,6 +251,15 @@
       "file": "n3mc-free-antigravity_v1.10.1_EN.zip",
       "sha256": "67704fde5bbd11a988dfc2822262328f10f93da2d47ecb361f1e094c459fe1dc",
       "size": 292382,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-pro",
+      "version": "1.10.0",
+      "lang": "EN",
+      "file": "n3mc-pro_v1.10.0_EN.zip",
+      "sha256": "92f2eb324b4fc9f7f1b291a80fc30847733a9743c88dc3517c562240a7475718",
+      "size": 411603,
       "published": "2026-12-16"
     }
   ]
