@@ -252,6 +252,15 @@
       "sha256": "78b1c747425237de25886fa6e76c2d2b5d0b9131008e0df8d079f2552d0b86ae",
       "size": 231906,
       "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-free-antigravity",
+      "version": "1.10.2",
+      "lang": "JP",
+      "file": "n3mc-free-antigravity_v1.10.2_JP.zip",
+      "sha256": "2e8baa78ab5e44ebbfde28278ebadb6e4ea3ffcb394930926d90bea0b9968865",
+      "size": 320788,
+      "published": "2026-12-16"
     }
   ]
 }
