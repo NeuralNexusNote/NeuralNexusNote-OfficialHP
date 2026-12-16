@@ -2,15 +2,6 @@
   "algorithm": "SHA-256",
   "files": [
     {
-      "product": "n3mc-pro-pg-codex",
-      "version": "1.0.2",
-      "lang": "EN",
-      "file": "n3mc-pro-pg-codex_v1.0.2_EN.zip",
-      "sha256": "702344087b6198ab11e34f33323e7b43156f5ada80bfe435a863ad1dbcaf917e",
-      "size": 399451,
-      "published": "2026-12-13"
-    },
-    {
       "product": "n3mc-pro-pg-team-codex",
       "version": "1.0.2",
       "lang": "EN",
@@ -251,6 +242,15 @@
       "file": "n3mcmcp-pro-pg-team_v1.1.0_EN.zip",
       "sha256": "ad3d00092b07389035b887881d02d39a420dc2fc90a9d0d17ce4acdde4de9940",
       "size": 480735,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-pro-pg-codex",
+      "version": "1.1.0",
+      "lang": "EN",
+      "file": "n3mc-pro-pg-codex_v1.1.0_EN.zip",
+      "sha256": "6c7ff03aa679e5e75f8e79f947fef21ecb39022f17db9ec89c2575cb05a94a46",
+      "size": 408757,
       "published": "2026-12-16"
     }
   ]
