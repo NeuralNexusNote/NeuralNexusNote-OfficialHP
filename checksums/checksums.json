@@ -29,30 +29,12 @@
       "published": "2026-12-12"
     },
     {
-      "product": "n3mc-free-codex",
-      "version": "1.10.1",
-      "lang": "JP",
-      "file": "n3mc-free-codex_v1.10.1_JP.zip",
-      "sha256": "91746152b8198877c8f93b842945dce7abe0c4b36c4295ec5fec1ebe510cf3db",
-      "size": 228406,
-      "published": "2026-12-13"
-    },
-    {
       "product": "n3mc-pro-codex",
       "version": "1.9.0",
       "lang": "JP",
       "file": "n3mc-pro-codex_v1.9.0_JP.zip",
       "sha256": "b5e2cb3338ec51290883b1f84f66101798b9d7862faa1d929b71fbdf082997fd",
       "size": 394317,
-      "published": "2026-12-13"
-    },
-    {
-      "product": "n3mc-free-codex",
-      "version": "1.10.1-r2",
-      "lang": "JP",
-      "file": "n3mc-free-codex_v1.10.1-r2_JP.zip",
-      "sha256": "b2de2cafb945982da020ab52c718ec8df0afd86e4792e0ed529c02076c57f7dd",
-      "size": 228490,
       "published": "2026-12-13"
     },
     {
@@ -314,6 +296,15 @@
       "file": "n3mc-free_v1.10.1_JP.zip",
       "sha256": "3b0231d34b80b34c78d5ab8f4bc2e89d549d0424901b85ad1cd3751a7f65fe79",
       "size": 334170,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-free-codex",
+      "version": "1.11.1",
+      "lang": "JP",
+      "file": "n3mc-free-codex_v1.11.1_JP.zip",
+      "sha256": "f8795a386ba752a35deada8205fb8df2b676b123e4ee8d75a4691bf45bd4ac2b",
+      "size": 230818,
       "published": "2026-12-16"
     }
   ]
