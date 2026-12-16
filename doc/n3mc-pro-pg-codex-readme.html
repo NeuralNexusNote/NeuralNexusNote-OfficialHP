@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mc-pro-pg-codex_v1.0.2_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mc-pro-pg-codex_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-codex-v102" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg-codex) v1.0.2</h2>
+<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-codex-v110" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg-codex) v1.1.0</h2>
 <p><strong>自分の PC と AI エージェントの記憶を、自分のサーバー 1 台に。用途ごとに区画を分け、混ぜません。</strong></p>
 <p>Codex 版は、Codex のフックで会話を記録します。</p>
 <p>n3mc-pro-pg-codex は、<strong>Codex を使う個人 1 人</strong>のための、会話の記憶です。VPS などの自分が管理するサーバー 1 台に、PostgreSQL で記憶を置きます。そのサーバーに、自分の PC(デスクトップ、ノート PC)と、サーバーで動かす自分の AI エージェント(AI 秘書、AI の組織など)をつなぎます。</p>
@@ -339,11 +339,11 @@ Codex ── フック・n3mc-pro-pg-codex ──HTTPS(接続元ごとの鍵)─
 </thead>
 <tbody>
 <tr>
-<td><code>n3mc-pro-pg-codex-v1.0.2_JP.md</code></td>
+<td><code>n3mc-pro-pg-codex-v1.1.0_JP.md</code></td>
 <td>指示書(日本語) — このファイルを Codex に渡します</td>
 </tr>
 <tr>
-<td><code>n3mc-pro-pg-codex-v1.0.2_EN.md</code></td>
+<td><code>n3mc-pro-pg-codex-v1.1.0_EN.md</code></td>
 <td>指示書(英語)</td>
 </tr>
 <tr>
@@ -351,7 +351,7 @@ Codex ── フック・n3mc-pro-pg-codex ──HTTPS(接続元ごとの鍵)─
 <td>この文書(日本語 / 英語)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG_OperationGuide_v1.0.2_JP.md</code> / <code>_EN.md</code></td>
+<td><code>N3MC-PG_OperationGuide_v1.1.0_JP.md</code> / <code>_EN.md</code></td>
 <td>運用ガイド(区画と接続元の追加、日常の運用、PC の入れ替え、バックアップ。日本語 / 英語)</td>
 </tr>
 <tr>
@@ -375,11 +375,11 @@ Codex ── フック・n3mc-pro-pg-codex ──HTTPS(接続元ごとの鍵)─
 <p>Markdown のファイルは <code>docs_markdown/</code> にあります。Markdown を読めない人のための <code>.txt</code> の写しは、このファイルと同じ場所にあります。<code>Read_最初にお読みください.txt</code> と <code>Read_ReadMeFirst.txt</code> は、<code>README_JP.md</code> と <code>README.md</code> と同じ文です。</p>
 <h2 id="始め方">始め方</h2>
 <ol>
-<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Codex を開いて「この指示書 <code>n3mc-pro-pg-codex-v1.0.2_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Codex がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し(VPS に置くときは「VPS に置くとき」も読みます)、§3.11 で区画と接続元を作ります。</li>
+<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Codex を開いて「この指示書 <code>n3mc-pro-pg-codex-v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Codex がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し(VPS に置くときは「VPS に置くとき」も読みます)、§3.11 で区画と接続元を作ります。</li>
 <li><strong>受け入れ試験</strong>: 指示書の §6 の検証レポートと「チームの受け入れテスト」を実行します。</li>
 <li><strong>PC・エージェントの環境</strong>: 作ったフォルダで、メンバーの部分だけを入れた ZIP(<code>n3mc-member.zip</code>)を作って写し、Codex に §3.14 のとおりの設定を頼みます。鍵は、Codex の会話に貼らず、自分のターミナルで <code>n3mc-pro-pg-codex --connect</code> に入力します。接続後に Codex へ「Connected」と送り、接続とフックの登録を確認してもらいます。案内に従い Codex を開き直し、フック 3 件を信頼して有効にします。</li>
 </ol>
-<p>詳しい手順は指示書の「セットアップ」にあります。指示書の末尾の「付録：推奨開発ワークフロー」も読んでください。構築したあとの操作(区画と接続元の追加、AI エージェントのつなぎ方、PC の入れ替え、バックアップ)は、運用ガイド <code>N3MC-PG_OperationGuide_v1.0.2_JP.md</code> にまとめてあります。</p>
+<p>詳しい手順は指示書の「セットアップ」にあります。指示書の末尾の「付録：推奨開発ワークフロー」も読んでください。構築したあとの操作(区画と接続元の追加、AI エージェントのつなぎ方、PC の入れ替え、バックアップ)は、運用ガイド <code>N3MC-PG_OperationGuide_v1.1.0_JP.md</code> にまとめてあります。</p>
 <h2 id="既存の個人版サーバーを使う場合">既存の個人版サーバーを使う場合</h2>
 <p>Codex 版のメンバー用パッケージから、既存サーバーの HTTPS URL と CA を指定して接続します。元の接続元の非公開履歴も同じ権限で使う場合は、その接続元のキーをターミナルで入力します。別の接続元のキーを使う場合は、元の公開範囲の規則が適用されます。サーバー側の作業、データフォルダの自動コピー、管理用コマンドの実行は不要です。</p>
 <p>フックを信頼した後、Codex デスクトップの新規チャットで、目印付きの発言と返答が同じ往復として検索できることを確認します。同じプロジェクトの別チャットで、直近の往復が開始時に渡ることも確認します。試験の方法は指示書 §6 にあります。</p>
