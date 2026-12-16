@@ -65,30 +65,12 @@
       "published": "2026-12-13"
     },
     {
-      "product": "n3mcmcp-pro-pg-team-codex",
-      "version": "1.0.3",
-      "lang": "JP",
-      "file": "n3mcmcp-pro-pg-team-codex_v1.0.3_JP.zip",
-      "sha256": "44045c5734b76ce000c82522947e1e1ed8c75e6587e8d0ef70768eb90a08788e",
-      "size": 491325,
-      "published": "2026-12-13"
-    },
-    {
       "product": "n3mcmcp-pro-codex",
       "version": "1.0.0-r2",
       "lang": "EN",
       "file": "n3mcmcp-pro-codex_v1.0.0-r2_EN.zip",
       "sha256": "ad308bf3956ccc0a982deba26c96bc0d5e62eee2b63eee96b6b270f768a75939",
       "size": 355459,
-      "published": "2026-12-13"
-    },
-    {
-      "product": "n3mcmcp-pro-pg-team-codex",
-      "version": "1.0.3-r2",
-      "lang": "JP",
-      "file": "n3mcmcp-pro-pg-team-codex_v1.0.3-r2_JP.zip",
-      "sha256": "624e106b0b8a98d356558738ee7d8287c21d6491b9dbcf34ccdb8eb305a9f171",
-      "size": 491779,
       "published": "2026-12-13"
     },
     {
@@ -269,6 +251,15 @@
       "file": "n3mc-pro-pg-team-codex_v1.1.0_JP.zip",
       "sha256": "014470a808defad300cbc8de39d6abc589e3d5022350c2c0a2a500fda8399e18",
       "size": 463527,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mcmcp-pro-pg-team-codex",
+      "version": "1.1.0",
+      "lang": "JP",
+      "file": "n3mcmcp-pro-pg-team-codex_v1.1.0_JP.zip",
+      "sha256": "fe79c4252af89135a2bd1fdd80c59762f0af03ae54041726440855cfa29e6172",
+      "size": 501699,
       "published": "2026-12-16"
     }
   ]
