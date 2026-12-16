@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mc-pro-pg-team-codex_v1.0.2_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mc-pro-pg-team-codex_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-team-codex-v102" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg-team-codex) v1.0.2</h2>
+<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-team-codex-v110" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg-team-codex) v1.1.0</h2>
 <p><strong>チームの Codex に、消えない記憶を。担当が替わっても、決定とその理由を取り出せます。</strong></p>
 <p>Codex 版は、Codex のフックで会話を記録します。</p>
 <p>n3mc-pro-pg-team-codex は、<strong>Codex を使う 1 社の中のチーム</strong>のための、会話の記憶です。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。</p>
@@ -301,11 +301,11 @@ Codex ── フック・n3mc-pg-team-codex ──HTTPS(メンバーの鍵)─�
 </thead>
 <tbody>
 <tr>
-<td><code>n3mc-pro-pg-team-codex-v1.0.2_JP.md</code></td>
+<td><code>n3mc-pro-pg-team-codex-v1.1.0_JP.md</code></td>
 <td>指示書(日本語) — このファイルを Codex に渡します</td>
 </tr>
 <tr>
-<td><code>n3mc-pro-pg-team-codex-v1.0.2_EN.md</code></td>
+<td><code>n3mc-pro-pg-team-codex-v1.1.0_EN.md</code></td>
 <td>指示書(英語)</td>
 </tr>
 <tr>
@@ -313,7 +313,7 @@ Codex ── フック・n3mc-pg-team-codex ──HTTPS(メンバーの鍵)─�
 <td>この文書(日本語 / 英語)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG-Team_OperationGuide_v1.0.2_JP.md</code> / <code>_EN.md</code></td>
+<td><code>N3MC-PG-Team_OperationGuide_v1.1.0_JP.md</code> / <code>_EN.md</code></td>
 <td>運用ガイド(メンバーの追加、日常の運用、引き継ぎ。日本語 / 英語)</td>
 </tr>
 <tr>
@@ -337,7 +337,7 @@ Codex ── フック・n3mc-pg-team-codex ──HTTPS(メンバーの鍵)─�
 <p>Markdown のファイルは <code>docs_markdown/</code> にあります。Markdown を読めない人のための <code>.txt</code> の写しは、このファイルと同じ場所にあります。<code>Read_最初にお読みください.txt</code> と <code>Read_ReadMeFirst.txt</code> は、<code>README_JP.md</code> と <code>README.md</code> と同じ文です。</p>
 <h2 id="始め方">始め方</h2>
 <ol>
-<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Codex を開いて「この指示書 <code>n3mc-pro-pg-team-codex-v1.0.2_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Codex がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し、§3.11 でチームとメンバーを作ります。</li>
+<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Codex を開いて「この指示書 <code>n3mc-pro-pg-team-codex-v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Codex がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し、§3.11 でチームとメンバーを作ります。</li>
 <li><strong>受け入れ試験</strong>: 指示書の §6 の検証レポートと「チームの受け入れテスト」を実行します。</li>
 <li><strong>メンバーの PC</strong>: 運用者が <code>python deploy/build-member-package.py n3mc-member.zip</code> でメンバー用の ZIP を作り(サーバーの秘密や設定は入りません)、ZIP、指示書、<code>team-ca.crt</code>、サーバーの名前を各メンバーに渡します。鍵は、1 人ずつ、別の安全な方法で渡します。メンバーは ZIP を展開したフォルダで、Codex に §3.14 のとおりの設定を頼みます。鍵は、Codex の会話に貼らず、自分のターミナルで <code>n3mc-pg-team-codex --connect</code> に入力します。接続後に Codex へ「Connected」と送り、接続とフックの登録を確認してもらいます。案内に従い Codex を開き直し、フック 3 件を信頼して有効にします。</li>
 </ol>
