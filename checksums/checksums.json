@@ -2,15 +2,6 @@
   "algorithm": "SHA-256",
   "files": [
     {
-      "product": "n3mc-pro-pg-team",
-      "version": "1.0.0",
-      "lang": "EN",
-      "file": "n3mc-pro-pg-team_v1.0.0_EN.zip",
-      "sha256": "92c3323f8bc438f9001fd01c7e271b96b0cb9cb25af463bc897178e09a8e99b9",
-      "size": 433617,
-      "published": "2026-12-13"
-    },
-    {
       "product": "n3mcmcp-pro-pg-team",
       "version": "1.0.0",
       "lang": "EN",
@@ -251,6 +242,15 @@
       "file": "n3mc-pro-pg_v1.1.0_EN.zip",
       "sha256": "3a8600d524d12c736e2e96669a98f693dc475f1b127ca27f76e692d324e3bac8",
       "size": 448951,
+      "published": "2026-12-16"
+    },
+    {
+      "product": "n3mc-pro-pg-team",
+      "version": "1.1.0",
+      "lang": "EN",
+      "file": "n3mc-pro-pg-team_v1.1.0_EN.zip",
+      "sha256": "24ebeb4662044a8da9a9d7f702e4750e7a2a404c9b4f7773add0304921e10f00",
+      "size": 444295,
       "published": "2026-12-16"
     }
   ]
