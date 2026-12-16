@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mcmcp-pro-codex_v1.0.0-r2_EN.zip</code>.
+      This is the same README as the one in <code>n3mcmcp-pro-codex_v1.1.0_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.0.0</h2>
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v110" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.1.0</h2>
 <p><strong>Give Codex a memory that does not fade — and the same memory in the Codex local MCP.</strong></p>
 <p>n3mcmcp-pro-codex is a conversation memory for <strong>one person who uses both Codex and the Codex local MCP</strong>. It is N3MC Pro with an MCP entry added for Codex local MCP. "Codex local MCP" here means the ChatGPT screen of the Codex desktop app. Hooks do not run there, so it connects through the MCP entry. The memory is kept in a file on your own PC (SQLite).</p>
 <ul>
@@ -137,7 +137,7 @@
 <li><strong>Memories are kept by default; you can delete old ones by choosing a number of days.</strong> Set <code>retention_days</code> in <code>~/.n3mcmcp-pro-codex/config.json</code> (default <code>0</code> = delete nothing) to a number of days (for example <code>365</code>) and run <code>n3mcmcp-pro-codex --gc --yes</code>: records older than that are deleted. Without <code>--yes</code>, <code>n3mcmcp-pro-codex --gc</code> only counts the records that would be deleted. Nothing is deleted automatically.</li>
 <li><strong>Search stays fast as your memory grows.</strong> Above 20,000 records the search narrows the candidates with an in-memory index and then compares them exactly, so you do not have to delete old records to keep it fast. In exchange, the DB grows by about 3 KB per record.</li>
 </ul>
-<p><strong>MCP Pro v1.0.0 = N3MC Pro v1.9.0-Pro + an MCP entry.</strong>
+<p><strong>MCP Pro v1.1.0 = N3MC Pro v1.10.0-Pro + an MCP entry.</strong>
 Codex connects through <strong>hooks</strong>, exactly as in N3MC Pro. The Codex local MCP connects through <strong>MCP</strong> (the command <code>n3mcmcp-pro-codex-mcp</code>). Both reach the same memory server on your PC and the same memory.</p>
 <p>MCP Pro uses <strong>its own</strong> command (<code>n3mcmcp-pro-codex</code>), data folder (<code>~/.n3mcmcp-pro-codex</code>) and port (18529), so it can run alongside N3MC Pro. To share N3MC Pro's memory, see <a href="#sharing-memory-with-another-n3mc-on-the-same-pc-optional">Sharing memory with another N3MC on the same PC</a>.</p>
 </blockquote>
@@ -389,7 +389,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 </table></div>
 <p><strong>Recommended usage:</strong> curated knowledge and documents people read → notes; the history of your conversations → N3MemoryCore. The two work together.</p>
 <h2 id="mcp-pro-n3mc-pro-and-free">MCP Pro, N3MC Pro and Free</h2>
-<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Codex local MCP.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.9.0-Pro. If you use Codex only, N3MC Pro does the same job.</p>
+<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Codex local MCP.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.10.0-Pro. If you use Codex only, N3MC Pro does the same job.</p>
 <p>What Pro (and therefore MCP Pro) does that Free does not:</p>
 <ol>
 <li><strong>It recalls the current project's memories first.</strong> Free looks for the nearest memories of the whole memory, so with several projects the conversations of the project you are in can be pushed out by the others. Pro also takes the nearest memories of the current project and lets them pass a lower similarity floor. Measured on 138 questions from a real memory of about 20,000 records in several projects: the record that answers the question was among the 20 results for 92 % of the questions, against 74 % without this. (The labels were made by a model, and every answer was in the question's own project.)</li>
@@ -573,11 +573,11 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code></td>
 <td><strong>Specification (English)</strong> — give this to Codex</td>
 </tr>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code></td>
 <td>Specification (Japanese)</td>
 </tr>
 <tr>
@@ -609,7 +609,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 <td>This guide as plain text (English / Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_MCP_Pro_v1.0.0_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
+<td><code>N3MemoryCore_MCP_Pro_v1.1.0_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
 <td><code>.txt</code> copies of the Markdown files, for readers without a Markdown viewer</td>
 </tr>
 <tr>
@@ -628,9 +628,9 @@ Throughout the specification file (Markdown), you'll find annotations describing
 <p><strong>New installation (no N3MemoryCore yet)</strong></p>
 <ol>
 <li><strong>Make a folder</strong>: in File Explorer, create one empty folder (for example <code>C:\Users\&lt;you&gt;\n3mc-mcp-pro</code>). The code is generated in this folder and stays in use after setup; do not delete or move it later.</li>
-<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code> into that folder (put nothing else in it).</li>
+<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code> into that folder (put nothing else in it).</li>
 <li><strong>Open that folder as a workspace in Codex</strong>.</li>
-<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code>."</li>
+<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code>."</li>
 <li>Quit Codex completely, open it again and review and trust the registered hooks in Settings → Hooks (CLI: <code>/hooks</code>).</li>
 <li>To use MCP, check the registration below.</li>
 </ol>
