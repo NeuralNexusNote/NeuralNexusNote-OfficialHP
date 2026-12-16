@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro_v1.0.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro) v1.0.0</h2>
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-v110" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro) v1.1.0</h2>
 <p><strong>Claude Code に、消えない記憶を。同じ記憶を、Claude のデスクトップアプリでも。</strong></p>
 <p>n3mcmcp-pro は、<strong>Claude Code と Claude のデスクトップアプリの両方を使う個人</strong>のための、会話の記憶です。N3MC Pro に、デスクトップアプリのための MCP の入口を足したものです。記憶は、あなたの PC のファイル（SQLite）に置きます。</p>
 <ul>
@@ -136,7 +136,7 @@
 <li><strong>記憶は消えません（既定）。古い記憶は、日数を決めて消せます。</strong> <code>~/.n3mc-pro/config.json</code> の <code>retention_days</code>（既定 <code>0</code> = 消さない）に日数（例：<code>365</code>）を書き、<code>n3mc-pro --gc --yes</code> を実行すると、その日数より古い記録が消えます。<code>--yes</code> を付けずに <code>n3mc-pro --gc</code> を実行すると、消える件数を数えるだけで、何も消しません。自動では消えません。</li>
 <li><strong>記録が増えても、検索は速いままです。</strong> 記録が 2 万件を超えると、メモリ上の索引で候補を絞ってから正確に比べます。速さのために古い記録を消す必要はありません。その代わり、DB は 1 件あたり約 3 KB 大きくなります。</li>
 </ul>
-<p><strong>MCP Pro v1.0.0 = N3MC Pro v1.9.0-Pro + MCP の入口</strong>です。
+<p><strong>MCP Pro v1.1.0 = N3MC Pro v1.10.0-Pro + MCP の入口</strong>です。
 Claude Code は、N3MC Pro と同じく<strong>フック</strong>でつなぎます。Claude のデスクトップアプリは <strong>MCP</strong>（コマンド <code>n3mc-pro-mcp</code>）でつなぎます。どちらも、PC の中の同じ記憶サーバーと同じ記憶に届きます。</p>
 <p>MCP Pro を入れると、<strong>N3MC Pro と入れ替わります</strong>。Pro のコマンド、データフォルダ、ポートをそのまま使うためです。N3MC Pro の記憶は、そのまま使われます。<a href="#セットアップ">セットアップ</a>をご覧ください。</p>
 </blockquote>
@@ -417,7 +417,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 </table></div>
 <p><strong>推奨の使い分け：</strong> 整理した知識や人も読む資料はノートに、会話の経緯は N3MemoryCore に。両方を一緒に使えます。</p>
 <h2 id="mcp-pron3mc-profree">MCP Pro・N3MC Pro・Free</h2>
-<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Claude のデスクトップアプリのための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.9.0-Pro のものです。Claude Code だけで使うなら、N3MC Pro でも同じ働きをします。</p>
+<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Claude のデスクトップアプリのための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.10.0-Pro のものです。Claude Code だけで使うなら、N3MC Pro でも同じ働きをします。</p>
 <p>Pro（つまり MCP Pro も）にあって、Free にない点が 3 つあります。</p>
 <ol>
 <li><strong>今のプロジェクトの記憶を優先して思い出します。</strong> Free 版は、記憶全体から近いものを探します。プロジェクトが複数あると、作業中のプロジェクトの会話が、ほかのプロジェクトの記憶に押し出されることがあります。Pro は、今のプロジェクトの近い記憶も別に取り、その記憶には低い類似度の下限を使います。複数のプロジェクトを含む約 2 万件の実際の記憶で、138 問を測りました。質問に答える記録が 20 件の結果に入った率は、この仕組みがないと 74 %、あると 92 % でした。（ラベルはモデルが付けたもので、答えはすべて質問と同じプロジェクトにありました。）</li>
@@ -601,11 +601,11 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code></td>
 <td><strong>指示書（日本語）</strong> — これを Claude Code に渡します</td>
 </tr>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code></td>
 <td>指示書（英語）</td>
 </tr>
 <tr>
@@ -637,7 +637,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 <td>この案内のテキスト版（日本語 / 英語）</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_MCP_Pro_v1.0.0_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
+<td><code>N3MemoryCore_MCP_Pro_v1.1.0_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
 <td>Markdown を読めない人のための、<code>.txt</code> の写し</td>
 </tr>
 <tr>
@@ -656,9 +656,9 @@ _If several versions of the same content appear, the one with the newest `saved`
 <p><strong>新しく入れる（N3MemoryCore をまだ使っていない）</strong></p>
 <ol>
 <li><strong>フォルダを作る</strong>:エクスプローラーで、空のフォルダを 1 つ作ります(例:<code>C:\Users\&lt;あなたの名前&gt;\n3mc-mcp-pro</code>)。コードはこのフォルダに作られ、セットアップのあとも使い続けます。あとで消したり動かしたりしないでください。</li>
-<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
+<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
 <li><strong>そのフォルダで Claude Code を開く</strong>:Claude のデスクトップアプリで、サイドバー上部の <strong>Code</strong> タブを開き、<strong>+ New</strong> で新しいセッションを始めます。プロンプト欄の下の行で、環境は <strong>Local</strong> を選び、その横のフォルダの欄で <strong>Open folder…</strong> を選んで、1 のフォルダを選びます。(ターミナルで使うときは、そのフォルダに移って <code>claude</code> を起動します。)</li>
-<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
+<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
 <li>セットアップが終わったと報告されたら、Claude Code を再起動する（ウィンドウを閉じるだけでは足りないことがあります。タスクバーの右端の「^」から Claude のアイコンを右クリックして終了するか、Windows から一度サインアウトしてください）</li>
 <li>Claude のデスクトップアプリからも使うときは、セットアップのあとでアプリを再起動する。登録は Claude Code が自動で行う（<a href="#claude-のデスクトップアプリから使う">下記</a>）</li>
 </ol>
