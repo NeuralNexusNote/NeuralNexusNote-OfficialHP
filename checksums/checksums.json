@@ -315,6 +315,15 @@
       "sha256": "175196a63b6dd686198145b87f5fcac15795964ded49796b55455dd0ac4a83c8",
       "size": 289250,
       "published": "2026-12-14"
+    },
+    {
+      "product": "n3mc-free",
+      "version": "1.10.1",
+      "lang": "JP",
+      "file": "n3mc-free_v1.10.1_JP.zip",
+      "sha256": "3b0231d34b80b34c78d5ab8f4bc2e89d549d0424901b85ad1cd3751a7f65fe79",
+      "size": 334170,
+      "published": "2026-12-16"
     }
   ]
 }
