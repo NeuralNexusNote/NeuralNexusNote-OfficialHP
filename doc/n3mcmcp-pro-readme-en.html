@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mcmcp-pro_v1.0.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mcmcp-pro_v1.1.0_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-v100" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro) v1.0.0</h2>
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-v110" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro) v1.1.0</h2>
 <p><strong>Give Claude Code a memory that does not fade — and the same memory in the Claude desktop app.</strong></p>
 <p>n3mcmcp-pro is a conversation memory for <strong>one person who uses both Claude Code and the Claude desktop app</strong>. It is N3MC Pro with an MCP entry added for the desktop app. The memory is kept in a file on your own PC (SQLite).</p>
 <ul>
@@ -136,7 +136,7 @@
 <li><strong>Memories are kept by default; you can delete old ones by choosing a number of days.</strong> Set <code>retention_days</code> in <code>~/.n3mc-pro/config.json</code> (default <code>0</code> = delete nothing) to a number of days (for example <code>365</code>) and run <code>n3mc-pro --gc --yes</code>: records older than that are deleted. Without <code>--yes</code>, <code>n3mc-pro --gc</code> only counts the records that would be deleted. Nothing is deleted automatically.</li>
 <li><strong>Search stays fast as your memory grows.</strong> Above 20,000 records the search narrows the candidates with an in-memory index and then compares them exactly, so you do not have to delete old records to keep it fast. In exchange, the DB grows by about 3 KB per record.</li>
 </ul>
-<p><strong>MCP Pro v1.0.0 = N3MC Pro v1.9.0-Pro + an MCP entry.</strong>
+<p><strong>MCP Pro v1.1.0 = N3MC Pro v1.10.0-Pro + an MCP entry.</strong>
 Claude Code connects through <strong>hooks</strong>, exactly as in N3MC Pro. The Claude desktop app connects through <strong>MCP</strong> (the command <code>n3mc-pro-mcp</code>). Both reach the same memory server on your PC and the same memory.</p>
 <p>Installing MCP Pro <strong>replaces N3MC Pro</strong> (it uses Pro's commands, data folder and port). Your N3MC Pro memories are used as they are. See <a href="#setup">Setup</a>.</p>
 </blockquote>
@@ -420,7 +420,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 </table></div>
 <p><strong>Recommended usage:</strong> curated knowledge and documents people read → notes; the history of your conversations → N3MemoryCore. The two work together.</p>
 <h2 id="mcp-pro-n3mc-pro-and-free">MCP Pro, N3MC Pro and Free</h2>
-<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Claude desktop app.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.9.0-Pro. If you use Claude Code only, N3MC Pro does the same job.</p>
+<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Claude desktop app.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.10.0-Pro. If you use Claude Code only, N3MC Pro does the same job.</p>
 <p>What Pro (and therefore MCP Pro) does that Free does not:</p>
 <ol>
 <li><strong>It recalls the current project's memories first.</strong> Free looks for the nearest memories of the whole memory, so with several projects the conversations of the project you are in can be pushed out by the others. Pro also takes the nearest memories of the current project and lets them pass a lower similarity floor. Measured on 138 questions from a real memory of about 20,000 records in several projects: the record that answers the question was among the 20 results for 92 % of the questions, against 74 % without this. (The labels were made by a model, and every answer was in the question's own project.)</li>
@@ -604,11 +604,11 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code></td>
 <td><strong>Specification (English)</strong> — give this to Claude Code</td>
 </tr>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.0.0_JP.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code></td>
 <td>Specification (Japanese)</td>
 </tr>
 <tr>
@@ -640,7 +640,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 <td>This guide as plain text (English / Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_MCP_Pro_v1.0.0_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
+<td><code>N3MemoryCore_MCP_Pro_v1.1.0_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
 <td><code>.txt</code> copies of the Markdown files, for readers without a Markdown viewer</td>
 </tr>
 <tr>
@@ -659,9 +659,9 @@ Throughout the specification file (Markdown), you'll find annotations describing
 <p><strong>New installation (no N3MemoryCore yet)</strong></p>
 <ol>
 <li><strong>Make a folder</strong>: in File Explorer, create one empty folder (for example <code>C:\Users\&lt;you&gt;\n3mc-mcp-pro</code>). The code is generated in this folder and stays in use after setup; do not delete or move it later.</li>
-<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code> into that folder (put nothing else in it).</li>
+<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code> into that folder (put nothing else in it).</li>
 <li><strong>Open Claude Code in that folder</strong>: in the Claude desktop app, open the <strong>Code</strong> tab at the top of the sidebar and start a new session with <strong>+ New</strong>. In the row under the prompt box, choose <strong>Local</strong> as the environment, then click the folder control beside it, choose <strong>Open folder…</strong> and pick the folder from step 1. (In a terminal, change to that folder and run <code>claude</code>.)</li>
-<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.0.0_EN.md</code>."</li>
+<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code>."</li>
 <li>Restart Claude Code when it reports that setup is complete (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</li>
 <li>To use the memory from the Claude desktop app, restart the app after setup. Claude Code registers it automatically (<a href="#using-the-memory-from-the-claude-desktop-app">below</a>)</li>
 </ol>
