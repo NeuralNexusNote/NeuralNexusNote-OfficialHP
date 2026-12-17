@@ -218,15 +218,6 @@
       "published": "2026-12-16"
     },
     {
-      "product": "n3mcmcp-lite",
-      "version": "2.3.3",
-      "lang": "EN",
-      "file": "n3mcmcp-lite_v2.3.3_EN.zip",
-      "sha256": "4adac54cf1903d5a2b32819478c06c3883354a4c4e3b74e64b7ec339bb3a0d40",
-      "size": 408163,
-      "published": "2026-12-16"
-    },
-    {
       "product": "n3mc-free",
       "version": "1.10.3",
       "lang": "JP",
@@ -269,6 +260,15 @@
       "file": "n3mc-free_v1.10.3_EN.zip",
       "sha256": "de636e8bf0a6b86aeedc4e42570004dc0ff179e970a41f6747bfc212d9b68022",
       "size": 313796,
+      "published": "2026-12-18"
+    },
+    {
+      "product": "n3mcmcp-lite",
+      "version": "2.3.4",
+      "lang": "EN",
+      "file": "n3mcmcp-lite_v2.3.4_EN.zip",
+      "sha256": "dc5312bb69085d55393272a983560b41a26b9095bba2fe5135ebdbba17a357e4",
+      "size": 415153,
       "published": "2026-12-18"
     }
   ]
