@@ -200,15 +200,6 @@
       "published": "2026-12-16"
     },
     {
-      "product": "n3mc-free",
-      "version": "1.10.2",
-      "lang": "EN",
-      "file": "n3mc-free_v1.10.2_EN.zip",
-      "sha256": "de286040bf4ef8e74c4aae265f14dbac8e0139856f9dcfc7e4d6fc9e518ec61a",
-      "size": 306838,
-      "published": "2026-12-16"
-    },
-    {
       "product": "n3mc-free-codex",
       "version": "1.11.2",
       "lang": "EN",
