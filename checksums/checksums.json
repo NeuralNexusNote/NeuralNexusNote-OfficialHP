@@ -200,15 +200,6 @@
       "published": "2026-12-16"
     },
     {
-      "product": "n3mc-free-codex",
-      "version": "1.11.2",
-      "lang": "EN",
-      "file": "n3mc-free-codex_v1.11.2_EN.zip",
-      "sha256": "624c52d122ded3f5a1a2515755f9cc49bb5168374c7f4e98e9ad1e5974a39477",
-      "size": 209752,
-      "published": "2026-12-16"
-    },
-    {
       "product": "n3mc-free-antigravity",
       "version": "1.10.2",
       "lang": "EN",
@@ -269,6 +260,15 @@
       "file": "n3mcmcp-lite_v2.3.4_EN.zip",
       "sha256": "dc5312bb69085d55393272a983560b41a26b9095bba2fe5135ebdbba17a357e4",
       "size": 415153,
+      "published": "2026-12-18"
+    },
+    {
+      "product": "n3mc-free-codex",
+      "version": "1.11.3",
+      "lang": "EN",
+      "file": "n3mc-free-codex_v1.11.3_EN.zip",
+      "sha256": "b5688de1dadcb117d0701e29f85cd2dc8e9867a27d34f625da0a6190f1ef4e8d",
+      "size": 217270,
       "published": "2026-12-18"
     }
   ]
