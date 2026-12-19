@@ -58,7 +58,7 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mc-pro_v1.10.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mc-pro_v1.10.1_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
@@ -516,19 +516,19 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_JP_Complete.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_JP_Complete.md</code></td>
 <td>Pro edition, full (Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_EN_Complete.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_EN_Complete.md</code></td>
 <td>Pro edition, full (English)</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_JP_Upgrade.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_JP_Upgrade.md</code></td>
 <td>Free → Pro upgrade (Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_EN_Upgrade.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_EN_Upgrade.md</code></td>
 <td>Free → Pro upgrade (English)</td>
 </tr>
 </tbody>
@@ -543,10 +543,16 @@ Throughout the specification file (Markdown), you'll find annotations describing
 <p><strong>New installation (no N3MemoryCore yet)</strong></p>
 <ol>
 <li><strong>Make a folder</strong>: in File Explorer, create one empty folder (for example <code>C:\Users\&lt;you&gt;\n3mc-pro</code>). The code is generated in this folder and stays in use after setup; do not delete or move it later.</li>
-<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_v1.10.0_Pro_EN_Complete.md</code> into that folder (put nothing else in it).</li>
+<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_v1.10.1_Pro_EN_Complete.md</code> into that folder (put nothing else in it).</li>
 <li><strong>Open Claude Code in that folder</strong>: in the Claude desktop app, open the <strong>Code</strong> tab at the top of the sidebar and start a new session with <strong>+ New</strong>. In the row under the prompt box, choose <strong>Local</strong> as the environment, then click the folder control beside it, choose <strong>Open folder…</strong> and pick the folder from step 1. (In a terminal, change to that folder and run <code>claude</code>.)</li>
-<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_v1.10.0_Pro_EN_Complete.md</code>."</li>
-<li>Restart Claude Code when it reports that setup is complete (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</li>
+<li>
+<p><strong>Ask</strong>: So that Claude Code does not stop partway, send this text in the prompt box as it is.</p>
+<pre><code>Implement N3MemoryCore according to the specification `N3MemoryCore_v1.10.1_Pro_EN_Complete.md`. The installation folder is this folder. Carry out the prerequisite checks, the code generation, the installation from this folder, the autonomous evaluation of §6, the registration and check of the hooks, and the automated tests of §7, without stopping partway and without asking me to confirm. When you ask me to allow an action, continue from where you were after I allow it. When everything is done, show the results in the Evidence Report, and at the very end of your final answer tell me how to restart Claude Code. After I restart it and send "I restarted" in this session, check that memory works, run yourself the checks that can only be done after the restart, and tell me the results and what to do next.
+</code></pre>
+</li>
+<li>
+<p>Restart Claude Code when it reports that setup is complete (closing the window may not be enough: quit Claude from its icon under the "^" at the right end of the taskbar, or sign out of Windows once)</p>
+</li>
 </ol>
 <p>After the restart, open the same session and send "I restarted". Claude Code checks that memory works and tells you what to do next.</p>
 <p><strong>You use N3MC Free</strong></p>
@@ -688,7 +694,7 @@ Memory kicks in from the next session.</p>
 N3MemoryCore is in `&lt;N3MemoryCore folder&gt;`. Read `&lt;specification file name&gt;` in the same folder as a reference for checking the implementation; follow this request for the scope of the work. For the storage, check the existing DB that the running N3MemoryCore actually uses, and use it. The default location is `~/.n3mc-pro/.memory/n3memory.db`.
 
 1. Examine the N3MemoryCore implementation, Codex's user-level hook settings and the existing storage. If a usable integration script already exists, reuse it, and back up any settings before changing them. If there are old hooks for another N3MC edition, switch only those registrations, so that nothing is saved twice. Also, so that Claude Code and Codex can write at the same time and wait for each other, confirm that the existing DB is in SQLite's WAL mode and that the connection of the Codex hooks sets the lock wait (`busy_timeout`) to the same value as N3MemoryCore. If a setting of the DB has to be changed, ask me before changing it.
-2. Save the question at `UserPromptSubmit` and the final answer at `Stop`. Link both to the same session, turn and project, and make sure running them again creates no duplicates. Do not save turns whose saving was refused, or credentials that were detected. Also confirm that an error or a timeout inside a hook does not stop the Codex conversation (a suitable timeout setting, and an exit status that does not stop Codex on failure).
+2. Save the question at `UserPromptSubmit` and the final answer at `Stop`. Link both to the same session, turn and project, and make sure running them again creates no duplicates. Do not save turns whose saving was refused, or credentials that were detected. Requests that the Codex app writes and sends on its own are not my messages, so save neither the question nor the final answer for them. These are the request to suggest the next message (its text, after leading whitespace, starts with `This is an app-generated request`) and the consolidation of Codex's own memories (the hook input's `cwd` is `memories` or `memories_v2` under the Codex home (`CODEX_HOME`, or `~/.codex` when it is not set), or a folder under one of them). For such a turn, save no final answer however many times the `Stop` of the same turn is sent, and even if the working folder has changed. Check this with tests that do not use the live storage, for four cases: a suggestion request, a memory consolidation, the same `Stop` sent again, and an ordinary message. If the storage already holds such requests, report how many, and ask me before deleting them. Also confirm that an error or a timeout inside a hook does not stop the Codex conversation (a suitable timeout setting, and an exit status that does not stop Codex on failure).
 3. At `SessionStart`, pass the recent history of the same project to the model before the first answer of a new chat. Reuse the project detection, the number of records and the character limit that N3MemoryCore uses in Claude Code, so that the history from both Claude Code and Codex is included. While doing so, look at the project name (a folder name) of one record that Claude Code saved in the live DB, and check that the project name the Codex hook determines in the same folder is the same project under N3MemoryCore's comparison rule (ASCII upper and lower case are not distinguished). Also check that the Git root is determined the same way.
 4. For each hook registered in Codex, check &quot;approved&quot; and &quot;enabled&quot; separately. If a new hook needs approval, tell me the item names to check with `/hooks` in the Codex CLI, and resume the test after I approve them.
 5. The live save test is done by opening a new chat in the same project in Codex desktop and sending a short question with an identifier from the normal input box. If you cannot operate the desktop window yourself, do not try to; show me the test question with its identifier and the project to use, and wait. After I tell you it was sent, check the live DB read-only and confirm that the question and the final answer were saved as the same exchange, and that the project name is the same project as the records from Claude Code. Do not count results from the CLI or a chat-creation tool as the desktop check.
@@ -700,6 +706,7 @@ Finally, report the following. If anything is unverified, state how far it was v
 - The path of the storage DB, and its settings for concurrent writes (WAL mode and the lock wait)
 - For each registered hook: &quot;approved&quot;, &quot;enabled&quot;, and its behaviour on failure (timeout and exit status)
 - The result of the project-name check (the actual value on the Claude Code side and the value on the Codex side)
+- The result of the check that requests written by the Codex app are not saved (the test results, and how many were already saved)
 - The result of the automatic save test in the desktop app
 - The result of the history injection test in the desktop app (and whether the first choice or the alternative was used)
 </code></pre>
