@@ -690,22 +690,22 @@ Throughout the specification file (Markdown), you'll find annotations describing
 <p>During setup, Claude Code writes the entry below into the desktop app's configuration file automatically, with the absolute path of <code>n3mc-pro-mcp</code> filled in. You do not need to edit the file by hand.</p>
 <ol>
 <li>Claude Code finds the <code>claude_desktop_config.json</code> the app reads (the Microsoft Store version keeps it under <code>%LOCALAPPDATA%\Claude-Data\</code>) and backs it up in the same folder before writing.</li>
-<li>It writes this entry under <code>mcpServers</code>, keeping the entries already there:</li>
-</ol>
-<p><code>json
-   {
-     "mcpServers": {
-       "n3mc-longtermmemory": {
-         "command": "C:\\Users\\&lt;you&gt;\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\n3mc-pro-mcp.exe",
-         "args": [],
-         "env": {
-           "N3MC_AGENT_NAME": "claude-desktop",
-           "N3MC_PROJECT": "N3MC_Claude"
-         }
-       }
-     }
-   }</code></p>
-<ol>
+<li>
+<p>It writes this entry under <code>mcpServers</code>, keeping the entries already there:</p>
+<pre><code>{
+  "mcpServers": {
+    "n3mc-longtermmemory": {
+      "command": "C:\\Users\\&lt;you&gt;\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\n3mc-pro-mcp.exe",
+      "args": [],
+      "env": {
+        "N3MC_AGENT_NAME": "claude-desktop",
+        "N3MC_PROJECT": "N3MC_Claude"
+      }
+    }
+  }
+}
+</code></pre>
+</li>
 <li>
 <p>When it is done, Claude Code asks you to restart: <strong>quit the app completely and start it again.</strong> The new entry does not work before that. To quit completely, right-click the Claude icon under the "^" at the right end of the taskbar and quit; if unsure, sign out of Windows once.</p>
 </li>

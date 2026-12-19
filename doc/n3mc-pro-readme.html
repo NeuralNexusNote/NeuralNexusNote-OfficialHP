@@ -58,7 +58,7 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mc-pro_v1.10.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mc-pro_v1.10.1_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
@@ -513,19 +513,19 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_JP_Complete.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_JP_Complete.md</code></td>
 <td>Pro版 フルセット（日本語）</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_EN_Complete.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_EN_Complete.md</code></td>
 <td>Pro版 フルセット（英語）</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_JP_Upgrade.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_JP_Upgrade.md</code></td>
 <td>Free → Pro アップグレード用（日本語）</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_v1.10.0_Pro_EN_Upgrade.md</code></td>
+<td><code>N3MemoryCore_v1.10.1_Pro_EN_Upgrade.md</code></td>
 <td>Free → Pro アップグレード用（英語）</td>
 </tr>
 </tbody>
@@ -540,10 +540,16 @@ _If several versions of the same content appear, the one with the newest `saved`
 <p><strong>新しく入れる（N3MemoryCore をまだ使っていない）</strong></p>
 <ol>
 <li><strong>フォルダを作る</strong>:エクスプローラーで、空のフォルダを 1 つ作ります(例:<code>C:\Users\&lt;あなたの名前&gt;\n3mc-pro</code>)。コードはこのフォルダに作られ、セットアップのあとも使い続けます。あとで消したり動かしたりしないでください。</li>
-<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_v1.10.0_Pro_JP_Complete.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
+<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_v1.10.1_Pro_JP_Complete.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
 <li><strong>そのフォルダで Claude Code を開く</strong>:Claude のデスクトップアプリで、サイドバー上部の <strong>Code</strong> タブを開き、<strong>+ New</strong> で新しいセッションを始めます。プロンプト欄の下の行で、環境は <strong>Local</strong> を選び、その横のフォルダの欄で <strong>Open folder…</strong> を選んで、1 のフォルダを選びます。(ターミナルで使うときは、そのフォルダに移って <code>claude</code> を起動します。)</li>
-<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_v1.10.0_Pro_JP_Complete.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
-<li>セットアップが終わったと報告されたら、Claude Code を再起動する（ウィンドウを閉じるだけでは足りないことがあります。タスクバーの右端の「^」から Claude のアイコンを右クリックして終了するか、Windows から一度サインアウトしてください）</li>
+<li>
+<p><strong>頼む</strong>:Claude Code が途中で止まらないように、プロンプト欄に次の文をそのまま送ります。</p>
+<pre><code>この指示書 `N3MemoryCore_v1.10.1_Pro_JP_Complete.md` に従って N3MemoryCore を実装してください。インストール先はこのフォルダです。前提条件の確認、コードの生成、このフォルダからのインストール、§6 の自律評価、フックの登録と確認、§7 の自動テストまで、途中で止まらず、私に確認を求めずに続けてください。作業の許可を求めたときは、私が許可したあと、続きから進めてください。すべて終えたら、Evidence Report で結果を示し、最終回答のいちばん最後で Claude Code の再起動を案内してください。私が再起動して、このセッションに「再起動しました」と送ったら、記憶が働いているかを確かめ、再起動のあとでしか確かめられない確認も自分で実行して、結果と次にすることを伝えてください。
+</code></pre>
+</li>
+<li>
+<p>セットアップが終わったと報告されたら、Claude Code を再起動する（ウィンドウを閉じるだけでは足りないことがあります。タスクバーの右端の「^」から Claude のアイコンを右クリックして終了するか、Windows から一度サインアウトしてください）</p>
+</li>
 </ol>
 <p>再起動のあとは、同じセッションを開いて「再起動しました」と送ってください。記憶が働いているかを Claude Code が確かめ、次にすることを案内します。</p>
 <p><strong>N3MC Free を使っている</strong></p>
@@ -685,7 +691,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 N3MemoryCore の場所は `&lt;N3MemoryCore のフォルダ&gt;` です。同じフォルダの `&lt;指示書のファイル名&gt;` は実装を確認するための資料として読み、作業範囲はこの依頼に従ってください。保存先は、稼働中の N3MemoryCore が実際に使っている既存の DB を確認して指定してください。既定の場所は `~/.n3mc-pro/.memory/n3memory.db` です。
 
 1. N3MemoryCore の実装、Codex のユーザー共通フック設定、既存の保存先を調べてください。使える連携スクリプトがすでにあれば再利用し、設定を変更する前にバックアップしてください。別の N3MC 版への旧フックがある場合は、二重保存を防ぐため該当する登録だけを切り替えてください。あわせて、Claude Code と Codex が同時に書き込んでも待てるように、既存の DB が SQLite の WAL モードであることと、Codex のフックの接続がロック待ちの時間(`busy_timeout`)を N3MemoryCore と同じ値で設定することを確認してください。DB の設定を変える必要があるときは、変更前に私へ確認してください。
-2. `UserPromptSubmit` で質問を、`Stop` で最終回答を保存してください。両方を同じセッション・ターン・プロジェクトにひも付け、再実行で重複しないようにしてください。保存を拒否されたターンや検出した認証情報は保存対象から外してください。また、フック内でエラーやタイムアウトが発生しても Codex 本体の会話を止めないこと(適切なタイムアウトの設定と、失敗しても本体の処理を止めない終了コード)を確認してください。
+2. `UserPromptSubmit` で質問を、`Stop` で最終回答を保存してください。両方を同じセッション・ターン・プロジェクトにひも付け、再実行で重複しないようにしてください。保存を拒否されたターンや検出した認証情報は保存対象から外してください。Codex のアプリが自分で作って送る依頼は、私の発言ではないので、質問も最終回答も保存しないでください。次の発言の提案を作らせる依頼(本文が、先頭の空白を除いて `This is an app-generated request` で始まる)と、Codex 自身の記憶のまとめ(フックの入力の `cwd` が、Codex のホーム(`CODEX_HOME`、なければ `~/.codex`)の `memories` か `memories_v2`、またはその下のフォルダ)です。このような依頼のターンは、同じターンの `Stop` が何度送られても、作業フォルダが変わっても、最終回答を保存しないようにしてください。この判定は、提案の依頼、記憶のまとめ、同じ `Stop` の再送、普通の発言の 4 つの場合を、本番の保存先を使わない試験で確かめてください。すでに保存先に入っているものがあれば件数を報告し、消す前に私へ確認してください。また、フック内でエラーやタイムアウトが発生しても Codex 本体の会話を止めないこと(適切なタイムアウトの設定と、失敗しても本体の処理を止めない終了コード)を確認してください。
 3. `SessionStart` で、同じプロジェクトの直近の履歴を新規チャットの最初の回答前に渡してください。N3MemoryCore が Claude Code で使っているプロジェクト判定、取得件数、文字数上限を再利用し、Claude Code と Codex の両方の履歴が対象に入るようにしてください。その際、本番 DB に保存済みの Claude Code 側の記録のプロジェクト名(フォルダの名前)を 1 件確認し、Codex のフックが同じフォルダで決めるプロジェクト名が、N3MemoryCore の比較の決まり(英字の大文字と小文字は区別しない)で同じプロジェクトになることを照合してください。Git のルートの判定にずれがないことも確認してください。
 4. Codex に登録した各フックの「承認」と「有効化」を別々に確認してください。新規フックの承認が必要なら、Codex CLI の `/hooks` で確認する項目名を私に伝え、承認後にテストを再開してください。
 5. 本番保存テストは、Codex デスクトップで同じプロジェクトの新規チャットを開き、通常の入力欄から識別子付きの短い質問を送って行います。あなたからデスクトップの画面を直接操作できない場合は、無理に操作を試みず、私に送ってもらう識別子付きのテスト質問文と対象プロジェクトを示して待ってください。送信完了の連絡を受けたあと、本番 DB を読み取り専用で照合し、質問と最終回答が同じ往復として保存されたこと、およびプロジェクト名が Claude Code 側の記録と同じプロジェクトになっていることを確認してください。CLI やチャット作成ツールでの実行結果だけで、デスクトップの確認を済ませないでください。
@@ -697,6 +703,7 @@ N3MemoryCore の場所は `&lt;N3MemoryCore のフォルダ&gt;` です。同じ
 - 保存先 DB のパスと、同時書き込みの設定(WAL モードとロック待ちの時間)
 - 登録した各フックの「承認」「有効化」と、失敗したときの動き(タイムアウトと終了コード)
 - プロジェクト名の照合の結果(Claude Code 側の実際の値と、Codex 側の値)
+- Codex のアプリが作った依頼を保存しないことの確認の結果(試験の結果と、すでに保存されていた件数)
 - デスクトップでの自動保存テストの結果
 - デスクトップでの履歴差し込みテストの結果(第一優先と代わりの方法のどちらで確認したか)
 </code></pre>
