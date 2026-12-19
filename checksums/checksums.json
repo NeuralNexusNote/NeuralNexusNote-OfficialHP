@@ -270,6 +270,42 @@
       "sha256": "0217e49918a9022f1d3eafb1398f28bf60625e1feac5c51cee803669a9bba091",
       "size": 411277,
       "published": "2026-12-19"
+    },
+    {
+      "product": "n3mc-pro",
+      "version": "1.10.1",
+      "lang": "EN",
+      "file": "n3mc-pro_v1.10.1_EN.zip",
+      "sha256": "3c7279d3f61c9f5988e1642b20a33c9ebb58982949a37c206062be9d004c01d1",
+      "size": 425081,
+      "published": "2026-12-19"
+    },
+    {
+      "product": "n3mcmcp-pro",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mcmcp-pro_v1.1.1_EN.zip",
+      "sha256": "9c69a8217eae9a0041a77607f600207024ba5bd5f2a290dd01652fcbb6cdb55c",
+      "size": 442137,
+      "published": "2026-12-19"
+    },
+    {
+      "product": "n3mc-pro-codex",
+      "version": "1.10.1",
+      "lang": "EN",
+      "file": "n3mc-pro-codex_v1.10.1_EN.zip",
+      "sha256": "c5f6453e45affcc8e9d4d0ae18402adcb1484f45cc18c22e5f47c0ab66136152",
+      "size": 378907,
+      "published": "2026-12-19"
+    },
+    {
+      "product": "n3mcmcp-pro-codex",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mcmcp-pro-codex_v1.1.1_EN.zip",
+      "sha256": "c291d52260ca18c235c33c6703ba5343af9f3e189c17e103366d9382866d6c5f",
+      "size": 373085,
+      "published": "2026-12-19"
     }
   ]
 }

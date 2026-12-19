@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mcmcp-pro-codex_v1.1.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mcmcp-pro-codex_v1.1.1_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v110" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.1.0</h2>
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v111" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.1.1</h2>
 <p><strong>Give Codex a memory that does not fade — and the same memory in the Codex local MCP.</strong></p>
 <p>n3mcmcp-pro-codex is a conversation memory for <strong>one person who uses both Codex and the Codex local MCP</strong>. It is N3MC Pro with an MCP entry added for Codex local MCP. "Codex local MCP" here means the ChatGPT screen of the Codex desktop app. Hooks do not run there, so it connects through the MCP entry. The memory is kept in a file on your own PC (SQLite).</p>
 <ul>
@@ -137,7 +137,7 @@
 <li><strong>Memories are kept by default; you can delete old ones by choosing a number of days.</strong> Set <code>retention_days</code> in <code>~/.n3mcmcp-pro-codex/config.json</code> (default <code>0</code> = delete nothing) to a number of days (for example <code>365</code>) and run <code>n3mcmcp-pro-codex --gc --yes</code>: records older than that are deleted. Without <code>--yes</code>, <code>n3mcmcp-pro-codex --gc</code> only counts the records that would be deleted. Nothing is deleted automatically.</li>
 <li><strong>Search stays fast as your memory grows.</strong> Above 20,000 records the search narrows the candidates with an in-memory index and then compares them exactly, so you do not have to delete old records to keep it fast. In exchange, the DB grows by about 3 KB per record.</li>
 </ul>
-<p><strong>MCP Pro v1.1.0 = N3MC Pro v1.10.0-Pro + an MCP entry.</strong>
+<p><strong>MCP Pro v1.1.1 = N3MC Pro v1.10.1-Pro + an MCP entry.</strong>
 Codex connects through <strong>hooks</strong>, exactly as in N3MC Pro. The Codex local MCP connects through <strong>MCP</strong> (the command <code>n3mcmcp-pro-codex-mcp</code>). Both reach the same memory server on your PC and the same memory.</p>
 <p>MCP Pro uses <strong>its own</strong> command (<code>n3mcmcp-pro-codex</code>), data folder (<code>~/.n3mcmcp-pro-codex</code>) and port (18529), so it can run alongside N3MC Pro. To share N3MC Pro's memory, see <a href="#sharing-memory-with-another-n3mc-on-the-same-pc-optional">Sharing memory with another N3MC on the same PC</a>.</p>
 </blockquote>
@@ -389,7 +389,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 </table></div>
 <p><strong>Recommended usage:</strong> curated knowledge and documents people read → notes; the history of your conversations → N3MemoryCore. The two work together.</p>
 <h2 id="mcp-pro-n3mc-pro-and-free">MCP Pro, N3MC Pro and Free</h2>
-<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Codex local MCP.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.10.0-Pro. If you use Codex only, N3MC Pro does the same job.</p>
+<p><strong>MCP Pro is N3MC Pro with one addition: the MCP entry for the Codex local MCP.</strong> The hooks, the server, the search and the saving rules are those of N3MC Pro v1.10.1-Pro. If you use Codex only, N3MC Pro does the same job.</p>
 <p>What Pro (and therefore MCP Pro) does that Free does not:</p>
 <ol>
 <li><strong>It recalls the current project's memories first.</strong> Free looks for the nearest memories of the whole memory, so with several projects the conversations of the project you are in can be pushed out by the others. Pro also takes the nearest memories of the current project and lets them pass a lower similarity floor. Measured on 138 questions from a real memory of about 20,000 records in several projects: the record that answers the question was among the 20 results for 92 % of the questions, against 74 % without this. (The labels were made by a model, and every answer was in the question's own project.)</li>
@@ -573,11 +573,11 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.1_EN.md</code></td>
 <td><strong>Specification (English)</strong> — give this to Codex</td>
 </tr>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.1_JP.md</code></td>
 <td>Specification (Japanese)</td>
 </tr>
 <tr>
@@ -609,7 +609,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 <td>This guide as plain text (English / Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_MCP_Pro_v1.1.0_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
+<td><code>N3MemoryCore_MCP_Pro_v1.1.1_EN.txt</code> / <code>_JP.txt</code>, <code>CHANGELOG.txt</code>, <code>PHILOSOPHY.txt</code>, <code>LICENSE.txt</code>, <code>NOTICE.txt</code>, <code>MODIFICATIONS.txt</code></td>
 <td><code>.txt</code> copies of the Markdown files, for readers without a Markdown viewer</td>
 </tr>
 <tr>
@@ -628,10 +628,16 @@ Throughout the specification file (Markdown), you'll find annotations describing
 <p><strong>New installation (no N3MemoryCore yet)</strong></p>
 <ol>
 <li><strong>Make a folder</strong>: in File Explorer, create one empty folder (for example <code>C:\Users\&lt;you&gt;\n3mc-mcp-pro</code>). The code is generated in this folder and stays in use after setup; do not delete or move it later.</li>
-<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code> into that folder (put nothing else in it).</li>
+<li><strong>Put the specification in it</strong>: copy the downloaded specification <code>N3MemoryCore_MCP_Pro_v1.1.1_EN.md</code> into that folder (put nothing else in it).</li>
 <li><strong>Open that folder as a workspace in Codex</strong>.</li>
-<li><strong>Ask</strong>: in the prompt box, send "Please implement N3MemoryCore according to the specification <code>N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code>."</li>
-<li>Quit Codex completely, open it again and review and trust the registered hooks in Settings → Hooks (CLI: <code>/hooks</code>).</li>
+<li>
+<p><strong>Ask</strong>: Codex may stop partway on a short request, so send this text in the prompt box as it is.</p>
+<pre><code>Implement N3MemoryCore MCP Pro for Codex according to the specification `N3MemoryCore_MCP_Pro_v1.1.1_EN.md`. The installation folder is this folder. Carry out the prerequisite checks, the code generation, the installation from this folder, the registration and check of the 3 hooks, the registration and check of the Codex local MCP entry, and the tests that can run before the hooks are trusted, without stopping partway and without asking me to confirm. When everything is ready, end your final answer by asking me to restart Codex and naming the 3 hooks to trust. After I restart Codex, trust the hooks and send "I restarted" in this session, run the checks of §6 and the automated tests of §7 yourself, including the test inputs and the verification commands, and report the results in the Evidence Report.
+</code></pre>
+</li>
+<li>
+<p>Quit Codex completely, open it again and review and trust the registered hooks in Settings → Hooks (CLI: <code>/hooks</code>).</p>
+</li>
 <li>To use MCP, check the registration below.</li>
 </ol>
 <p>After the restart, open the same session and send "I restarted". Codex checks that memory works and tells you what to do next.</p>
@@ -781,6 +787,33 @@ N3MC_PROJECT = &quot;N3MC_Codex&quot;
 </ul>
 <p>Projects, <code>#tag</code> entities, per-record delete and MCP access are already part of MCP Pro. PostgreSQL storage is a separate N3MC product, so it is not an extension to build here.</p>
 <p>Just load the specification into Codex and say what you want to add.</p>
+<h2 id="appendix-connecting-claude-code-to-n3mc">Appendix: Connecting Claude Code to N3MC</h2>
+<p>You can also connect Claude Code (Anthropic's coding agent) to the N3MemoryCore you use in Codex. With Claude Code's hooks, Claude Code conversations are saved to the same memory, and a new session starts with the recent history of the same project.</p>
+<ul>
+<li>This connection is outside the scope of the specification. Claude Code builds the integration scripts by reading the N3MemoryCore code, so it has not been verified as part of the product.</li>
+<li>Do it after N3MemoryCore is installed in Codex and working.</li>
+<li>In Claude Code, send the following text, replacing each <code>&lt;…&gt;</code> with your own values.</li>
+</ul>
+<pre><code>Connect Claude Code on this PC to the N3MemoryCore I use in Codex. Carry out everything from registering the hooks for all projects to a connection test in a new Claude Code session.
+
+N3MemoryCore is in `&lt;N3MemoryCore folder&gt;`. Read `&lt;specification file name&gt;` in the same folder as a reference for checking the implementation; follow this request for the scope of the work. For the storage, check the existing DB that the running N3MemoryCore actually uses, and use it. The default location is `~/.n3mcmcp-pro-codex/.memory/n3memory.db`.
+
+1. Examine the N3MemoryCore implementation, Claude Code's user-level hook settings (`~/.claude/settings.json`) and the existing storage. If a usable integration script already exists, reuse it, and back up any settings before changing them. If there are old hooks for another N3MC edition, switch only those registrations, so that nothing is saved twice. Also, so that Codex and Claude Code can write at the same time and wait for each other, confirm that the existing DB is in SQLite's WAL mode and that the connection of the Claude Code hooks sets the lock wait (`busy_timeout`) to the same value as N3MemoryCore. If a setting of the DB has to be changed, ask me before changing it.
+2. Save the question at `UserPromptSubmit` and the final answer at `Stop`. Link both to the same session, turn and project, and make sure running them again creates no duplicates. If Claude Code's hook input has no turn ID, create one at `UserPromptSubmit`, remember it per session, and use it at the `Stop` of the same turn. Do not save turns whose saving was refused, or credentials that were detected. Also confirm that an error or a timeout inside a hook does not stop the Claude Code conversation (a suitable timeout setting, and an exit status that does not stop Claude Code on failure).
+3. At `SessionStart`, pass the recent history of the same project to the model before the first answer of a new session. Reuse the project detection, the number of records and the character limit that N3MemoryCore uses in Codex, so that the history from both Codex and Claude Code is included. While doing so, look at the project name (a folder name) of one record that Codex saved in the live DB, and check that the project name the Claude Code hook determines in the same folder is the same project under N3MemoryCore's comparison rule (ASCII upper and lower case are not distinguished). Also check that the Git root is determined the same way.
+4. Check that each hook registered in Claude Code is enabled. If Claude Code has to be restarted to read the settings again, tell me so, and resume the test after the restart.
+5. The live save test is done by opening a new session in the same project in Claude Code and sending a short question with an identifier from the normal input box. If you cannot open a new session and send it yourself, do not try to; show me the test question with its identifier and the project to use, and wait. After I tell you it was sent, check the live DB read-only and confirm that the question and the final answer were saved as the same exchange, and that the project name is the same project as the records from Codex. Do not count results of commands run in this conversation as the check of the new session.
+6. In the same project, make sure exchanges with answers from both Codex and Claude Code are eligible for injection, then open another new session in Claude Code for the injection test. If there are not enough exchanges to check, run a short test conversation in each app and let the normal hooks save them (here too, if you cannot send it yourself, show me the test question to send and wait). Do not paste history into the test question. Verify in this order of preference:
+   - First choice: compare the new session's record (its transcript) with the live N3MemoryCore DB, and confirm directly that the questions and answers from both Codex and Claude Code reached the model before the first answer.
+   - Alternative (only when the injected text cannot be read from the session's record): check the hook's own record (the number of exchanges injected, their identifiers and the character count), and also ask a test question that makes the model answer with only the identifier of the preceding test. Always record which of the two ways was used.
+
+Finally, report the following. If anything is unverified, state how far it was verified.
+- The path of the storage DB, and its settings for concurrent writes (WAL mode and the lock wait)
+- For each registered hook: whether it is enabled, and its behaviour on failure (timeout and exit status)
+- The result of the project-name check (the actual value on the Codex side and the value on the Claude Code side)
+- The result of the automatic save test in a new session
+- The result of the history injection test in a new session (and whether the first choice or the alternative was used)
+</code></pre>
     </div>
 
     <div class="btn-row">
