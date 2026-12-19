@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro-codex_v1.1.1_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v110" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.1.0</h2>
+<h2 id="n3memorycore-mcp-pro-n3mcmcp-pro-codex-v111" class="readme-title">N3MemoryCore MCP Pro (n3mcmcp-pro-codex) v1.1.1</h2>
 <p><strong>Codex に、消えない記憶を。同じ記憶を、Codex のローカル MCP でも。</strong></p>
 <p>n3mcmcp-pro-codex は、<strong>Codex と Codex のローカル MCP の両方を使う個人</strong>のための、会話の記憶です。N3MC Pro に、Codex のローカル MCP のための MCP の入口を足したものです。「Codex のローカル MCP」は、Codex デスクトップの ChatGPT の画面のことです。この画面ではフックが動かないので、MCP の入口でつなぎます。記憶は、あなたの PC のファイル（SQLite）に置きます。</p>
 <ul>
@@ -137,7 +137,7 @@
 <li><strong>記憶は消えません（既定）。古い記憶は、日数を決めて消せます。</strong> <code>~/.n3mcmcp-pro-codex/config.json</code> の <code>retention_days</code>（既定 <code>0</code> = 消さない）に日数（例：<code>365</code>）を書き、<code>n3mcmcp-pro-codex --gc --yes</code> を実行すると、その日数より古い記録が消えます。<code>--yes</code> を付けずに <code>n3mcmcp-pro-codex --gc</code> を実行すると、消える件数を数えるだけで、何も消しません。自動では消えません。</li>
 <li><strong>記録が増えても、検索は速いままです。</strong> 記録が 2 万件を超えると、メモリ上の索引で候補を絞ってから正確に比べます。速さのために古い記録を消す必要はありません。その代わり、DB は 1 件あたり約 3 KB 大きくなります。</li>
 </ul>
-<p><strong>MCP Pro v1.1.0 = N3MC Pro v1.10.0-Pro + MCP の入口</strong>です。
+<p><strong>MCP Pro v1.1.1 = N3MC Pro v1.10.1-Pro + MCP の入口</strong>です。
 Codex は、N3MC Pro と同じく<strong>フック</strong>でつなぎます。Codex のローカル MCP は <strong>MCP</strong>（コマンド <code>n3mcmcp-pro-codex-mcp</code>）でつなぎます。どちらも、PC の中の同じ記憶サーバーと同じ記憶に届きます。</p>
 <p>MCP Pro は、N3MC Pro と<strong>別の</strong>コマンド（<code>n3mcmcp-pro-codex</code>）、データフォルダ（<code>~/.n3mcmcp-pro-codex</code>）、ポート（18529）を使います。そのため、N3MC Pro と並べて使えます。N3MC Pro の記憶を共有するときは、<a href="#同じ-pc-のほかの-n3mc-と記憶を共有する任意">同じ PC のほかの N3MC と記憶を共有する</a>をご覧ください。</p>
 </blockquote>
@@ -386,7 +386,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 </table></div>
 <p><strong>推奨の使い分け：</strong> 整理した知識や人も読む資料はノートに、会話の経緯は N3MemoryCore に。両方を一緒に使えます。</p>
 <h2 id="mcp-pron3mc-profree">MCP Pro・N3MC Pro・Free</h2>
-<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Codex のローカル MCP のための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.10.0-Pro のものです。Codex だけで使うなら、N3MC Pro でも同じ働きをします。</p>
+<p><strong>MCP Pro は、N3MC Pro に 1 つだけ足したものです。足したのは、Codex のローカル MCP のための MCP の入口です。</strong> フック、サーバー、検索と保存の決まりは、N3MC Pro v1.10.1-Pro のものです。Codex だけで使うなら、N3MC Pro でも同じ働きをします。</p>
 <p>Pro（つまり MCP Pro も）にあって、Free にない点が 3 つあります。</p>
 <ol>
 <li><strong>今のプロジェクトの記憶を優先して思い出します。</strong> Free 版は、記憶全体から近いものを探します。プロジェクトが複数あると、作業中のプロジェクトの会話が、ほかのプロジェクトの記憶に押し出されることがあります。Pro は、今のプロジェクトの近い記憶も別に取り、その記憶には低い類似度の下限を使います。複数のプロジェクトを含む約 2 万件の実際の記憶で、138 問を測りました。質問に答える記録が 20 件の結果に入った率は、この仕組みがないと 74 %、あると 92 % でした。（ラベルはモデルが付けたもので、答えはすべて質問と同じプロジェクトにありました。）</li>
@@ -570,11 +570,11 @@ _If several versions of the same content appear, the one with the newest `saved`
 </thead>
 <tbody>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.1_JP.md</code></td>
 <td><strong>指示書（日本語）</strong> — これを Codex に渡します</td>
 </tr>
 <tr>
-<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.0_EN.md</code></td>
+<td><code>docs_markdown/N3MemoryCore_MCP_Pro_v1.1.1_EN.md</code></td>
 <td>指示書（英語）</td>
 </tr>
 <tr>
@@ -606,7 +606,7 @@ _If several versions of the same content appear, the one with the newest `saved`
 <td>この案内のテキスト版（日本語 / 英語）</td>
 </tr>
 <tr>
-<td><code>N3MemoryCore_MCP_Pro_v1.1.0_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
+<td><code>N3MemoryCore_MCP_Pro_v1.1.1_JP.txt</code> / <code>_EN.txt</code>、<code>CHANGELOG.txt</code>、<code>PHILOSOPHY.txt</code>、<code>LICENSE.txt</code>、<code>NOTICE.txt</code>、<code>MODIFICATIONS.txt</code></td>
 <td>Markdown を読めない人のための、<code>.txt</code> の写し</td>
 </tr>
 <tr>
@@ -625,10 +625,16 @@ _If several versions of the same content appear, the one with the newest `saved`
 <p><strong>新しく入れる（N3MemoryCore をまだ使っていない）</strong></p>
 <ol>
 <li><strong>フォルダを作る</strong>:エクスプローラーで、空のフォルダを 1 つ作ります(例:<code>C:\Users\&lt;あなたの名前&gt;\n3mc-mcp-pro</code>)。コードはこのフォルダに作られ、セットアップのあとも使い続けます。あとで消したり動かしたりしないでください。</li>
-<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
+<li><strong>指示書を入れる</strong>:ダウンロードした指示書 <code>N3MemoryCore_MCP_Pro_v1.1.1_JP.md</code> を、そのフォルダに入れます(このフォルダには、指示書のほかに何も入れません)。</li>
 <li><strong>そのフォルダを Codex で開く</strong>。</li>
-<li><strong>頼む</strong>:プロンプト欄に「この指示書 <code>N3MemoryCore_MCP_Pro_v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と書いて送ります。</li>
-<li>Codex を完全に終了して起動し直し、Settings → Hooks（CLI は <code>/hooks</code>）で登録したフックを確認して信頼します。</li>
+<li>
+<p><strong>頼む</strong>:Codex は短い依頼だと途中で止まることがあるので、プロンプト欄に次の文をそのまま送ります。</p>
+<pre><code>この指示書 `N3MemoryCore_MCP_Pro_v1.1.1_JP.md` に従って、N3MemoryCore MCP Pro Codex版を実装してください。インストール先はこのフォルダです。前提条件の確認、コードの生成、このフォルダからのインストール、フック 3 件の登録と確認、Codex のローカル MCP への登録と確認、信頼の前に実行できるテストまで、途中で止まらず、私に確認を求めずに続けてください。準備が整ったら、最終回答の末尾で Codex の再起動と、信頼するフック 3 件を案内してください。私が再起動してフックを信頼し、このセッションに「再起動しました」と送ったら、§6 の確認と §7 の自動テストを、テスト用の入力と確認コマンドも含めて自分で実行し、Evidence Report で結果を報告してください。
+</code></pre>
+</li>
+<li>
+<p>Codex を完全に終了して起動し直し、Settings → Hooks（CLI は <code>/hooks</code>）で登録したフックを確認して信頼します。</p>
+</li>
 <li>MCP を利用する場合は下の登録手順を確認します。</li>
 </ol>
 <p>再起動のあとは、同じセッションを開いて「再起動しました」と送ってください。記憶が働いているかを Codex が確かめ、次にすることを案内します。</p>
@@ -778,6 +784,33 @@ N3MC_PROJECT = &quot;N3MC_Codex&quot;
 </ul>
 <p>プロジェクト、<code>#タグ</code> のエンティティ、1 件ごとの削除、MCP からの利用は、すでに MCP Pro に入っています。PostgreSQL への保存は別の N3MC 製品なので、ここで作る拡張ではありません。</p>
 <p>指示書をCodexに読ませて「○○を追加して」と伝えるだけです。</p>
+<h2 id="付録-claude-code-から-n3mc-に接続する">付録: Claude Code から N3MC に接続する</h2>
+<p>Codex で使っている N3MemoryCore に、Claude Code(Anthropic のコーディングエージェント)をつなぐこともできます。Claude Code のフックで、Claude Code の会話も同じ記憶に保存し、新しいセッションの始めに、同じプロジェクトの直近の履歴を渡します。</p>
+<ul>
+<li>この接続は指示書の範囲の外です。連携のスクリプトは Claude Code が N3MemoryCore のコードを読んで作るので、製品としては確かめていません。</li>
+<li>N3MemoryCore を Codex に入れ、動いていることを確かめてから行います。</li>
+<li>Claude Code で次の文を送ります。<code>&lt;…&gt;</code> は自分の環境に置き換えます。</li>
+</ul>
+<pre><code>この PC の Claude Code を、普段 Codex で使っている N3MemoryCore に接続してください。全プロジェクト共通のフックの登録から、Claude Code の新しいセッションでの接続テストまで実行してください。
+
+N3MemoryCore の場所は `&lt;N3MemoryCore のフォルダ&gt;` です。同じフォルダの `&lt;指示書のファイル名&gt;` は実装を確認するための資料として読み、作業範囲はこの依頼に従ってください。保存先は、稼働中の N3MemoryCore が実際に使っている既存の DB を確認して指定してください。既定の場所は `~/.n3mcmcp-pro-codex/.memory/n3memory.db` です。
+
+1. N3MemoryCore の実装、Claude Code のユーザー共通のフックの設定(`~/.claude/settings.json`)、既存の保存先を調べてください。使える連携スクリプトがすでにあれば再利用し、設定を変更する前にバックアップしてください。別の N3MC 版への旧フックがある場合は、二重保存を防ぐため該当する登録だけを切り替えてください。あわせて、Codex と Claude Code が同時に書き込んでも待てるように、既存の DB が SQLite の WAL モードであることと、Claude Code のフックの接続がロック待ちの時間(`busy_timeout`)を N3MemoryCore と同じ値で設定することを確認してください。DB の設定を変える必要があるときは、変更前に私へ確認してください。
+2. `UserPromptSubmit` で質問を、`Stop` で最終回答を保存してください。両方を同じセッション・ターン・プロジェクトにひも付け、再実行で重複しないようにしてください。Claude Code のフックの入力にターンの ID がなければ、`UserPromptSubmit` で作ってセッションごとに覚え、同じターンの `Stop` で使ってください。保存を拒否されたターンや検出した認証情報は保存対象から外してください。また、フック内でエラーやタイムアウトが発生しても Claude Code 本体の会話を止めないこと(適切なタイムアウトの設定と、失敗しても本体の処理を止めない終了コード)を確認してください。
+3. `SessionStart` で、同じプロジェクトの直近の履歴を新しいセッションの最初の回答前に渡してください。N3MemoryCore が Codex で使っているプロジェクト判定、取得件数、文字数上限を再利用し、Codex と Claude Code の両方の履歴が対象に入るようにしてください。その際、本番 DBに保存済みの Codex 側の記録のプロジェクト名(フォルダの名前)を 1 件確認し、Claude Code のフックが同じフォルダで決めるプロジェクト名が、N3MemoryCore の比較の決まり(英字の大文字と小文字は区別しない)で同じプロジェクトになることを照合してください。Git のルートの判定にずれがないことも確認してください。
+4. Claude Code に登録した各フックが有効になっていることを確認してください。設定を読み直すために Claude Code の再起動が要るときは、私にそう伝え、再起動のあとでテストを再開してください。
+5. 本番保存テストは、Claude Code で同じプロジェクトの新しいセッションを開き、通常の入力欄から識別子付きの短い質問を送って行います。あなたが新しいセッションを開いて送ることができない場合は、無理に試みず、私に送ってもらう識別子付きのテスト質問文と対象プロジェクトを示して待ってください。送信完了の連絡を受けたあと、本番 DB を読み取り専用で照合し、質問と最終回答が同じ往復として保存されたこと、およびプロジェクト名が Codex 側の記録と同じプロジェクトになっていることを確認してください。この会話の中で実行したコマンドの結果だけで、新しいセッションの確認を済ませないでください。
+6. 同じプロジェクトで Codex と Claude Code の回答付きの往復を差し込み対象に揃えてから、Claude Code でもう一つ新しいセッションを開いて差し込みテストを行ってください。確認用の往復が足りなければ、各アプリから短いテスト会話を実行し、通常のフックで保存してください(ここでも自分で送れない場合は、私に実行してもらうテスト質問文を示して待ってください)。テスト質問には履歴本文を貼り付けないでください。確認は次の優先順で行ってください。
+   - 第一優先: 新しいセッションの記録(トランスクリプト)とN3MemoryCore の本番 DBを照合し、Codex と Claude Code 両方の質問と回答が最初の回答前にモデルへ渡ったことを直接確認する。
+   - 代わりの方法(セッションの記録から差し込みの本文を取り出せない場合だけ): フック側の記録(差し込んだ件数・識別子・文字数)の確認と、テスト質問で直前のテスト識別子だけをモデルに答えさせる確認を、両方行う。どちらの方法で確認したかを必ず記録する。
+
+最後に、次の項目を報告してください。未確認の項目があれば、どこまで確認できたか明記してください。
+- 保存先 DB のパスと、同時書き込みの設定(WAL モードとロック待ちの時間)
+- 登録した各フックの有効化と、失敗したときの動き(タイムアウトと終了コード)
+- プロジェクト名の照合の結果(Codex 側の実際の値と、Claude Code 側の値)
+- 新しいセッションでの自動保存テストの結果
+- 新しいセッションでの履歴差し込みテストの結果(第一優先と代わりの方法のどちらで確認したか)
+</code></pre>
     </div>
 
     <div class="btn-row">
