@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      This is the same README as the one in <code>n3mc-pro-pg-team-codex_v1.1.0_EN.zip</code>.
+      This is the same README as the one in <code>n3mc-pro-pg-team-codex_v1.1.1_EN.zip</code>.
       The files it mentions, such as LICENSE and the specification, are in the Zip.
     </p>
     <div class="readme">
-<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-team-codex-v110" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg-team-codex) v1.1.0</h2>
+<h2 id="n3memorycore-pro-on-postgresql-n3mc-pro-pg-team-codex-v111" class="readme-title">N3MemoryCore Pro on PostgreSQL (n3mc-pro-pg-team-codex) v1.1.1</h2>
 <p><strong>A lasting memory for your team's Codex. When the person in charge changes, the decisions and their reasons can still be recalled.</strong></p>
 <p>The Codex edition records conversations through Codex hooks.</p>
 <p>n3mc-pro-pg-team-codex is a conversation memory for <strong>a team inside one company that uses Codex</strong>. One server in the company LAN keeps every member's memory in PostgreSQL.</p>
@@ -301,11 +301,11 @@ Codex ── hooks, n3mc-pg-team-codex ──HTTPS (member key)──▶ Caddy :
 </thead>
 <tbody>
 <tr>
-<td><code>n3mc-pro-pg-team-codex-v1.1.0_EN.md</code></td>
+<td><code>n3mc-pro-pg-team-codex-v1.1.1_EN.md</code></td>
 <td>The specification (English) — give this file to Codex</td>
 </tr>
 <tr>
-<td><code>n3mc-pro-pg-team-codex-v1.1.0_JP.md</code></td>
+<td><code>n3mc-pro-pg-team-codex-v1.1.1_JP.md</code></td>
 <td>The specification (Japanese)</td>
 </tr>
 <tr>
@@ -313,7 +313,7 @@ Codex ── hooks, n3mc-pg-team-codex ──HTTPS (member key)──▶ Caddy :
 <td>This document (English / Japanese)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG-Team_OperationGuide_v1.1.0_EN.md</code> / <code>_JP.md</code></td>
+<td><code>N3MC-PG-Team_OperationGuide_v1.1.1_EN.md</code> / <code>_JP.md</code></td>
 <td>Operation guide (adding members, daily operation, handover; English / Japanese)</td>
 </tr>
 <tr>
@@ -337,11 +337,44 @@ Codex ── hooks, n3mc-pg-team-codex ──HTTPS (member key)──▶ Caddy :
 <p>The Markdown files are in <code>docs_markdown/</code>. A <code>.txt</code> copy of each, for readers without a Markdown viewer, is next to this file. <code>Read_ReadMeFirst.txt</code> and <code>Read_最初にお読みください.txt</code> are the same text as <code>README.md</code> and <code>README_JP.md</code>.</p>
 <h2 id="getting-started">Getting started</h2>
 <ol>
-<li><strong>Server</strong>: put the specification in an empty folder, open Codex there and ask "Please implement N3MemoryCore according to the specification <code>n3mc-pro-pg-team-codex-v1.1.0_EN.md</code>." When the code is generated, build the server with §3.10 of the specification and create the team and the members with §3.11.</li>
-<li><strong>Acceptance</strong>: run the Evidence Report and the "Team acceptance test" of §6.</li>
+<li>
+<p><strong>Server</strong>: put the specification in an empty folder, open Codex there and send the text below as it is (Codex may stop partway on a short request). After generating the code, Codex builds the server with §3.10 of the specification and creates the team and the members with §3.11.</p>
+<pre><code>Implement N3MemoryCore according to the specification `n3mc-pro-pg-team-codex-v1.1.1_EN.md`. As §2 says, check that the LICENSE and NOTICE from the distribution are directly in the output folder. If they are not here, find them in the distribution I was given and copy them without changing their content. If they cannot be found, report the missing files and continue the setup and tests that can run. Until the originals are in place, hold back the member ZIP of §3.10 and the checks that need those files. Carry out the code generation, the server build of §3.10, the creation of the team and the members of §3.11, and the Evidence Report and the "Team acceptance test" of §6, without stopping partway and without asking me to confirm. Do not run commands that print a password or a key; for those, show me the steps to run in my own terminal and wait. I will also run `--connect`, which takes the key, in my own terminal: show me that command, wait, and continue after I send "Connected". When everything is done, show the results in the Evidence Report, and at the very end of your final answer tell me how to restart Codex and name the three hooks to trust. After I restart Codex, trust the hooks and send "I restarted" in this session, run yourself the tests that can only be done after the restart, and tell me the results and what to do next.
+</code></pre>
+</li>
+<li>
+<p><strong>Acceptance</strong>: run the Evidence Report and the "Team acceptance test" of §6.</p>
+</li>
 <li><strong>Members' PCs</strong>: the operator builds the member ZIP with <code>python deploy/build-member-package.py n3mc-member.zip</code> (it holds none of the server's secrets or settings) and hands the ZIP, the specification, <code>team-ca.crt</code> and the server name to each member. Each key is handed over separately, by a safe route. In the folder where the ZIP is extracted, the member asks Codex to set it up as §3.14 describes. Type your key into <code>n3mc-pg-team-codex --connect</code> in your own terminal, never into the Codex conversation. After connecting, send “Connected” to Codex so it can verify the connection and hook registration. Follow its instructions to reopen Codex, then trust and enable the three hooks.</li>
 </ol>
 <p>The full steps are in "Setup" of the specification. Also read "Appendix: Recommended Development Workflow" at its end.</p>
+<h2 id="appendix-connecting-claude-code-to-n3mc">Appendix: Connecting Claude Code to N3MC</h2>
+<p>You can also connect Claude Code (Anthropic's coding agent) to the N3MemoryCore you use in Codex. With Claude Code's hooks, Claude Code conversations are saved to the same memory, and a new session starts with the recent history of the same project.</p>
+<ul>
+<li>This connection is outside the scope of the specification. Claude Code builds the integration scripts by reading the N3MemoryCore code, so it has not been verified as part of the product.</li>
+<li>Do it after N3MemoryCore is installed in Codex and working.</li>
+<li>In Claude Code, send the following text, replacing each <code>&lt;…&gt;</code> with your own values.</li>
+</ul>
+<pre><code>Connect Claude Code on this PC to the N3MemoryCore I use in Codex. Carry out everything from registering the hooks for all projects to a connection test in a new Claude Code session.
+
+N3MemoryCore is in `&lt;N3MemoryCore folder&gt;`. Read `&lt;specification file name&gt;` in the same folder as a reference for checking the implementation; follow this request for the scope of the work. The storage is the server the running N3MemoryCore actually sends to. Check this PC's connection settings (`~/.n3mc-pg-team-codex`), and have the Claude Code hooks save to the same server over the same connection as the Codex hooks. Do not display the key value or copy it anywhere else.
+
+1. Examine the N3MemoryCore implementation, Claude Code's user-level hook settings (`~/.claude/settings.json`) and the existing connection. If a usable integration script already exists, reuse it, and back up any settings before changing them. If there are old hooks for another N3MC edition, switch only those registrations, so that nothing is saved twice.
+2. Save the question at `UserPromptSubmit` and the final answer at `Stop`. Link both to the same session, turn and project, and make sure running them again creates no duplicates. If Claude Code's hook input has no turn ID, create one at `UserPromptSubmit`, remember it per session, and use it at the `Stop` of the same turn. Do not save turns whose saving was refused, or credentials that were detected. Save the Claude Code conversations as your private records, as the Codex hooks do; do not share them with the team. Also confirm that an error or a timeout inside a hook does not stop the Claude Code conversation (a suitable timeout setting, and an exit status that does not stop Claude Code on failure).
+3. At `SessionStart`, pass the recent history of the same project to the model before the first answer of a new session. Reuse the project detection, the number of records and the character limit that N3MemoryCore uses in Codex, so that the history from both Codex and Claude Code is included. While doing so, look at the project name (a folder name) of one record that Codex saved on the server, and check that the project name the Claude Code hook determines in the same folder is the same project under N3MemoryCore's comparison rule (ASCII upper and lower case are not distinguished). Also check that the Git root is determined the same way.
+4. Check that each hook registered in Claude Code is enabled. If Claude Code has to be restarted to read the settings again, tell me so, and resume the test after the restart.
+5. The live save test is done by opening a new session in the same project in Claude Code and sending a short question with an identifier from the normal input box. If you cannot open a new session and send it yourself, do not try to; show me the test question with its identifier and the project to use, and wait. After I tell you it was sent, check the records on the server read-only with `n3mc-pg-team-codex --search` and `n3mc-pg-team-codex --show-turn` and confirm that the question and the final answer were saved as the same exchange, and that the project name is the same project as the records from Codex. Do not count results of commands run in this conversation as the check of the new session.
+6. In the same project, make sure exchanges with answers from both Codex and Claude Code are eligible for injection, then open another new session in Claude Code for the injection test. If there are not enough exchanges to check, run a short test conversation in each app and let the normal hooks save them (here too, if you cannot send it yourself, show me the test question to send and wait). Do not paste history into the test question. Verify in this order of preference:
+   - First choice: compare the new session's record (its transcript) with the records on the server, and confirm directly that the questions and answers from both Codex and Claude Code reached the model before the first answer.
+   - Alternative (only when the injected text cannot be read from the session's record): check the hook's own record (the number of exchanges injected, their identifiers and the character count), and also ask a test question that makes the model answer with only the identifier of the preceding test. Always record which of the two ways was used.
+
+Finally, report the following. If anything is unverified, state how far it was verified.
+- The storage server (without the key value)
+- For each registered hook: whether it is enabled, and its behaviour on failure (timeout and exit status)
+- The result of the project-name check (the actual value on the Codex side and the value on the Claude Code side)
+- The result of the automatic save test in a new session
+- The result of the history injection test in a new session (and whether the first choice or the alternative was used)
+</code></pre>
     </div>
 
     <div class="btn-row">

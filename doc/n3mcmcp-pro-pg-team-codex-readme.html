@@ -58,11 +58,11 @@
 
   <div class="legal-wrap">
     <p class="readme-note">
-      BOOTH で販売中の <code>n3mcmcp-pro-pg-team-codex_v1.1.0_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
+      BOOTH で販売中の <code>n3mcmcp-pro-pg-team-codex_v1.1.1_JP.zip</code> に入っている README(<code>Read_最初にお読みください.txt</code>)と同じ中身です。
       文中の LICENSE・指示書などのファイルは、Zip に入っています。
     </p>
     <div class="readme">
-<h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-codex-v110" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team-codex) v1.1.0</h2>
+<h2 id="n3memorycore-mcp-pro-on-postgresql-n3mcmcp-pro-pg-team-codex-v111" class="readme-title">N3MemoryCore MCP Pro on PostgreSQL (n3mcmcp-pro-pg-team-codex) v1.1.1</h2>
 <p><strong>チームの Codex と Codex のローカル MCP に、消えない記憶を。担当が替わっても、決定とその理由を取り出せます。</strong></p>
 <p>Codex 版は、Codex のフックで会話を記録します。</p>
 <p>n3mcmcp-pro-pg-team-codex は、<strong>Codex を使う 1 社の中のチーム</strong>のための、会話の記憶です。n3mc-pro-pg-team-codex に、<strong>Codex のローカル MCP から同じ記憶を使う MCP の入口</strong>を足したものです。「Codex のローカル MCP」は、Codex デスクトップの ChatGPT の画面のことです。この画面ではフックが動かないので、MCP の入口でつなぎます。社内の LAN に置くサーバー 1 台に、メンバー全員の記憶を PostgreSQL で保存します。</p>
@@ -317,11 +317,11 @@ Codex ── フック・n3mc-pg-codex ──HTTPS(メンバーの鍵)──▶ 
 </thead>
 <tbody>
 <tr>
-<td><code>n3mcmcp-pro-pg-team-codex-v1.1.0_JP.md</code></td>
+<td><code>n3mcmcp-pro-pg-team-codex-v1.1.1_JP.md</code></td>
 <td>指示書(日本語) — このファイルを Codex に渡します</td>
 </tr>
 <tr>
-<td><code>n3mcmcp-pro-pg-team-codex-v1.1.0_EN.md</code></td>
+<td><code>n3mcmcp-pro-pg-team-codex-v1.1.1_EN.md</code></td>
 <td>指示書(英語)</td>
 </tr>
 <tr>
@@ -329,7 +329,7 @@ Codex ── フック・n3mc-pg-codex ──HTTPS(メンバーの鍵)──▶ 
 <td>この文書(日本語 / 英語)</td>
 </tr>
 <tr>
-<td><code>N3MC-PG-Team_OperationGuide_v1.1.0_JP.md</code> / <code>_EN.md</code></td>
+<td><code>N3MC-PG-Team_OperationGuide_v1.1.1_JP.md</code> / <code>_EN.md</code></td>
 <td>運用ガイド(メンバーの追加、日常の運用、引き継ぎ。日本語 / 英語)</td>
 </tr>
 <tr>
@@ -353,11 +353,44 @@ Codex ── フック・n3mc-pg-codex ──HTTPS(メンバーの鍵)──▶ 
 <p>Markdown のファイルは <code>docs_markdown/</code> にあります。Markdown を読めない人のための <code>.txt</code> の写しは、このファイルと同じ場所にあります。<code>Read_最初にお読みください.txt</code> と <code>Read_ReadMeFirst.txt</code> は、<code>README_JP.md</code> と <code>README.md</code> と同じ文です。</p>
 <h2 id="始め方">始め方</h2>
 <ol>
-<li><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Codex を開いて「この指示書 <code>n3mcmcp-pro-pg-team-codex-v1.1.0_JP.md</code> に従って N3MemoryCore を実装してください」と頼みます。Codex がコードを作ったら、指示書の §3.10 の手順でサーバーを構築し、§3.11 でチームとメンバーを作ります。</li>
-<li><strong>受け入れ試験</strong>: 指示書の §6 の検証レポートと「チームの受け入れテスト」を実行します。</li>
-<li><strong>メンバーの PC</strong>: 運用者が <code>python deploy/build-member-package.py n3mc-member.zip</code> でメンバー用の ZIP を作り(サーバーの秘密や設定は入りません)、ZIP、指示書、<code>team-ca.crt</code>、サーバーの名前を各メンバーに渡します。鍵は、1 人ずつ、別の安全な方法で渡します。メンバーは ZIP を展開したフォルダで、Codex に §3.14 のとおりの設定を頼みます。Codex のローカル MCP への登録(§4.6)も、このとき Codex が行います。鍵は、Codex の会話に貼らず、自分のターミナルで <code>n3mc-pg-codex --connect</code> に入力します。接続後に Codex へ「Connected」と送り、接続とフックの登録を確認してもらいます。案内に従い Codex を開き直し、フック 3 件を信頼して有効にします。</li>
+<li>
+<p><strong>サーバー</strong>: 空のフォルダに指示書を入れ、そのフォルダで Codex を開いて、次の文をそのまま送ります(Codex は短い依頼だと途中で止まることがあります)。Codex は、コードを作ったあと、指示書の §3.10 の手順でサーバーを構築し、§3.11 でチームとメンバーを作ります。</p>
+<pre><code>この指示書 `n3mcmcp-pro-pg-team-codex-v1.1.1_JP.md` に従って N3MemoryCore を実装してください。§2 に従い、配布元の LICENSE と NOTICE が生成先の直下にあることを確認してください。手元になければ、渡された配布物から探して内容を変えずにコピーしてください。見つからない場合は、欠けているファイルを報告し、実行できるセットアップと試験を続けてください。原本がそろうまで、§3.10 のメンバー配布 ZIP の作成と、そのファイルが必要な確認を保留してください。コードの生成、§3.10 のサーバーの構築、§3.11 のチームとメンバーの作成、§6 の Evidence Report と「チームの受け入れテスト」まで、途中で止まらず、私に確認を求めずに続けてください。パスワードやキーを表示するコマンドは実行せず、私が自分のターミナルで実行する手順を示して待ってください。キーを入れる `--connect` も私が自分のターミナルで実行するので、そのコマンドを示して待ち、私が「接続しました」と送ってから続けてください。すべて終えたら、Evidence Report で結果を示し、最終回答のいちばん最後で Codex の再起動と、信頼するフック 3 件を案内してください。私が再起動してフックを信頼し、このセッションに「再起動しました」と送ったら、再起動のあとでしか確かめられないテストを自分で実行して、結果と次にすることを伝えてください。
+</code></pre>
+</li>
+<li>
+<p><strong>受け入れ試験</strong>: 指示書の §6 の検証レポートと「チームの受け入れテスト」を実行します。</p>
+</li>
+<li><strong>メンバーの PC</strong>: 運用者が <code>python deploy/build-member-package.py n3mc-member.zip</code> でメンバー用の ZIP を作り(サーバーの秘密や設定は入りません)、ZIP、指示書、<code>team-ca.crt</code>、サーバーの名前を各メンバーに渡します。鍵は、1 人ずつ、別の安全な方法で渡します。メンバーは ZIP を展開したフォルダで、Codex に §3.14 のとおりの設定を頼みます。Codex のローカル MCP への登録(§4.6)も、このとき Codex が行います。鍵は、Codex の会話に貼らず、自分のターミナルで <code>n3mc-pg-codex --connect</code> に入力します。接続後に Codex へ「接続しました」と送り、接続とフックの登録を確認してもらいます。案内に従い Codex を開き直し、フック 3 件を信頼して有効にします。</li>
 </ol>
 <p>詳しい手順は指示書の「セットアップ」にあります。指示書の末尾の「付録：推奨開発ワークフロー」も読んでください。</p>
+<h2 id="付録-claude-code-から-n3mc-に接続する">付録: Claude Code から N3MC に接続する</h2>
+<p>Codex で使っている N3MemoryCore に、Claude Code(Anthropic のコーディングエージェント)をつなぐこともできます。Claude Code のフックで、Claude Code の会話も同じ記憶に保存し、新しいセッションの始めに、同じプロジェクトの直近の履歴を渡します。</p>
+<ul>
+<li>この接続は指示書の範囲の外です。連携のスクリプトは Claude Code が N3MemoryCore のコードを読んで作るので、製品としては確かめていません。</li>
+<li>N3MemoryCore を Codex に入れ、動いていることを確かめてから行います。</li>
+<li>Claude Code で次の文を送ります。<code>&lt;…&gt;</code> は自分の環境に置き換えます。</li>
+</ul>
+<pre><code>この PC の Claude Code を、普段 Codex で使っている N3MemoryCore に接続してください。全プロジェクト共通のフックの登録から、Claude Code の新しいセッションでの接続テストまで実行してください。
+
+N3MemoryCore の場所は `&lt;N3MemoryCore のフォルダ&gt;` です。同じフォルダの `&lt;指示書のファイル名&gt;` は実装を確認するための資料として読み、作業範囲はこの依頼に従ってください。保存先は、稼働中の N3MemoryCore が実際に送っているサーバーです。この PC の接続の設定(`~/.n3mc-pg-codex`)を確認し、Claude Code のフックも Codex のフックと同じ接続で、同じサーバーに保存してください。鍵の値は表示せず、ほかの場所に写さないでください。
+
+1. N3MemoryCore の実装、Claude Code のユーザー共通のフックの設定(`~/.claude/settings.json`)、既存の接続先を調べてください。使える連携スクリプトがすでにあれば再利用し、設定を変更する前にバックアップしてください。別の N3MC 版への旧フックがある場合は、二重保存を防ぐため該当する登録だけを切り替えてください。
+2. `UserPromptSubmit` で質問を、`Stop` で最終回答を保存してください。両方を同じセッション・ターン・プロジェクトにひも付け、再実行で重複しないようにしてください。Claude Code のフックの入力にターンの ID がなければ、`UserPromptSubmit` で作ってセッションごとに覚え、同じターンの `Stop` で使ってください。保存を拒否されたターンや検出した認証情報は保存対象から外してください。Claude Code の会話は、Codex のフックが保存する会話と同じく本人の非公開の記録にし、チームに共有しないでください。また、フック内でエラーやタイムアウトが発生しても Claude Code 本体の会話を止めないこと(適切なタイムアウトの設定と、失敗しても本体の処理を止めない終了コード)を確認してください。
+3. `SessionStart` で、同じプロジェクトの直近の履歴を新しいセッションの最初の回答前に渡してください。N3MemoryCore が Codex で使っているプロジェクト判定、取得件数、文字数上限を再利用し、Codex と Claude Code の両方の履歴が対象に入るようにしてください。その際、サーバーに保存済みの Codex 側の記録のプロジェクト名(フォルダの名前)を 1 件確認し、Claude Code のフックが同じフォルダで決めるプロジェクト名が、N3MemoryCore の比較の決まり(英字の大文字と小文字は区別しない)で同じプロジェクトになることを照合してください。Git のルートの判定にずれがないことも確認してください。
+4. Claude Code に登録した各フックが有効になっていることを確認してください。設定を読み直すために Claude Code の再起動が要るときは、私にそう伝え、再起動のあとでテストを再開してください。
+5. 本番保存テストは、Claude Code で同じプロジェクトの新しいセッションを開き、通常の入力欄から識別子付きの短い質問を送って行います。あなたが新しいセッションを開いて送ることができない場合は、無理に試みず、私に送ってもらう識別子付きのテスト質問文と対象プロジェクトを示して待ってください。送信完了の連絡を受けたあと、保存先のサーバーの記録を `n3mc-pg-codex --search` や `n3mc-pg-codex --show-turn` で読み取り専用で照合し、質問と最終回答が同じ往復として保存されたこと、およびプロジェクト名が Codex 側の記録と同じプロジェクトになっていることを確認してください。この会話の中で実行したコマンドの結果だけで、新しいセッションの確認を済ませないでください。
+6. 同じプロジェクトで Codex と Claude Code の回答付きの往復を差し込み対象に揃えてから、Claude Code でもう一つ新しいセッションを開いて差し込みテストを行ってください。確認用の往復が足りなければ、各アプリから短いテスト会話を実行し、通常のフックで保存してください(ここでも自分で送れない場合は、私に実行してもらうテスト質問文を示して待ってください)。テスト質問には履歴本文を貼り付けないでください。確認は次の優先順で行ってください。
+   - 第一優先: 新しいセッションの記録(トランスクリプト)とサーバーの記録を照合し、Codex と Claude Code 両方の質問と回答が最初の回答前にモデルへ渡ったことを直接確認する。
+   - 代わりの方法(セッションの記録から差し込みの本文を取り出せない場合だけ): フック側の記録(差し込んだ件数・識別子・文字数)の確認と、テスト質問で直前のテスト識別子だけをモデルに答えさせる確認を、両方行う。どちらの方法で確認したかを必ず記録する。
+
+最後に、次の項目を報告してください。未確認の項目があれば、どこまで確認できたか明記してください。
+- 保存先のサーバー(鍵の値は書かない)
+- 登録した各フックの有効化と、失敗したときの動き(タイムアウトと終了コード)
+- プロジェクト名の照合の結果(Codex 側の実際の値と、Claude Code 側の値)
+- 新しいセッションでの自動保存テストの結果
+- 新しいセッションでの履歴差し込みテストの結果(第一優先と代わりの方法のどちらで確認したか)
+</code></pre>
     </div>
 
     <div class="btn-row">
