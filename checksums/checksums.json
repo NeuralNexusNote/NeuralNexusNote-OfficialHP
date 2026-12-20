@@ -270,6 +270,60 @@
       "sha256": "8ddec02f84028c6dbd5fd60ec919326f287074d284da2d99bca7b84fbfe9a707",
       "size": 522797,
       "published": "2026-12-20"
+    },
+    {
+      "product": "n3mc-pro-pg",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mc-pro-pg_v1.1.1_EN.zip",
+      "sha256": "5b88a60fea00f78f82f41de52191a03a1cc87ada085494dab907051fe8bc69f6",
+      "size": 461999,
+      "published": "2026-12-20"
+    },
+    {
+      "product": "n3mc-pro-pg-team",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mc-pro-pg-team_v1.1.1_EN.zip",
+      "sha256": "07281eab2daba057db9b28a84329199fd6ee1cd501722ac248d44aa73f7035f6",
+      "size": 457293,
+      "published": "2026-12-20"
+    },
+    {
+      "product": "n3mcmcp-pro-pg-team",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mcmcp-pro-pg-team_v1.1.1_EN.zip",
+      "sha256": "cbe232c7d3fb0d54cae5bf5ef652c2f16211a203cb881d8d40f99244640059f1",
+      "size": 493669,
+      "published": "2026-12-20"
+    },
+    {
+      "product": "n3mc-pro-pg-codex",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mc-pro-pg-codex_v1.1.1_EN.zip",
+      "sha256": "56bcdbf059cc14dfc6adcc2a1b5cd3b23ad49966206b1e5794119e9c68f35dce",
+      "size": 425393,
+      "published": "2026-12-20"
+    },
+    {
+      "product": "n3mc-pro-pg-team-codex",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mc-pro-pg-team-codex_v1.1.1_EN.zip",
+      "sha256": "6d6ad282738b47ee3bea3a2429c67e45fc9a24f3657b633200638458f8b9a9cf",
+      "size": 429391,
+      "published": "2026-12-20"
+    },
+    {
+      "product": "n3mcmcp-pro-pg-team-codex",
+      "version": "1.1.1",
+      "lang": "EN",
+      "file": "n3mcmcp-pro-pg-team-codex_v1.1.1_EN.zip",
+      "sha256": "b918e24b99081b45db59825d8dee3e297244cbf75d821d64178174a81d52e989",
+      "size": 463523,
+      "published": "2026-12-20"
     }
   ]
 }
