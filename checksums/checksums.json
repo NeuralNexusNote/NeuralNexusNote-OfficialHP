@@ -20,60 +20,6 @@
       "published": "2026-12-16"
     },
     {
-      "product": "n3mc-pro-pg",
-      "version": "1.1.0",
-      "lang": "EN",
-      "file": "n3mc-pro-pg_v1.1.0_EN.zip",
-      "sha256": "3a8600d524d12c736e2e96669a98f693dc475f1b127ca27f76e692d324e3bac8",
-      "size": 448951,
-      "published": "2026-12-16"
-    },
-    {
-      "product": "n3mc-pro-pg-team",
-      "version": "1.1.0",
-      "lang": "EN",
-      "file": "n3mc-pro-pg-team_v1.1.0_EN.zip",
-      "sha256": "24ebeb4662044a8da9a9d7f702e4750e7a2a404c9b4f7773add0304921e10f00",
-      "size": 444295,
-      "published": "2026-12-16"
-    },
-    {
-      "product": "n3mcmcp-pro-pg-team",
-      "version": "1.1.0",
-      "lang": "EN",
-      "file": "n3mcmcp-pro-pg-team_v1.1.0_EN.zip",
-      "sha256": "ad3d00092b07389035b887881d02d39a420dc2fc90a9d0d17ce4acdde4de9940",
-      "size": 480735,
-      "published": "2026-12-16"
-    },
-    {
-      "product": "n3mc-pro-pg-codex",
-      "version": "1.1.0",
-      "lang": "EN",
-      "file": "n3mc-pro-pg-codex_v1.1.0_EN.zip",
-      "sha256": "6c7ff03aa679e5e75f8e79f947fef21ecb39022f17db9ec89c2575cb05a94a46",
-      "size": 408757,
-      "published": "2026-12-16"
-    },
-    {
-      "product": "n3mc-pro-pg-team-codex",
-      "version": "1.1.0",
-      "lang": "EN",
-      "file": "n3mc-pro-pg-team-codex_v1.1.0_EN.zip",
-      "sha256": "1b44cad6ed011e72533180c53f5d97bd6edde9787013d616ceab33d633eee269",
-      "size": 409901,
-      "published": "2026-12-16"
-    },
-    {
-      "product": "n3mcmcp-pro-pg-team-codex",
-      "version": "1.1.0",
-      "lang": "EN",
-      "file": "n3mcmcp-pro-pg-team-codex_v1.1.0_EN.zip",
-      "sha256": "66ad595aa742f90c9312dff83599b6fdf554475af8c12fa018ea7f3ee4ca23f3",
-      "size": 444005,
-      "published": "2026-12-16"
-    },
-    {
       "product": "n3mc-free",
       "version": "1.10.3",
       "lang": "JP",
